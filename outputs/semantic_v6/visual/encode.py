@@ -6,6 +6,7 @@ sys.path.insert(0,str(HERE.parents[1]/'temporal_v5'))
 from sampling import recipes,N,D,L,n,P,W,torch,np,Encoder
 sys.path.insert(0,str(HERE.parents[1]/'temporal_v5/native'))
 from native_gl import render as produce
+from rooms import setting
 from fast_rope import optimize
 sys.path.insert(0,str(HERE.parents[1]/'jepa/upstream'))
 from app.vjepa_2_1.models.vision_transformer import vit_base,vit_large
@@ -41,10 +42,12 @@ def manifest():
     sha=hashlib.sha256(json.dumps(recipes,sort_keys=True).encode()).hexdigest()
     assert sha==(P/'manifest.sha256').read_text()
     native=HERE.parents[1]/'temporal_v5/native'
-    code=[native/x for x in ('rig.py','native_gl.py','surface.vert','surface.frag','pack.comp')]
+    code=[native/x for x in ('rig.py','native_gl.py','surface.vert','surface.frag','pack.comp',
+                             'rooms.py','contact.py','room.vert','room.frag','composite.frag')]
     code.extend([HERE/'fast_rope.py',HERE.parent.parent/'temporal_v5/video_encoder.py'])
     info=dict(recipes=sha,real=[f.stem for f in files],weights=[B_SHA,SHA],
-              layout='C40',source={f.name:digest(f) for f in code})
+              layout='C40',renderer='indoor01',rooms=[list(setting(c)) for c in recipes],
+              source={f.name:digest(f) for f in code})
     dst=ROOT/'manifest.json'
     if dst.exists():assert info==json.loads(dst.read_text()),'Do not mix different feature sources'
     else:dst.write_text(json.dumps(info,indent=2))
@@ -86,11 +89,16 @@ def run():
     with ThreadPoolExecutor(1) as pool:
         def store(i,x):
             nonlocal last
-            if isinstance(i,int) and (P/f'check{i}.npy').exists():
-                ref=np.load(P/f'check{i}.npy',mmap_mode='r')
-                mae=float(abs(x[::5].astype('i2')-ref[::5]).mean())
-                print('reference frame MAE',i,mae,flush=True)
-                assert mae<3.,(i,mae)
+            # The V5 check*.npy files have curtain backgrounds. Only compare like-for-like.
+            if isinstance(i,int):
+                assert x.shape==(240,384,224,3) and x.dtype==np.uint8
+                assert x[::20,:,4:-4].std()>5 and np.all(x[::20,:,:4]==127)
+                if (P/f'check{i}.npy').exists():
+                    check=ROOT/f'check{i}.npy'
+                    if check.exists():
+                        mae=float(abs(x[::5].astype('i2')-np.load(check)).mean())
+                        assert mae<3.,(i,mae)
+                    else:np.save(check,x[::5])
             ys={key:engines[key].run(x)[0] for key in keys if not exists(key,i)}
             confirm()
             last=i,pool.submit(save,i,ys)

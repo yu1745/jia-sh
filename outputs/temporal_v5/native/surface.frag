@@ -2,7 +2,7 @@
 in vec3 vBind,nrm,world;
 in vec2 tex;
 flat in ivec2 tile;
-uniform bool body,alpha;
+uniform bool body,alpha,projectShadow;
 uniform vec4 cut;
 uniform vec3 tone,tint,light,keyDir,fillDir,eye;
 uniform float ambient,power,rough;
@@ -22,6 +22,7 @@ vec3 lit(vec3 n,vec3 v,vec3 l,vec3 albedo,float r){
 }
 void main(){
     if(any(notEqual(ivec2(gl_FragCoord.xy)/ivec2(216,384),tile)))discard;
+    if(projectShadow){frag=vec4(1);return;}
     vec4 diffuseColor=texture(skinTex,tex);
     if(body){
         diffuseColor.rgb*=tint;

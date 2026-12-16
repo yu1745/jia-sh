@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>室内场景对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131616;color:#eef2f1;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;min-height:100dvh;display:grid;align-content:center}
+main{width:min(1160px,94%,calc(680px + 56vh));margin:auto;padding:28px 0}
+header,nav,.tools,.labels{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{border-bottom:1px solid #343838;padding-bottom:18px;margin-bottom:22px}
+h1{font-size:clamp(23px,3vw,32px);letter-spacing:-.03em;margin:0;font-weight:600}
+small,footer,output{color:#a7b3b0;font-size:13px;font-variant-numeric:tabular-nums}
+article{display:grid;grid-template-columns:1.55fr 1fr;gap:4%;align-items:start}
+section{min-width:0}.labels{position:absolute;inset:10px 0 auto;pointer-events:none;justify-content:space-around}
+.labels span{padding:3px 11px;background:#151717cf;border-radius:20px;font-size:13px}
+figure{background:#252929;aspect-ratio:9/8;margin:0;position:relative;overflow:hidden;border-radius:7px;cursor:pointer}
+figure:after{content:"";position:absolute;inset:0 auto 0 50%;background:#151919;width:2px}
+video{display:block;width:100%;height:100%}#status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;background:#151818df;padding:8px 14px;border-radius:6px}#status:empty{display:none}
+button{color:inherit;background:#262b2b;border:1px solid transparent;padding:8px 12px;border-radius:6px;cursor:pointer;font:inherit}
+button:hover{background:#353b39}button:active{transform:scale(.98)}button[aria-pressed=true],#play{background:#acdbc5;color:#13241e}
+button:focus-visible,input:focus-visible{outline:2px solid #b0fbd9;outline-offset:3px}
+#rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#rooms button{font-size:13px;overflow:hidden;padding:0 0 6px}
+img{display:block;width:100%;aspect-ratio:9/14;object-fit:cover;margin-bottom:6px}
+h2{font-size:16px;margin:0 0 12px;font-weight:500;display:flex;justify-content:space-between}
+aside nav{margin:0 0 24px}aside nav button{flex:1;padding:8px 2px;font-size:14px}
+footer{margin-top:20px;line-height:1.9}
+input{accent-color:#acdbc5;width:100%;margin:12px 0;cursor:pointer}
+.tools{justify-content:start;flex-wrap:wrap}.tools button{font-size:14px;padding:7px 12px}
+output{margin-left:auto}#rate{margin-left:auto}#rate+output{margin:0}
+@media(max-width:850px){article{display:block}main{max-width:620px;padding:14px 0}aside{margin-top:22px}header{margin-bottom:14px;padding-bottom:10px}.tools button{padding:6px 8px}#rooms{gap:7px}aside nav{margin-bottom:14px}}
+@media(max-width:500px){header small,footer{display:none}.tools{gap:5px}.tools button{font-size:13px}#rooms button{font-size:12px}}
+</style>
+<main>
+<header><h1>室内场景对照</h1><small>同一动作 · 固定机位　 /　 30 帧每秒　 /　 8 秒</small></header>
+<article>
+<section>
+<figure><video muted playsinline loop></video><div class="labels"><span>原版</span><span id="current"></span></div><div id="status" role="status">正在加载</div></figure>
+<input type="range" min="0" max="239" step="1" value="0" aria-label="视频帧">
+<div class="tools"><button id="play">播放</button><button id="back">上一帧</button><button id="next">下一帧</button><button id="rate">1×</button><output></output></div>
+</section>
+<aside>
+<h2>动作样本 <small id="row"></small></h2>
+<nav><button data-i="0">样本一</button><button data-i="1433">样本二</button><button data-i="102">跳跃</button><button data-i="1389">脚部偏移</button></nav>
+<h2>选择场景 <small>切换时保留进度</small></h2><div id="rooms"></div>
+<footer>左侧使用原窗帘背景，右侧启用室内场景、鞋底校正和动态投影。<br>按空格播放或暂停，按左右方向键逐帧查看。</footer>
+</aside>
+</article>
+</main>
+<script>
+const $=q=>document.querySelector(q), v=$('video'), slider=$('input'), frames=__FRAMES__;
+const names={loft:'砖墙厂房',ballet:'把杆舞房',oak:'木格栅房',studio:'灯带舞室',living:'客厅',gallery:'画廊',gym:'体育馆',lounge:'休息室'};
+let i=0,style='ballet',rate=1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,loading=false;
+const time=()=>Math.min(239,Math.floor(v.currentTime*30+.0001));
+function show(f){slider.value=f;$('output').value=String(f+1).padStart(3,'0')+' / 240'}
+function play(yes){
+ playing=yes;$('#play').textContent=yes?'暂停':'播放';
+ if(loading)return;
+ if(yes)v.play().catch(e=>{if(e.name!=='AbortError')play(false)});else v.pause();
+}
+function seek(f){if(loading)return;play(false);f=Math.max(0,Math.min(239,f));v.currentTime=(f+.1)/30;show(f)}
+function load(f){
+ loading=true;v.pause();$('#status').textContent='正在加载';$('#row').textContent='窗口 '+i;
+ $('#current').textContent=names[style];show(f);
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',+b.dataset.i===i);
+ for(const b of document.querySelectorAll('#rooms button')){
+  b.setAttribute('aria-pressed',b.dataset.s===style);
+  b.firstChild.src='assets/images/'+i+'-'+b.dataset.s+'.jpg';
+ }
+ v.onloadedmetadata=()=>{v.currentTime=(f+.1)/30;v.playbackRate=rate};
+ v.oncanplay=()=>{if(!loading)return;loading=false;$('#status').textContent='';play(playing)};
+ v.src='assets/videos/'+i+'-'+style+'.mp4';
+}
+for(const [s,name] of Object.entries(names)){
+ const b=document.createElement('button');b.dataset.s=s;const img=new Image();img.alt='';b.append(img,name);
+ b.onclick=()=>{style=s;load(loading?+slider.value:time())};$('#rooms').append(b)
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{i=+b.dataset.i;load(i===102?Math.max(0,frames[i]-24):0)};
+v.onerror=()=>{$('#status').textContent='视频不可用，请检查本地预览文件'};
+v.ontimeupdate=()=>{if(!loading)show(time())};
+if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(function update(_,md){
+ if(!loading&&!v.paused)show(Math.round(md.mediaTime*30));v.requestVideoFrameCallback(update)
+});
+$('figure').onclick=$('#play').onclick=()=>play(!playing);
+$('#back').onclick=()=>seek(time()-1);$('#next').onclick=()=>seek(time()+1);
+$('#rate').onclick=()=>{rate=rate===1?.5:rate===.5?.25:1;v.playbackRate=rate;$('#rate').textContent=rate+'×'};
+slider.oninput=()=>seek(+slider.value);
+document.onkeydown=e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(time()+(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='Space'){e.preventDefault();play(!playing)}
+};
+load(0)
+</script>
+</html>

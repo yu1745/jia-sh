@@ -2,6 +2,8 @@
 layout(std430,binding=0) readonly buffer Skeleton {mat4 bones[];};
 uniform int joints;
 uniform mat4 vp;
+uniform bool projectShadow,mirror;
+uniform vec3 keyDir;
 uniform bool body;
 uniform vec4 cut;
 in vec3 position,normal;
@@ -38,7 +40,9 @@ void main(){
     world=(skin*vec4(transformed,1)).xyz;
     nrm=normalize(mat3(skin)*normal);
     tex=uv;
-    vec4 p=vp*vec4(world,1);
+    vec3 projected=projectShadow?world-keyDir*world.y/keyDir.y:world;
+    if(mirror)projected=world*vec3(1,-1,1);
+    vec4 p=vp*vec4(projected,1);
     tile=ivec2(gl_InstanceID%20,gl_InstanceID/20);
     p.xy=(p.xy*vec2(1,-1)+(vec2(tile)*2+1-vec2(20,12))*p.w)/vec2(20,12);
     gl_Position=p;

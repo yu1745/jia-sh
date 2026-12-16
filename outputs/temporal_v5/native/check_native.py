@@ -2,7 +2,7 @@
 from bench import *
 import cv2
 from native_gl import Renderer
-m=Renderer()
+m=Renderer(indoor=False)
 rows=ids()
 assert rows==json.loads((TEMP/'legacy.json').read_text())['rows']
 for wear in {c['wear'] for c in recipes}:m.load(wear)

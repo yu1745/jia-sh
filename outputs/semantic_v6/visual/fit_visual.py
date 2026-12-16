@@ -5,7 +5,7 @@ import sys,json,time,gc,hashlib
 sys.path[:0]=[str(HERE.parent/'scale'),str(HERE.parents[1]/'temporal_v5')]
 from sweep import build,train_phase,torch,np,nn,D,L,N,n
 from concurrent.futures import ThreadPoolExecutor
-SAVE=PROJECT/'artifacts/runs/c40_visual/native01'
+SAVE=PROJECT/'artifacts/runs/c40_visual/indoor01'
 SAVE.mkdir(exist_ok=True,parents=True)
 
 def read(k,i):return np.load(ROOT/k/f'{i}.npy',mmap_mode='c')

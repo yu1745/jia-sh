@@ -3,7 +3,7 @@ from pathlib import Path
 import requests,hashlib,time
 HERE=Path(__file__).resolve().parent
 PROJECT=HERE.parents[2]
-ROOT=PROJECT/'cache/runs/c40_visual/native01'
+ROOT=PROJECT/'cache/runs/c40_visual/indoor01'
 ROOT.mkdir(exist_ok=True,parents=True)
 MODEL='mnmly/vjepa2.1-vit-large-384'
 REV='2594eca8e13354b2ac4e8ed806561e4d6d8a98e8'

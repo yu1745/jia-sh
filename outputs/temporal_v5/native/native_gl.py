@@ -4,6 +4,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 from rig import Rig,unit
+from rooms import Indoor
+from contact import align_targets
 HERE=Path(__file__).resolve().parent
 PROJECT=HERE.parents[2]
 WORK=PROJECT/'work'
@@ -27,14 +29,21 @@ def camera(c):
     proj=np.array([[f*384/216,0,0,0],[0,f,0,0],[0,0,(b+a)/(a-b),2*a*b/(a-b)],[0,0,-1,0]])
     return tuple(eye),(proj@view).T.astype('f').tobytes()
 
+def motion(c):
+    data=np.fromfile(WORK/f"sixh/motion/{int(c['id'])}.raw",'f',count=240*87,offset=int(c['start'])*348).reshape(240,87)
+    for k in (10,53,80):data[:,k:k+3]-=np.asarray(c['delta'])/.105
+    return data
+
 class Renderer:
-    def __init__(self):
+    def __init__(self,*,indoor=True):
         g=self.g=gl.create_standalone_context(require=430)
         self.device=g.info['GL_RENDERER']
         self.size=(4320,4608)
         self.program=g.program(vertex_shader=(HERE/'surface.vert').read_text(),fragment_shader=(HERE/'surface.frag').read_text())
-        self.bgprog=g.program(vertex_shader="""#version 430
-            void main(){gl_Position=vec4((gl_VertexID==1?3.:-1.),(gl_VertexID==2?3.:-1.),0.,1.);}""",
+        quad="""#version 430
+            void main(){gl_Position=vec4((gl_VertexID==1?3.:-1.),(gl_VertexID==2?3.:-1.),0.,1.);}"""
+        self.indoor=Indoor(g,self.size,quad) if indoor else None
+        self.bgprog=g.program(vertex_shader=quad,
             fragment_shader="""#version 430
             uniform sampler2D image;
             out vec4 pixel;
@@ -78,17 +87,20 @@ class Renderer:
         if c.get('cut') is not None or c.get('shift') is not None:raise ValueError('Only full-frame recipes are supported')
         t=clock()
         key=c['wear'];rig,items=self.load(key)
-        data=np.fromfile(WORK/f"sixh/motion/{int(c['id'])}.raw",'f',count=240*87,offset=int(c['start'])*348).reshape(240,87)
-        for k in (10,53,80):data[:,k:k+3]-=np.asarray(c['delta'])/.105
+        data=motion(c)
+        if self.indoor:data,_=align_targets(rig,data)
         mat=rig.matrices(data)
-        im=cv2.imread(str(WORK/f"rgb/portrait{int(c['bgseed'])}_bg.png"))
-        if im is None:raise FileNotFoundError(c['bgseed'])
-        im=cv2.cvtColor(im,cv2.COLOR_BGR2RGB)
-        size=(im.shape[1],im.shape[0])
-        if self.bg is None or self.bg.size!=size:
-            if self.bg is not None:self.bg.release()
-            self.bg=self.g.texture(size,3)
-        self.bg.write(im);self.bg.build_mipmaps()
+        if self.indoor:
+            self.indoor.setup(c,rig,mat,data)
+        else:
+            im=cv2.imread(str(WORK/f"rgb/portrait{int(c['bgseed'])}_bg.png"))
+            if im is None:raise FileNotFoundError(c['bgseed'])
+            im=cv2.cvtColor(im,cv2.COLOR_BGR2RGB)
+            size=(im.shape[1],im.shape[0])
+            if self.bg is None or self.bg.size!=size:
+                if self.bg is not None:self.bg.release()
+                self.bg=self.g.texture(size,3)
+            self.bg.write(im);self.bg.build_mipmaps()
         t1=clock()
         g=self.g;p=self.program
         self.bones.write(mat)
@@ -103,8 +115,11 @@ class Renderer:
         x=math.cos(c['az'])*5;z=math.sin(c['az'])*5
         p['keyDir'].value=tuple(unit(np.array([x,6,z])))
         p['fillDir'].value=tuple(unit(np.array([-x,2,-z])))
-        self.ms.use();self.ms.depth_mask=True;self.ms.clear()
-        g.enable_only(0);self.bg.use(0);self.bgvao.render(vertices=3)
+        if self.indoor:
+            self.indoor.draw(self.ms,p,items)
+        else:
+            self.ms.use();self.ms.depth_mask=True;self.ms.clear()
+            g.enable_only(0);self.bg.use(0);self.bgvao.render(vertices=3)
         g.enable_only(gl.DEPTH_TEST)
         for body,alpha,tex,vao in items:
             p['body'].value=body;p['alpha'].value=alpha
@@ -159,4 +174,3 @@ def render(syn,recipes,store):
             store(*result)
     finally:
         stop.set();worker.join()
-
