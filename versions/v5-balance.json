@@ -1,0 +1,13 @@
+{
+  "version": "v5-balance",
+  "branch": "models/v5-balance",
+  "entry": "outputs/semantic_v5/train_main.py",
+  "weights": [
+    {
+      "file": "outputs/semantic_v5/balance/best.pt",
+      "sha256": "a8c1cad354b8ecbfb4c074cb3da158b780f6942ea7776be68fb4c36a7316ed1b",
+      "bytes": 5082151,
+      "archive": "artifacts/checkpoints/v5-balance/outputs/semantic_v5/balance/best.pt"
+    }
+  ]
+}
