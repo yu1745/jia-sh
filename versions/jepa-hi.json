@@ -1,7 +1,7 @@
 {
   "version": "jepa-hi",
   "branch": "models/jepa-hi",
-  "entry": "outputs/jepa/probe_train.py",
+  "entry": "outputs/jepa/tune_high.py",
   "weights": [
     {
       "file": "outputs/jepa/hi/best.pt",
