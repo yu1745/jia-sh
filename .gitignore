@@ -45,3 +45,7 @@
 *.log
 *.tmp
 .env*
+!/outputs/manual_audit/
+!/outputs/training/
+/outputs/training/*
+!/outputs/training/rtmpose.py
