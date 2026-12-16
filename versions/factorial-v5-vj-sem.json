@@ -1,0 +1,25 @@
+{
+  "version": "factorial-v5-vj-sem",
+  "branch": "experiments/factorial-v5-vj-sem",
+  "entry": "outputs/factorial_v5/fit.py",
+  "weights": [
+    {
+      "file": "outputs/factorial_v5/vj_sem/pre.pt",
+      "sha256": "c7c2514249f717c97a809f3e30a312ba08d64a41b4b0dfcff9c662590d69e179",
+      "bytes": 5173502,
+      "archive": "artifacts/checkpoints/factorial-v5-vj-sem/outputs/factorial_v5/vj_sem/pre.pt"
+    },
+    {
+      "file": "outputs/factorial_v5/vj_sem/joint.pt",
+      "sha256": "406545e883db93cab521878a038efa44d0eb2f0423e84f1eea82a5bbcce9bc2f",
+      "bytes": 5173664,
+      "archive": "artifacts/checkpoints/factorial-v5-vj-sem/outputs/factorial_v5/vj_sem/joint.pt"
+    },
+    {
+      "file": "outputs/factorial_v5/vj_sem/best.pt",
+      "sha256": "af163fade72cf892d572f8d3b6ed1dda3043a1a4128ffdeb6c2cf60f34db2aef",
+      "bytes": 5173583,
+      "archive": "artifacts/checkpoints/factorial-v5-vj-sem/outputs/factorial_v5/vj_sem/best.pt"
+    }
+  ]
+}
