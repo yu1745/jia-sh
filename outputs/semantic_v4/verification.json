@@ -1,0 +1,23 @@
+{
+  "verified_rows": 1433,
+  "train": 1196,
+  "dev": 42,
+  "test": 195,
+  "min_feature_cos": 0.9999986290931702,
+  "media": {
+    "review": {
+      "width": 1440,
+      "height": 810,
+      "avg_frame_rate": "30/1",
+      "duration": "80.000000",
+      "nb_read_frames": "2400"
+    },
+    "retained": {
+      "width": 448,
+      "height": 768,
+      "avg_frame_rate": "30/1",
+      "duration": "64.000000",
+      "nb_read_frames": "1920"
+    }
+  }
+}

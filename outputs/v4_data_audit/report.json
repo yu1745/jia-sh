@@ -1,0 +1,478 @@
+{
+  "n": 1196,
+  "ids": 654,
+  "id_starts": 1043,
+  "unique_features": 1196,
+  "channels": {
+    "chest_side": {
+      "positive": 38322,
+      "strong": 19526,
+      "windows": 919,
+      "motions": 554,
+      "windows_over_10": 748,
+      "top50_share": 0.16979802724283702,
+      "weighted_positive": 38318.5,
+      "weight_loss": 48.5
+    },
+    "side_reach": {
+      "positive": 999,
+      "strong": 409,
+      "windows": 109,
+      "motions": 92,
+      "windows_over_10": 28,
+      "top50_share": 0.8068068068068068,
+      "weighted_positive": 999.0,
+      "weight_loss": 48.5
+    },
+    "hip_side": {
+      "positive": 23949,
+      "strong": 6315,
+      "windows": 977,
+      "motions": 582,
+      "windows_over_10": 707,
+      "top50_share": 0.17290909850098124,
+      "weighted_positive": 22622.75,
+      "weight_loss": 2376.5
+    },
+    "level": {
+      "positive": 42271,
+      "strong": 17729,
+      "windows": 818,
+      "motions": 501,
+      "windows_over_10": 705,
+      "top50_share": 0.2192992831965177,
+      "weighted_positive": 42271.0,
+      "weight_loss": 0.0
+    },
+    "bend": {
+      "positive": 9829,
+      "strong": 5490,
+      "windows": 375,
+      "motions": 278,
+      "windows_over_10": 267,
+      "top50_share": 0.4048224641367382,
+      "weighted_positive": 9824.5,
+      "weight_loss": 48.5
+    },
+    "arch": {
+      "positive": 251,
+      "strong": 92,
+      "windows": 25,
+      "motions": 18,
+      "windows_over_10": 8,
+      "top50_share": 1.0,
+      "weighted_positive": 251.0,
+      "weight_loss": 48.5
+    },
+    "chest_front": {
+      "positive": 9889,
+      "strong": 4693,
+      "windows": 426,
+      "motions": 292,
+      "windows_over_10": 252,
+      "top50_share": 0.38770350894933764,
+      "weighted_positive": 9889.0,
+      "weight_loss": 48.5
+    },
+    "chest_twist": {
+      "positive": 11914,
+      "strong": 2227,
+      "windows": 594,
+      "motions": 397,
+      "windows_over_10": 383,
+      "top50_share": 0.26649320127581,
+      "weighted_positive": 11787.349609375,
+      "weight_loss": 587.4000244140625
+    },
+    "jump": {
+      "positive": 1337,
+      "strong": 591,
+      "windows": 160,
+      "motions": 128,
+      "windows_over_10": 35,
+      "top50_share": 0.6305160807778609,
+      "weighted_positive": 1337.0,
+      "weight_loss": 0.0
+    },
+    "jump_side": {
+      "positive": 129,
+      "strong": 6,
+      "windows": 18,
+      "motions": 16,
+      "windows_over_10": 4,
+      "top50_share": 1.0,
+      "weighted_positive": 129.0,
+      "weight_loss": 0.0
+    },
+    "turn": {
+      "positive": 17515,
+      "strong": 11243,
+      "windows": 621,
+      "motions": 412,
+      "windows_over_10": 510,
+      "top50_share": 0.22409363402797602,
+      "weighted_positive": 17510.94921875,
+      "weight_loss": 285.29998779296875
+    },
+    "arm_side": {
+      "positive": 13197,
+      "strong": 5427,
+      "windows": 733,
+      "motions": 479,
+      "windows_over_10": 444,
+      "top50_share": 0.2113359096764416,
+      "weighted_positive": 13197.0,
+      "weight_loss": 0.0
+    },
+    "arm_up": {
+      "positive": 40187,
+      "strong": 22909,
+      "windows": 1036,
+      "motions": 602,
+      "windows_over_10": 902,
+      "top50_share": 0.13462064846841018,
+      "weighted_positive": 40187.0,
+      "weight_loss": 0.0
+    },
+    "hip_twist": {
+      "positive": 7780,
+      "strong": 1035,
+      "windows": 454,
+      "motions": 319,
+      "windows_over_10": 241,
+      "top50_share": 0.38367609254498714,
+      "weighted_positive": 7762.5498046875,
+      "weight_loss": 333.79998779296875
+    },
+    "hip_front": {
+      "positive": 20518,
+      "strong": 5087,
+      "windows": 940,
+      "motions": 560,
+      "windows_over_10": 646,
+      "top50_share": 0.17857490983526658,
+      "weighted_positive": 18847.75,
+      "weight_loss": 2921.75
+    },
+    "hip_hike": {
+      "positive": 69416,
+      "strong": 43560,
+      "windows": 1022,
+      "motions": 594,
+      "windows_over_10": 922,
+      "top50_share": 0.121989166762706,
+      "weighted_positive": 69399.0,
+      "weight_loss": 48.5
+    },
+    "hip_circle": {
+      "positive": 60991,
+      "strong": 24266,
+      "windows": 995,
+      "motions": 582,
+      "windows_over_10": 926,
+      "top50_share": 0.13042907970028364,
+      "weighted_positive": 60974.5,
+      "weight_loss": 105.0
+    },
+    "hip_hit": {
+      "positive": 4819,
+      "strong": 810,
+      "windows": 593,
+      "motions": 403,
+      "windows_over_10": 146,
+      "top50_share": 0.2954969910769869,
+      "weighted_positive": 4814.0,
+      "weight_loss": 105.0
+    },
+    "drop": {
+      "positive": 14179,
+      "strong": 8315,
+      "windows": 724,
+      "motions": 455,
+      "windows_over_10": 526,
+      "top50_share": 0.17476549827209253,
+      "weighted_positive": 14179.0,
+      "weight_loss": 0.0
+    },
+    "rise": {
+      "positive": 14171,
+      "strong": 8231,
+      "windows": 714,
+      "motions": 451,
+      "windows_over_10": 531,
+      "top50_share": 0.177404558605603,
+      "weighted_positive": 14171.0,
+      "weight_loss": 0.0
+    },
+    "bounce": {
+      "positive": 70133,
+      "strong": 42447,
+      "windows": 1074,
+      "motions": 604,
+      "windows_over_10": 1002,
+      "top50_share": 0.11509560406655925,
+      "weighted_positive": 70133.0,
+      "weight_loss": 0.0
+    },
+    "shoulder_tilt": {
+      "positive": 36904,
+      "strong": 19850,
+      "windows": 947,
+      "motions": 561,
+      "windows_over_10": 773,
+      "top50_share": 0.16830153912854975,
+      "weighted_positive": 36571.05078125,
+      "weight_loss": 587.4000244140625
+    },
+    "chest_circle": {
+      "positive": 34207,
+      "strong": 26817,
+      "windows": 698,
+      "motions": 444,
+      "windows_over_10": 615,
+      "top50_share": 0.21878562867249393,
+      "weighted_positive": 34191.0,
+      "weight_loss": 48.5
+    },
+    "arm_open": {
+      "positive": 8670,
+      "strong": 2346,
+      "windows": 646,
+      "motions": 434,
+      "windows_over_10": 289,
+      "top50_share": 0.26839677047289506,
+      "weighted_positive": 8670.0,
+      "weight_loss": 0.0
+    },
+    "arm_alternate": {
+      "positive": 8995,
+      "strong": 1083,
+      "windows": 655,
+      "motions": 441,
+      "windows_over_10": 313,
+      "top50_share": 0.2563646470261256,
+      "weighted_positive": 8995.0,
+      "weight_loss": 0.0
+    },
+    "knee_lift": {
+      "positive": 14878,
+      "strong": 7092,
+      "windows": 727,
+      "motions": 460,
+      "windows_over_10": 467,
+      "top50_share": 0.2435811264954967,
+      "weighted_positive": 14878.0,
+      "weight_loss": 0.0
+    },
+    "kick": {
+      "positive": 1969,
+      "strong": 1321,
+      "windows": 176,
+      "motions": 136,
+      "windows_over_10": 66,
+      "top50_share": 0.5794819705434231,
+      "weighted_positive": 1969.0,
+      "weight_loss": 0.0
+    },
+    "step_width": {
+      "positive": 54733,
+      "strong": 33086,
+      "windows": 1018,
+      "motions": 591,
+      "windows_over_10": 931,
+      "top50_share": 0.13222370416384996,
+      "weighted_positive": 54726.0,
+      "weight_loss": 60.0
+    },
+    "travel_side": {
+      "positive": 13700,
+      "strong": 5492,
+      "windows": 595,
+      "motions": 412,
+      "windows_over_10": 426,
+      "top50_share": 0.24635036496350365,
+      "weighted_positive": 13700.0,
+      "weight_loss": 0.0
+    },
+    "travel_front": {
+      "positive": 15966,
+      "strong": 8280,
+      "windows": 584,
+      "motions": 404,
+      "windows_over_10": 446,
+      "top50_share": 0.2523487410747839,
+      "weighted_positive": 15966.0,
+      "weight_loss": 0.0
+    },
+    "weight_shift": {
+      "positive": 46555,
+      "strong": 27757,
+      "windows": 982,
+      "motions": 575,
+      "windows_over_10": 857,
+      "top50_share": 0.19660616475136936,
+      "weighted_positive": 46535.5,
+      "weight_loss": 60.0
+    },
+    "body_wave": {
+      "positive": 41794,
+      "strong": 32343,
+      "windows": 852,
+      "motions": 522,
+      "windows_over_10": 761,
+      "top50_share": 0.16796669378379672,
+      "weighted_positive": 41769.0,
+      "weight_loss": 48.5
+    }
+  },
+  "rules": {
+    "shoulder_axis": {
+      "frames": 634,
+      "windows": 15,
+      "weight": 0.15,
+      "channels": [
+        "chest_twist",
+        "shoulder_tilt"
+      ],
+      "positive": {
+        "chest_twist": 149,
+        "shoulder_tilt": 387
+      }
+    },
+    "shared_heading": {
+      "frames": 634,
+      "windows": 15,
+      "weight": 0.55,
+      "channels": [
+        "turn",
+        "hip_twist"
+      ],
+      "positive": {
+        "turn": 9,
+        "hip_twist": 21
+      }
+    },
+    "torso_reversal": {
+      "frames": 97,
+      "windows": 9,
+      "weight": 0.5,
+      "channels": [
+        "chest_side",
+        "side_reach",
+        "hip_side",
+        "bend",
+        "arch",
+        "chest_front",
+        "chest_twist",
+        "hip_twist",
+        "hip_front",
+        "hip_hike",
+        "hip_circle",
+        "hip_hit",
+        "shoulder_tilt",
+        "chest_circle",
+        "body_wave"
+      ],
+      "positive": {
+        "chest_side": 7,
+        "side_reach": 0,
+        "hip_side": 3,
+        "bend": 9,
+        "arch": 0,
+        "chest_front": 0,
+        "chest_twist": 0,
+        "hip_twist": 16,
+        "hip_front": 2,
+        "hip_hike": 34,
+        "hip_circle": 10,
+        "hip_hit": 4,
+        "shoulder_tilt": 8,
+        "chest_circle": 32,
+        "body_wave": 50
+      }
+    },
+    "foot_reversal": {
+      "frames": 120,
+      "windows": 9,
+      "weight": 0.5,
+      "channels": [
+        "hip_side",
+        "hip_front",
+        "hip_circle",
+        "hip_hit",
+        "step_width",
+        "weight_shift"
+      ],
+      "positive": {
+        "hip_side": 27,
+        "hip_front": 9,
+        "hip_circle": 23,
+        "hip_hit": 6,
+        "step_width": 14,
+        "weight_shift": 39
+      }
+    },
+    "foot_dominant_hip_side": {
+      "frames": 3824,
+      "windows": 619,
+      "weight": 0.5,
+      "channels": [
+        "hip_side"
+      ],
+      "positive": {
+        "hip_side": 2260
+      }
+    },
+    "swing_leg_hip_side": {
+      "frames": 1438,
+      "windows": 327,
+      "weight": 0.25,
+      "channels": [
+        "hip_side"
+      ],
+      "positive": {
+        "hip_side": 725
+      }
+    },
+    "foot_dominant_hip_front": {
+      "frames": 4522,
+      "windows": 596,
+      "weight": 0.5,
+      "channels": [
+        "hip_front"
+      ],
+      "positive": {
+        "hip_front": 2715
+      }
+    },
+    "swing_leg_hip_front": {
+      "frames": 2235,
+      "windows": 416,
+      "weight": 0.25,
+      "channels": [
+        "hip_front"
+      ],
+      "positive": {
+        "hip_front": 1237
+      }
+    }
+  },
+  "foot": {
+    "hip_side": {
+      "strong": 23949,
+      "foot_dominant": 3864,
+      "also_chest_quiet": 2260,
+      "raised": 725
+    },
+    "hip_front": {
+      "strong": 20518,
+      "foot_dominant": 4579,
+      "also_chest_quiet": 2715,
+      "raised": 1237
+    }
+  },
+  "affected_windows": 831,
+  "affected_cells": 13023,
+  "fractional_loss": 0.0008502898272126913,
+  "digest": "7e62e49bc4c8f5a9a76210b8dfdd1117f70f8ddeef41afed1cf6f101ae579d34"
+}

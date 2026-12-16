@@ -1,0 +1,216 @@
+{
+  "unique_train_fingerprints": 1043,
+  "overlap": 0,
+  "max_root_error": 2.3722548991855774e-07,
+  "views": {
+    "front": {
+      "frames": 219497,
+      "hip_twist": {
+        "frames": 6029,
+        "windows": 398,
+        "ids": 284
+      },
+      "chest_twist": {
+        "frames": 8155,
+        "windows": 505,
+        "ids": 346
+      },
+      "hip_side": {
+        "frames": 19052,
+        "windows": 917,
+        "ids": 560
+      },
+      "hip_front": {
+        "frames": 13418,
+        "windows": 834,
+        "ids": 527
+      },
+      "hip_hike": {
+        "frames": 54118,
+        "windows": 984,
+        "ids": 577
+      },
+      "shoulder_tilt": {
+        "frames": 28487,
+        "windows": 880,
+        "ids": 538
+      }
+    },
+    "back": {
+      "frames": 11226,
+      "hip_twist": {
+        "frames": 179,
+        "windows": 23,
+        "ids": 19
+      },
+      "chest_twist": {
+        "frames": 659,
+        "windows": 76,
+        "ids": 66
+      },
+      "hip_side": {
+        "frames": 966,
+        "windows": 118,
+        "ids": 95
+      },
+      "hip_front": {
+        "frames": 836,
+        "windows": 126,
+        "ids": 103
+      },
+      "hip_hike": {
+        "frames": 2310,
+        "windows": 120,
+        "ids": 97
+      },
+      "shoulder_tilt": {
+        "frames": 1225,
+        "windows": 96,
+        "ids": 82
+      }
+    },
+    "side": {
+      "frames": 56317,
+      "hip_twist": {
+        "frames": 1572,
+        "windows": 178,
+        "ids": 146
+      },
+      "chest_twist": {
+        "frames": 3100,
+        "windows": 273,
+        "ids": 210
+      },
+      "hip_side": {
+        "frames": 3931,
+        "windows": 449,
+        "ids": 341
+      },
+      "hip_front": {
+        "frames": 6264,
+        "windows": 557,
+        "ids": 396
+      },
+      "hip_hike": {
+        "frames": 12988,
+        "windows": 550,
+        "ids": 388
+      },
+      "shoulder_tilt": {
+        "frames": 7192,
+        "windows": 437,
+        "ids": 324
+      }
+    }
+  },
+  "balanced": {
+    "hip_twist": {
+      "1": {
+        "windows": 265,
+        "ids": 197
+      },
+      "5": {
+        "windows": 194,
+        "ids": 144
+      },
+      "10": {
+        "windows": 94,
+        "ids": 73
+      },
+      "20": {
+        "windows": 29,
+        "ids": 23
+      }
+    },
+    "chest_twist": {
+      "1": {
+        "windows": 388,
+        "ids": 278
+      },
+      "5": {
+        "windows": 300,
+        "ids": 220
+      },
+      "10": {
+        "windows": 161,
+        "ids": 128
+      },
+      "20": {
+        "windows": 53,
+        "ids": 45
+      }
+    },
+    "hip_side": {
+      "1": {
+        "windows": 767,
+        "ids": 492
+      },
+      "5": {
+        "windows": 591,
+        "ids": 410
+      },
+      "10": {
+        "windows": 375,
+        "ids": 280
+      },
+      "20": {
+        "windows": 121,
+        "ids": 103
+      }
+    },
+    "hip_front": {
+      "1": {
+        "windows": 696,
+        "ids": 451
+      },
+      "5": {
+        "windows": 527,
+        "ids": 360
+      },
+      "10": {
+        "windows": 295,
+        "ids": 221
+      },
+      "20": {
+        "windows": 89,
+        "ids": 69
+      }
+    },
+    "hip_hike": {
+      "1": {
+        "windows": 788,
+        "ids": 493
+      },
+      "5": {
+        "windows": 727,
+        "ids": 465
+      },
+      "10": {
+        "windows": 621,
+        "ids": 407
+      },
+      "20": {
+        "windows": 445,
+        "ids": 306
+      }
+    },
+    "shoulder_tilt": {
+      "1": {
+        "windows": 539,
+        "ids": 364
+      },
+      "5": {
+        "windows": 458,
+        "ids": 319
+      },
+      "10": {
+        "windows": 320,
+        "ids": 244
+      },
+      "20": {
+        "windows": 158,
+        "ids": 124
+      }
+    }
+  }
+}

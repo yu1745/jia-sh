@@ -1,0 +1,750 @@
+{
+  "train_before": 1764,
+  "train_after": 1196,
+  "motions_before": 791,
+  "motions_after": 654,
+  "reasons": {
+    "ground": 157,
+    "seated": 42,
+    "too_small": 165,
+    "jump_cut": 117,
+    "airborne": 163,
+    "unsupported": 193,
+    "idle": 65
+  },
+  "unchanged_eval": 237,
+  "all": {
+    "before": {
+      "hip": {
+        "strong": 34820,
+        "same_sign": 0,
+        "strong_both": 16425,
+        "isolated": 1964,
+        "opposite_sign": 34820,
+        "slow": 3411,
+        "stationary": 292,
+        "low": 6029
+      },
+      "chest": {
+        "strong": 47959,
+        "same_sign": 0,
+        "strong_both": 16425,
+        "isolated": 6784,
+        "opposite_sign": 47959,
+        "slow": 5370,
+        "stationary": 0,
+        "low": 11320
+      }
+    },
+    "after": {
+      "hip": {
+        "strong": 11193,
+        "same_sign": 3933,
+        "strong_both": 606,
+        "isolated": 7741,
+        "opposite_sign": 7057,
+        "slow": 0,
+        "stationary": 0,
+        "low": 2009
+      },
+      "chest": {
+        "strong": 18829,
+        "same_sign": 7317,
+        "strong_both": 606,
+        "isolated": 14074,
+        "opposite_sign": 10642,
+        "slow": 0,
+        "stationary": 0,
+        "low": 3975
+      }
+    }
+  },
+  "retained": {
+    "before": {
+      "hip": {
+        "strong": 22837,
+        "same_sign": 0,
+        "strong_both": 10146,
+        "isolated": 1538,
+        "opposite_sign": 22837,
+        "slow": 1750,
+        "stationary": 26,
+        "low": 3496
+      },
+      "chest": {
+        "strong": 29753,
+        "same_sign": 0,
+        "strong_both": 10146,
+        "isolated": 3542,
+        "opposite_sign": 29753,
+        "slow": 2994,
+        "stationary": 0,
+        "low": 5264
+      }
+    },
+    "after": {
+      "hip": {
+        "strong": 7780,
+        "same_sign": 2628,
+        "strong_both": 366,
+        "isolated": 5552,
+        "opposite_sign": 4983,
+        "slow": 0,
+        "stationary": 0,
+        "low": 1337
+      },
+      "chest": {
+        "strong": 11914,
+        "same_sign": 4630,
+        "strong_both": 366,
+        "isolated": 8969,
+        "opposite_sign": 6882,
+        "slow": 0,
+        "stationary": 0,
+        "low": 2337
+      }
+    }
+  },
+  "prior_examples": {
+    "1385": {
+      "qc": {
+        "row": 1385,
+        "motion": 10118,
+        "start": 120,
+        "avatar": "03",
+        "vj": 1622,
+        "split": "train",
+        "flags": "",
+        "ground": 0,
+        "seated": 0,
+        "airborne": 0,
+        "unsupported": 3,
+        "projected": 0.4284,
+        "max_knee_step": 0.1273,
+        "idle": 3
+      },
+      "counts": {
+        "before": {
+          "hip": {
+            "strong": 136,
+            "same_sign": 0,
+            "strong_both": 63,
+            "isolated": 0,
+            "opposite_sign": 136,
+            "slow": 0,
+            "stationary": 0,
+            "low": 80
+          },
+          "chest": {
+            "strong": 75,
+            "same_sign": 0,
+            "strong_both": 63,
+            "isolated": 0,
+            "opposite_sign": 75,
+            "slow": 0,
+            "stationary": 0,
+            "low": 14
+          }
+        },
+        "after": {
+          "hip": {
+            "strong": 34,
+            "same_sign": 9,
+            "strong_both": 0,
+            "isolated": 28,
+            "opposite_sign": 25,
+            "slow": 0,
+            "stationary": 0,
+            "low": 34
+          },
+          "chest": {
+            "strong": 21,
+            "same_sign": 9,
+            "strong_both": 0,
+            "isolated": 18,
+            "opposite_sign": 12,
+            "slow": 0,
+            "stationary": 0,
+            "low": 8
+          }
+        }
+      }
+    },
+    "1146": {
+      "qc": {
+        "row": 1146,
+        "motion": 10698,
+        "start": 3000,
+        "avatar": "05",
+        "vj": 1383,
+        "split": "quarantine",
+        "flags": "seated",
+        "ground": 0,
+        "seated": 240,
+        "airborne": 0,
+        "unsupported": 0,
+        "projected": 0.6086,
+        "max_knee_step": 0.0067,
+        "idle": 1
+      },
+      "counts": {
+        "before": {
+          "hip": {
+            "strong": 172,
+            "same_sign": 0,
+            "strong_both": 172,
+            "isolated": 0,
+            "opposite_sign": 172,
+            "slow": 172,
+            "stationary": 172,
+            "low": 172
+          },
+          "chest": {
+            "strong": 240,
+            "same_sign": 0,
+            "strong_both": 172,
+            "isolated": 36,
+            "opposite_sign": 240,
+            "slow": 228,
+            "stationary": 0,
+            "low": 240
+          }
+        },
+        "after": {
+          "hip": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          }
+        }
+      }
+    },
+    "739": {
+      "qc": {
+        "row": 739,
+        "motion": 10812,
+        "start": 345,
+        "avatar": "01",
+        "vj": 976,
+        "split": "quarantine",
+        "flags": "ground",
+        "ground": 240,
+        "seated": 0,
+        "airborne": 0,
+        "unsupported": 0,
+        "projected": 0.6059,
+        "max_knee_step": 0.0267,
+        "idle": 57
+      },
+      "counts": {
+        "before": {
+          "hip": {
+            "strong": 92,
+            "same_sign": 0,
+            "strong_both": 92,
+            "isolated": 0,
+            "opposite_sign": 92,
+            "slow": 76,
+            "stationary": 0,
+            "low": 92
+          },
+          "chest": {
+            "strong": 210,
+            "same_sign": 0,
+            "strong_both": 92,
+            "isolated": 0,
+            "opposite_sign": 210,
+            "slow": 94,
+            "stationary": 0,
+            "low": 210
+          }
+        },
+        "after": {
+          "hip": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 7,
+            "same_sign": 5,
+            "strong_both": 0,
+            "isolated": 7,
+            "opposite_sign": 2,
+            "slow": 0,
+            "stationary": 0,
+            "low": 7
+          }
+        }
+      }
+    },
+    "942": {
+      "qc": {
+        "row": 942,
+        "motion": 10038,
+        "start": 660,
+        "avatar": "05",
+        "vj": 1179,
+        "split": "train",
+        "flags": "",
+        "ground": 0,
+        "seated": 0,
+        "airborne": 0,
+        "unsupported": 9,
+        "projected": 0.4445,
+        "max_knee_step": 0.2843,
+        "idle": 0
+      },
+      "counts": {
+        "before": {
+          "hip": {
+            "strong": 119,
+            "same_sign": 0,
+            "strong_both": 1,
+            "isolated": 14,
+            "opposite_sign": 119,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 1,
+            "same_sign": 0,
+            "strong_both": 1,
+            "isolated": 0,
+            "opposite_sign": 1,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          }
+        },
+        "after": {
+          "hip": {
+            "strong": 113,
+            "same_sign": 9,
+            "strong_both": 0,
+            "isolated": 59,
+            "opposite_sign": 104,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          }
+        }
+      }
+    },
+    "352": {
+      "qc": {
+        "row": 352,
+        "motion": 10283,
+        "start": 135,
+        "avatar": "09",
+        "vj": 589,
+        "split": "train",
+        "flags": "",
+        "ground": 0,
+        "seated": 0,
+        "airborne": 0,
+        "unsupported": 2,
+        "projected": 0.5956,
+        "max_knee_step": 0.1051,
+        "idle": 0
+      },
+      "counts": {
+        "before": {
+          "hip": {
+            "strong": 92,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 36,
+            "opposite_sign": 92,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          }
+        },
+        "after": {
+          "hip": {
+            "strong": 91,
+            "same_sign": 20,
+            "strong_both": 0,
+            "isolated": 91,
+            "opposite_sign": 62,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          }
+        }
+      }
+    },
+    "1051": {
+      "qc": {
+        "row": 1051,
+        "motion": 11001,
+        "start": 60,
+        "avatar": "09",
+        "vj": 1288,
+        "split": "quarantine",
+        "flags": "idle",
+        "ground": 0,
+        "seated": 0,
+        "airborne": 0,
+        "unsupported": 0,
+        "projected": 0.7155,
+        "max_knee_step": 0.09,
+        "idle": 185
+      },
+      "counts": {
+        "before": {
+          "hip": {
+            "strong": 193,
+            "same_sign": 0,
+            "strong_both": 188,
+            "isolated": 0,
+            "opposite_sign": 193,
+            "slow": 178,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 188,
+            "same_sign": 0,
+            "strong_both": 188,
+            "isolated": 0,
+            "opposite_sign": 188,
+            "slow": 179,
+            "stationary": 0,
+            "low": 0
+          }
+        },
+        "after": {
+          "hip": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          }
+        }
+      }
+    },
+    "163": {
+      "qc": {
+        "row": 163,
+        "motion": 10445,
+        "start": 150,
+        "avatar": "08",
+        "vj": 400,
+        "split": "quarantine",
+        "flags": "airborne|unsupported",
+        "ground": 0,
+        "seated": 0,
+        "airborne": 225,
+        "unsupported": 232,
+        "projected": 0.4325,
+        "max_knee_step": 0.0248,
+        "idle": 0
+      },
+      "counts": {
+        "before": {
+          "hip": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 158,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 158,
+            "opposite_sign": 158,
+            "slow": 17,
+            "stationary": 0,
+            "low": 158
+          }
+        },
+        "after": {
+          "hip": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 32,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 32,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 32
+          }
+        }
+      }
+    },
+    "627": {
+      "qc": {
+        "row": 627,
+        "motion": 10319,
+        "start": 390,
+        "avatar": "03",
+        "vj": 864,
+        "split": "quarantine",
+        "flags": "jump_cut",
+        "ground": 0,
+        "seated": 0,
+        "airborne": 1,
+        "unsupported": 3,
+        "projected": 0.4175,
+        "max_knee_step": 0.4624,
+        "idle": 0
+      },
+      "counts": {
+        "before": {
+          "hip": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          }
+        },
+        "after": {
+          "hip": {
+            "strong": 5,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 5,
+            "opposite_sign": 5,
+            "slow": 0,
+            "stationary": 0,
+            "low": 5
+          },
+          "chest": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          }
+        }
+      }
+    },
+    "1362": {
+      "qc": {
+        "row": 1362,
+        "motion": 10930,
+        "start": 3810,
+        "avatar": "05",
+        "vj": 1599,
+        "split": "quarantine",
+        "flags": "airborne|unsupported",
+        "ground": 0,
+        "seated": 0,
+        "airborne": 64,
+        "unsupported": 65,
+        "projected": 0.4591,
+        "max_knee_step": 0.2838,
+        "idle": 0
+      },
+      "counts": {
+        "before": {
+          "hip": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 12,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 12,
+            "opposite_sign": 12,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          }
+        },
+        "after": {
+          "hip": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          }
+        }
+      }
+    },
+    "1575": {
+      "qc": {
+        "row": 1575,
+        "motion": 10942,
+        "start": 5370,
+        "avatar": "08",
+        "vj": 1812,
+        "split": "train",
+        "flags": "",
+        "ground": 0,
+        "seated": 0,
+        "airborne": 0,
+        "unsupported": 1,
+        "projected": 0.4932,
+        "max_knee_step": 0.2602,
+        "idle": 0
+      },
+      "counts": {
+        "before": {
+          "hip": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 20,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 20,
+            "slow": 0,
+            "stationary": 0,
+            "low": 9
+          }
+        },
+        "after": {
+          "hip": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          },
+          "chest": {
+            "strong": 0,
+            "same_sign": 0,
+            "strong_both": 0,
+            "isolated": 0,
+            "opposite_sign": 0,
+            "slow": 0,
+            "stationary": 0,
+            "low": 0
+          }
+        }
+      }
+    }
+  }
+}
