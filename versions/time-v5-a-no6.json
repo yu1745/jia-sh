@@ -1,0 +1,13 @@
+{
+  "version": "time-v5-a-no6",
+  "branch": "models/time-v5-a-no6",
+  "entry": "outputs/temporal_v5/actions.py",
+  "weights": [
+    {
+      "file": "outputs/temporal_v5/motion/A_no6/final.pt",
+      "sha256": "b277128c2e1f81e45a028657eeec3dc7497bb18976c11ba7183faf8b14f016c8",
+      "bytes": 5092532,
+      "archive": "artifacts/checkpoints/time-v5-a-no6/outputs/temporal_v5/motion/A_no6/final.pt"
+    }
+  ]
+}
