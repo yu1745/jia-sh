@@ -1,0 +1,41 @@
+{
+  "inference": {
+    "first_frames": 2700,
+    "max_diff_original_columns": 0.0,
+    "columns": 26
+  },
+  "identical_reports": [
+    "motion_test.json",
+    "motion_test_mix.json",
+    "visual_test.json",
+    "visual_summary.json",
+    "cross_validation.json",
+    "pca_cross_validation.json",
+    "timing_sensitivity.json",
+    "baseline_audit.json",
+    "action_comparison.json",
+    "pose_audit.json",
+    "retrieval.json",
+    "arm_test.json",
+    "signed_events.json",
+    "review_data.js",
+    "splits.json"
+  ],
+  "independent_retraining": {
+    "teacher": {
+      "tensors": 53,
+      "identical": true,
+      "max_difference": 0.0
+    },
+    "fold1_rgb_relative_515": {
+      "tensors": 44,
+      "identical": true,
+      "max_difference": 0.0
+    },
+    "probe_rgb_pseudo_125_balanced": {
+      "tensors": 34,
+      "identical": true,
+      "max_difference": 0.0
+    }
+  }
+}

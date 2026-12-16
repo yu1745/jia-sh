@@ -33,9 +33,9 @@ def phase(k):
     if k=='evaluate':
         run('verify')
         run('evaluate_motion');run('evaluate_motion','_mix')
-        run('evaluate_rgb');run('folds');run('folds','pca')
+        run('evaluate_rgb');run('folds');run('folds','pca');run('sensitivity')
         for name in ('audit','compare','diagnose','retrieval'):run(name)
-        run('arms','eval')
+        run('arms','eval');run('screen_events')
         run('review_media')
         run('review')
 if __name__=='__main__':

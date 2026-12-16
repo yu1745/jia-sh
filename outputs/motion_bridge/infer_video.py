@@ -53,8 +53,7 @@ def infer(video,framing,extra):
     enc=v2.core()
     predict=None
     if extra:
-        from pca_rgb import compress
-        from probe import loadprobe
+        from arm_head import compress,loadprobe
         p=torch.load(H/'pca.pt',weights_only=True)
         mu=p['mean'].cuda();proj=p['projection'].cuda()
         nets=[loadprobe(f'arms_pca_paired_{seed}',1312) for seed in [125,515,918]]

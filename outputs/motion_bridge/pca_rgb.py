@@ -17,12 +17,7 @@ def fit():
     print('explained',float(u[-48:].sum()/u.sum()),float(u[-160:].sum()/u.sum()))
     torch.save(dict(mean=mu.cpu(),projection=proj),HERE/'pca.pt')
     return mu,proj.cuda()
-@torch.inference_mode()
-def compress(z,mu,proj):
-    h=(z.float()-mu)@proj
-    g=h[...,:48].reshape(-1,12,7,48).permute(0,3,1,2)
-    g=F.adaptive_avg_pool2d(g,(6,4)).permute(0,2,3,1).reshape(len(z),60,-1)
-    return torch.cat([h.mean(2),g],-1).half().cpu().numpy()
+from arm_head import compress
 @torch.inference_mode()
 def run():
     mu,proj=fit()
