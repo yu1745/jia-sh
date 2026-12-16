@@ -1,0 +1,13 @@
+{
+  "version": "v5-random360",
+  "branch": "models/v5-random360",
+  "entry": "outputs/semantic_v5/azimuth.py",
+  "weights": [
+    {
+      "file": "outputs/semantic_v5/random360/best.pt",
+      "sha256": "b97f83a1c32860cc03b923da48c8c4c0e456559f54f8118784f8b01ce3e85e13",
+      "bytes": 5082151,
+      "archive": "artifacts/checkpoints/v5-random360/outputs/semantic_v5/random360/best.pt"
+    }
+  ]
+}
