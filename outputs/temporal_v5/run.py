@@ -17,11 +17,19 @@ def stage(log,script,*args):
 def ready():
     return all((CACHE/k/f'{i}.npy').is_file() for k in 'ABCD'
                for i in [*range(1964),*(f'real{j}' for j in range(63))])
+def action_controls():
+    for k in 'ABCD':
+        stage('focus_'+k,'actions.py',k)
+    stage('focus_report','focus_analysis.py')
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--wait-for-encoder',action='store_true')
+    parser.add_argument('--actions-only',action='store_true',help='Run controls after the four original arms')
     args=parser.parse_args()
     CACHE.mkdir(exist_ok=True,parents=True)
+    if args.actions_only:
+        return action_controls()
     if args.wait_for_encoder:
         while not ready():
             f=CACHE/'encode.log'
@@ -35,5 +43,6 @@ def main():
         stage('train_'+k,'experiment.py','run',k)
     stage('paired_effects','effects.py')
     stage('hip','hip.py')
+    action_controls()
     print(time.strftime('%H:%M:%S'),'complete',flush=True)
 if __name__=='__main__':main()

@@ -110,13 +110,18 @@ def evaluate(k):
 def diagnostic():
     # Keep one readout fixed to measure feature shift separately from retraining.
     net=load_model('legacy')
+    for domain,idx in [('synthetic',np.arange(D,L)),('paired',None)]:
+        frozen(net,domain,idx)
+
+def frozen(net,domain,idx):
     values={}
     for k in 'ABCD':
-        pred=predict(net,features(k))
-        r=measure(pred,True)
+        pred=predict(net,features(k,idx))
+        r=measure(pred,idx is None)
         values[k]=r
-        print(k,row(r),flush=True)
-    (ROOT/'frozen_readout.json').write_text(json.dumps(values,indent=2,allow_nan=False))
+        print(domain,k,row(r),flush=True)
+    dest='frozen_readout.json' if idx is None else 'frozen_synthetic.json'
+    (ROOT/dest).write_text(json.dumps(values,indent=2,allow_nan=False))
 
 def main():
     parser=argparse.ArgumentParser()

@@ -1,5 +1,7 @@
 """One previously identified Korean dance clip, for activation diagnostics only."""
 from sampling import *
+from experiment import load_model,predict
+from infer import combine
 import subprocess
 
 def prepare():
@@ -23,8 +25,6 @@ def prepare():
     print(x.shape)
 
 def evaluate():
-    from experiment import load_model,predict
-    from infer import combine
     x=np.load(CACHE/'hip.npz')
     features=x['features']
     names=list(lab['names'])
