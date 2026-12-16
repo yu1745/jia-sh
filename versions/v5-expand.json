@@ -1,0 +1,13 @@
+{
+  "version": "v5-expand",
+  "branch": "models/v5-expand",
+  "entry": "outputs/semantic_v5/train_main.py",
+  "weights": [
+    {
+      "file": "outputs/semantic_v5/expand/best.pt",
+      "sha256": "20e0092560e41c61eb492544232cc972acd495a5039b0ff5a2d0e50133806a97",
+      "bytes": 5082151,
+      "archive": "artifacts/checkpoints/v5-expand/outputs/semantic_v5/expand/best.pt"
+    }
+  ]
+}
