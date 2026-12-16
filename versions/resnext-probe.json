@@ -1,0 +1,25 @@
+{
+  "version": "resnext-probe",
+  "branch": "experiments/resnext-probe",
+  "entry": "outputs/resnext_probe/train.py",
+  "weights": [
+    {
+      "file": "outputs/resnext_probe/resnext/best.pt",
+      "sha256": "0818a5955639cb140216dc48ff2ee7292ac09b45deedd0d40909485b117865f1",
+      "bytes": 5280807,
+      "archive": "artifacts/checkpoints/resnext-probe/outputs/resnext_probe/resnext/best.pt"
+    },
+    {
+      "file": "outputs/resnext_probe/resnext4/best.pt",
+      "sha256": "821a2cb1dc2948cb37b2046c3dedd513fc071d2812ddd0995a687871bc1792dc",
+      "bytes": 6075495,
+      "archive": "artifacts/checkpoints/resnext-probe/outputs/resnext_probe/resnext4/best.pt"
+    },
+    {
+      "file": "outputs/resnext_probe/vjepa/best.pt",
+      "sha256": "96ee8c03bb9d8ca680a9d576e5a6d99c6b771648389f06651872ba2f210d0cbc",
+      "bytes": 5082151,
+      "archive": "artifacts/checkpoints/resnext-probe/outputs/resnext_probe/vjepa/best.pt"
+    }
+  ]
+}
