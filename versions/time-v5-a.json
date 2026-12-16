@@ -1,0 +1,25 @@
+{
+  "version": "time-v5-a",
+  "branch": "models/time-v5-a",
+  "entry": "outputs/temporal_v5/experiment.py",
+  "weights": [
+    {
+      "file": "outputs/temporal_v5/A/pre.pt",
+      "sha256": "a1b31f7bd78ec7bebec2183e53b10b249151d106bc8db5ff706e7af28a7585fb",
+      "bytes": 5173502,
+      "archive": "artifacts/checkpoints/time-v5-a/outputs/temporal_v5/A/pre.pt"
+    },
+    {
+      "file": "outputs/temporal_v5/A/joint.pt",
+      "sha256": "18061c716cc77f7ea41d04c45c531846617bdb7da39d57503e4f842a14affffc",
+      "bytes": 5173664,
+      "archive": "artifacts/checkpoints/time-v5-a/outputs/temporal_v5/A/joint.pt"
+    },
+    {
+      "file": "outputs/temporal_v5/A/best.pt",
+      "sha256": "f9fa033bc0eb9718a05ca8a066c02d6d6232c72a2abdafa584e105b70397d6bd",
+      "bytes": 5173583,
+      "archive": "artifacts/checkpoints/time-v5-a/outputs/temporal_v5/A/best.pt"
+    }
+  ]
+}
