@@ -1,0 +1,75 @@
+const {chromium}=require('../../work/node_modules/playwright'),assert=require('node:assert/strict')
+const {pathToFileURL}=require('url'),path=require('path')
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome',headless:true})
+ try {
+  const p=await b.newPage({viewport:{width:1440,height:900}})
+  p.setDefaultTimeout(4500)
+  const errors=[]
+  p.on('pageerror',e=>errors.push(String(e)))
+  p.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())})
+  await p.goto(pathToFileURL(path.resolve(__dirname,'index.html')).href)
+  const wait=()=>p.waitForSelector('.reading')
+  const click=s=>p.locator(s).click()
+  const checkFrame=async n=>{
+    await p.waitForFunction(n=>parseInt(document.querySelector('.frame').innerText)===n+1,n)
+    await p.waitForFunction(()=>!document.querySelector('video').seeking)
+    const result=await p.evaluate(f=>{
+      const v=document.querySelector('video'),id=v.src.split('/').pop().split('.')[0]
+      const x=window.signals[id][document.querySelector('select').value][f][13]
+      return [Math.floor(v.currentTime*30),document.querySelector('.reading b').textContent,(x>=0?'+':'')+x.toFixed(2)]
+    },n)
+    assert.equal(result[0],n);assert.equal(result[1],result[2])
+  }
+  await wait()
+  assert.equal(await p.locator('[role=checkbox]').count(),39)
+  const total=await p.locator('.clip').count()
+  for(let i=total-1;i>=0;i--){
+    await p.locator('.clip').nth(i).click();await wait()
+    await p.keyboard.press('Shift+ArrowRight')
+    await checkFrame(30)
+  }
+  await click('.marks button:last-child');await checkFrame(570)
+  await p.keyboard.press('ArrowRight');await checkFrame(571)
+  await click('.play');await p.waitForTimeout(500);await click('.play')
+  assert.ok(parseInt(await p.locator('.frame').innerText())>572)
+  await p.locator('select').nth(1).selectOption({index:1})
+  assert.equal(await p.locator('.reading b').count(),8)
+  await click('.reading >> nth=0');assert.equal(await p.locator('.vert').count(),2)
+  await click('.modes button:last-child');assert.equal(await p.locator('.vert').count(),4)
+  await click('.modes button:first-of-type');await click('.presets button:last-child')
+  assert.equal(await p.locator('.reading').count(),6)
+  await click('.presets button:first-child')
+  const handle=p.locator('.handle'),pos=await handle.boundingBox()
+  await p.mouse.move(pos.x+20,pos.y+10);await p.mouse.down();await p.mouse.move(pos.x+110,pos.y+50,{steps:5});await p.mouse.up()
+  assert.ok((await handle.boundingBox()).x>pos.x+60)
+  await p.keyboard.press('h');assert.equal(await p.locator('.hud').count(),0)
+  await p.keyboard.press('h');await wait()
+  await p.setViewportSize({width:390,height:844});await p.waitForTimeout(220)
+  await click('header button:last-child')
+  await p.locator('.search input').fill('hip_twist')
+  assert.equal(await p.locator('[role=checkbox]').count(),1)
+  await click('[role=checkbox]');assert.equal(await p.locator('.reading').count(),3)
+  await p.setViewportSize({width:1440,height:900})
+  await p.goto(pathToFileURL(path.resolve(__dirname,'index.html')).href+'?local=1#occlusion')
+  await wait()
+  await click('.marks button:first-child')
+  await p.waitForFunction(()=>parseInt(document.querySelector('.frame').innerText)===256)
+  assert.equal(await p.locator('select').first().inputValue(),'V4＋局部')
+  assert.equal(await p.locator('.reading').first().locator('b').last().innerText(),'—')
+  const ref=await p.evaluate(()=>window.signals.occlusion['V4＋局部'][255][38])
+  assert.equal(await p.locator('.reading').first().locator('b').first().innerText(),(ref>=0?'+':'')+ref.toFixed(2))
+  if(await p.evaluate(()=>window.catalog.clips[0].tracks.includes('V5 随机视角'))){
+    await p.goto(pathToFileURL(path.resolve(__dirname,'index.html')).href+'?azimuth=1#first')
+    await wait()
+    assert.equal(await p.locator('select').first().inputValue(),'V5 随机视角')
+    assert.equal(await p.locator('select').nth(1).inputValue(),'V5 四机位')
+    await p.keyboard.press('Shift+ArrowRight')
+    await p.waitForFunction(()=>parseInt(document.querySelector('.frame').innerText)===31)
+    const values=await p.evaluate(()=>['V5 随机视角','V5 四机位'].map(k=>window.signals.first[k][30][10]))
+    assert.deepEqual(await p.locator('.reading').first().locator('b').allTextContents(),values.map(v=>(v>=0?'+':'')+v.toFixed(2)))
+  }
+  assert.deepEqual(errors,[])
+  console.log('PASS',total,'offline clips, playback, data and frame alignment, stepping, compare, 39 controls, vertical mode, drag, phone search, local overlay.')
+ }finally{await b.close()}
+})()
