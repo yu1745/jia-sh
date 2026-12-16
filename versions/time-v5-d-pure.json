@@ -1,0 +1,19 @@
+{
+  "version": "time-v5-d-pure",
+  "branch": "models/time-v5-d-pure",
+  "entry": "outputs/temporal_v5/actions.py",
+  "weights": [
+    {
+      "file": "outputs/temporal_v5/motion/D_pure/pre.pt",
+      "sha256": "4a7841a38aa829f65b0b2884753113c123c4ae9b5e83883e4e26aaa2d8abb4f4",
+      "bytes": 4522280,
+      "archive": "artifacts/checkpoints/time-v5-d-pure/outputs/temporal_v5/motion/D_pure/pre.pt"
+    },
+    {
+      "file": "outputs/temporal_v5/motion/D_pure/final.pt",
+      "sha256": "81990a4013191bbe07effcd2c8f4008e5d88fe4f84f1d8973c022ff42d9e4106",
+      "bytes": 4522430,
+      "archive": "artifacts/checkpoints/time-v5-d-pure/outputs/temporal_v5/motion/D_pure/final.pt"
+    }
+  ]
+}
