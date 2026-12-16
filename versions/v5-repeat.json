@@ -1,7 +1,7 @@
 {
   "version": "v5-repeat",
   "branch": "models/v5-repeat",
-  "entry": "outputs/semantic_v5/azimuth.py",
+  "entry": "outputs/semantic_v5/train_main.py",
   "weights": [
     {
       "file": "outputs/semantic_v5/repeat/best.pt",
