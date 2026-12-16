@@ -67,9 +67,10 @@ def order(second,steps):
         ix[:,12:]=ex[:steps*4].reshape(steps,4)
     assert not ((ix>=N)&(ix<D)).any()
     return ix
-def train(kind,task,x,second):
+def train(kind,task,x,second,*,out=None):
     torch.manual_seed(1303)
-    out=H/f'{kind}_{task}';out.mkdir(exist_ok=True)
+    if out is None:out=H/f'{kind}_{task}'
+    out.mkdir(exist_ok=True)
     label='joint' if second else 'pre'
     t=time.time()
     model=Net(kind)
