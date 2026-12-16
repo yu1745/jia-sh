@@ -1,0 +1,1834 @@
+{
+  "summary": {
+    "main": {
+      "arm_side": {
+        "hit": [
+          0,
+          11
+        ],
+        "false_alarm": [
+          0,
+          13
+        ],
+        "stable_hit": [
+          0,
+          2
+        ],
+        "pos_median": 0.055
+      },
+      "arm_up": {
+        "hit": [
+          5,
+          28
+        ],
+        "false_alarm": [
+          0,
+          14
+        ],
+        "stable_hit": [
+          2,
+          11
+        ],
+        "pos_median": 0.219,
+        "signed_hit": [
+          5,
+          28
+        ]
+      },
+      "bend": {
+        "hit": [
+          1,
+          1
+        ],
+        "false_alarm": [
+          1,
+          7
+        ],
+        "stable_hit": [
+          0,
+          0
+        ],
+        "pos_median": 1.0
+      },
+      "hip_side": {
+        "hit": [
+          0,
+          3
+        ],
+        "false_alarm": [
+          0,
+          0
+        ],
+        "stable_hit": [
+          0,
+          0
+        ],
+        "pos_median": 0.007
+      },
+      "squat": {
+        "hit": [
+          2,
+          3
+        ],
+        "false_alarm": [
+          0,
+          8
+        ],
+        "stable_hit": [
+          0,
+          0
+        ],
+        "pos_median": 0.764
+      },
+      "turn": {
+        "hit": [
+          5,
+          6
+        ],
+        "false_alarm": [
+          4,
+          14
+        ],
+        "stable_hit": [
+          0,
+          0
+        ],
+        "pos_median": 0.619
+      }
+    },
+    "extra": {
+      "arm_side": {
+        "hit": [
+          0,
+          1
+        ],
+        "false_alarm": [
+          0,
+          3
+        ],
+        "stable_hit": [
+          0,
+          1
+        ],
+        "pos_median": 0.029
+      },
+      "arm_up": {
+        "hit": [
+          1,
+          12
+        ],
+        "false_alarm": [
+          0,
+          3
+        ],
+        "stable_hit": [
+          0,
+          4
+        ],
+        "pos_median": 0.274,
+        "signed_hit": [
+          1,
+          12
+        ]
+      },
+      "bend": {
+        "hit": [
+          0,
+          0
+        ],
+        "false_alarm": [
+          1,
+          2
+        ],
+        "stable_hit": [
+          0,
+          0
+        ],
+        "pos_median": null
+      },
+      "hip_side": {
+        "hit": [
+          0,
+          2
+        ],
+        "false_alarm": [
+          0,
+          0
+        ],
+        "stable_hit": [
+          0,
+          0
+        ],
+        "pos_median": 0.013
+      },
+      "squat": {
+        "hit": [
+          0,
+          0
+        ],
+        "false_alarm": [
+          0,
+          3
+        ],
+        "stable_hit": [
+          0,
+          0
+        ],
+        "pos_median": null
+      },
+      "turn": {
+        "hit": [
+          2,
+          2
+        ],
+        "false_alarm": [
+          2,
+          4
+        ],
+        "stable_hit": [
+          0,
+          0
+        ],
+        "pos_median": 0.584
+      }
+    },
+    "all": {
+      "arm_side": {
+        "hit": [
+          0,
+          12
+        ],
+        "false_alarm": [
+          0,
+          16
+        ],
+        "stable_hit": [
+          0,
+          3
+        ],
+        "pos_median": 0.055
+      },
+      "arm_up": {
+        "hit": [
+          6,
+          40
+        ],
+        "false_alarm": [
+          0,
+          17
+        ],
+        "stable_hit": [
+          2,
+          15
+        ],
+        "pos_median": 0.232,
+        "signed_hit": [
+          6,
+          40
+        ]
+      },
+      "bend": {
+        "hit": [
+          1,
+          1
+        ],
+        "false_alarm": [
+          2,
+          9
+        ],
+        "stable_hit": [
+          0,
+          0
+        ],
+        "pos_median": 1.0
+      },
+      "hip_side": {
+        "hit": [
+          0,
+          5
+        ],
+        "false_alarm": [
+          0,
+          0
+        ],
+        "stable_hit": [
+          0,
+          0
+        ],
+        "pos_median": 0.009
+      },
+      "squat": {
+        "hit": [
+          2,
+          3
+        ],
+        "false_alarm": [
+          0,
+          11
+        ],
+        "stable_hit": [
+          0,
+          0
+        ],
+        "pos_median": 0.764
+      },
+      "turn": {
+        "hit": [
+          7,
+          8
+        ],
+        "false_alarm": [
+          6,
+          18
+        ],
+        "stable_hit": [
+          0,
+          0
+        ],
+        "pos_median": 0.619
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "A001",
+      "action": "turn",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.28451,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A002",
+      "action": "arm_side",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.04365,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A003",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.11522,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A005",
+      "action": "turn",
+      "source": "first",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 1.0,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A007",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "main",
+      "state": "present",
+      "stable": true,
+      "peak": 0.14229,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A008",
+      "action": "turn",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.05024,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A009",
+      "action": "bend",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.08825,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A010",
+      "action": "squat",
+      "source": "first",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.32967,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A011",
+      "action": "hip_side",
+      "source": "first",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.00702,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A013",
+      "action": "hip_side",
+      "source": "first",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.0086,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A014",
+      "action": "turn",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.44675,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A015",
+      "action": "bend",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.07994,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A019",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": true,
+      "peak": 0.38374,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A021",
+      "action": "squat",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.02978,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A022",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "main",
+      "state": "present",
+      "stable": true,
+      "peak": 0.54921,
+      "hit": true,
+      "sign_updown": true
+    },
+    {
+      "id": "A023",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "main",
+      "state": "present",
+      "stable": true,
+      "peak": 0.2939,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A024",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.19474,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A025",
+      "action": "arm_side",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.06188,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A026",
+      "action": "arm_side",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": true,
+      "peak": 0.02137,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A027",
+      "action": "turn",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.75915,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A030",
+      "action": "arm_side",
+      "source": "first",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.0399,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A031",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.28739,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A032",
+      "action": "bend",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.35847,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A033",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.34919,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A034",
+      "action": "squat",
+      "source": "first",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.83326,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A035",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.17677,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A036",
+      "action": "arm_side",
+      "source": "first",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.03377,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A038",
+      "action": "bend",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.24645,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A039",
+      "action": "turn",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.57674,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A040",
+      "action": "squat",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": true,
+      "peak": 0.12705,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A041",
+      "action": "arm_side",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": true,
+      "peak": 0.10447,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A042",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": true,
+      "peak": 0.09207,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A043",
+      "action": "turn",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.34966,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A044",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": true,
+      "peak": 0.58065,
+      "hit": true,
+      "sign_updown": true
+    },
+    {
+      "id": "A046",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": true,
+      "peak": 0.20246,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A047",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.25541,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A048",
+      "action": "squat",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.12578,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A050",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": true,
+      "peak": 0.09891,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A051",
+      "action": "hip_side",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.00304,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A052",
+      "action": "turn",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.72738,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A053",
+      "action": "bend",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.16024,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A054",
+      "action": "squat",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.33796,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A055",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.08644,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A056",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.38009,
+      "hit": true,
+      "sign_updown": true
+    },
+    {
+      "id": "A057",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": true,
+      "peak": 0.25437,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A058",
+      "action": "arm_side",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.04541,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A059",
+      "action": "arm_side",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.10862,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A060",
+      "action": "arm_side",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": true,
+      "peak": 0.12845,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A062",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.20066,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A063",
+      "action": "arm_side",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": true,
+      "peak": 0.1092,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A064",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.19971,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A065",
+      "action": "arm_side",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.03896,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A066",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.17695,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A067",
+      "action": "turn",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.29215,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A068",
+      "action": "squat",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.18898,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A069",
+      "action": "bend",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.30306,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A070",
+      "action": "arm_side",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.05481,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A071",
+      "action": "arm_side",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.0551,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A072",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.95944,
+      "hit": true,
+      "sign_updown": true
+    },
+    {
+      "id": "A073",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.21918,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A075",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": true,
+      "peak": 0.12667,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A077",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.18321,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A078",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.11581,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A079",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.30324,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A081",
+      "action": "turn",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.20737,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A082",
+      "action": "arm_up",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.13319,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A086",
+      "action": "arm_up",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.21969,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A087",
+      "action": "arm_side",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.08388,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A089",
+      "action": "arm_up",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.2621,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A090",
+      "action": "arm_up",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.15386,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A092",
+      "action": "turn",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.09982,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A093",
+      "action": "arm_side",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.06796,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A094",
+      "action": "arm_up",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.09138,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A103",
+      "action": "turn",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.15887,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A105",
+      "action": "arm_up",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "absent",
+      "stable": true,
+      "peak": 0.11559,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A106",
+      "action": "arm_side",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.03601,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A108",
+      "action": "arm_side",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.10871,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A110",
+      "action": "arm_up",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "present",
+      "stable": true,
+      "peak": 0.07057,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A111",
+      "action": "arm_up",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.07533,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A112",
+      "action": "arm_side",
+      "source": "occlusion",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.0625,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A113",
+      "action": "turn",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.14999,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A114",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.2164,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A115",
+      "action": "arm_side",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.04582,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A116",
+      "action": "squat",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.12451,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A117",
+      "action": "bend",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.17626,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A119",
+      "action": "arm_side",
+      "source": "wide",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.08557,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A120",
+      "action": "arm_side",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": true,
+      "peak": 0.05558,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A121",
+      "action": "bend",
+      "source": "wide",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 1.0,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A122",
+      "action": "arm_side",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.10389,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A124",
+      "action": "turn",
+      "source": "wide",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.66036,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A125",
+      "action": "squat",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.12115,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A126",
+      "action": "turn",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.18836,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A128",
+      "action": "squat",
+      "source": "wide",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.76376,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A129",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.27151,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A130",
+      "action": "arm_side",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.0364,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A131",
+      "action": "turn",
+      "source": "wide",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.28183,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A132",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.25677,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A133",
+      "action": "arm_side",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.07205,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A134",
+      "action": "turn",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.49176,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A135",
+      "action": "squat",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.07392,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A136",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "main",
+      "state": "present",
+      "stable": true,
+      "peak": 0.29257,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A137",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.22928,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A138",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "main",
+      "state": "present",
+      "stable": true,
+      "peak": 0.30583,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A139",
+      "action": "turn",
+      "source": "wide",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.50482,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A140",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 0.63698,
+      "hit": true,
+      "sign_updown": true
+    },
+    {
+      "id": "A142",
+      "action": "turn",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.25023,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A146",
+      "action": "turn",
+      "source": "wide",
+      "subset": "main",
+      "state": "present",
+      "stable": false,
+      "peak": 1.0,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A147",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "main",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.23991,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A148",
+      "action": "turn",
+      "source": "first",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.56148,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A149",
+      "action": "bend",
+      "source": "first",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.21507,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A150",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "extra",
+      "state": "present",
+      "stable": true,
+      "peak": 0.09897,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A151",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "extra",
+      "state": "present",
+      "stable": true,
+      "peak": 0.0986,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A152",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "extra",
+      "state": "present",
+      "stable": false,
+      "peak": 0.2463,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A153",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "extra",
+      "state": "present",
+      "stable": false,
+      "peak": 0.30185,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A154",
+      "action": "squat",
+      "source": "first",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.2472,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A155",
+      "action": "arm_up",
+      "source": "first",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.186,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A156",
+      "action": "arm_side",
+      "source": "first",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.14739,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A157",
+      "action": "turn",
+      "source": "second",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.50725,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A158",
+      "action": "bend",
+      "source": "second",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.3932,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A159",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.23206,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A160",
+      "action": "arm_side",
+      "source": "second",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.10068,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A161",
+      "action": "hip_side",
+      "source": "second",
+      "subset": "extra",
+      "state": "present",
+      "stable": false,
+      "peak": 0.01467,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A162",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "extra",
+      "state": "present",
+      "stable": false,
+      "peak": 0.36081,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A163",
+      "action": "hip_side",
+      "source": "second",
+      "subset": "extra",
+      "state": "present",
+      "stable": false,
+      "peak": 0.01118,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A165",
+      "action": "arm_up",
+      "source": "second",
+      "subset": "extra",
+      "state": "present",
+      "stable": true,
+      "peak": 0.36087,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A166",
+      "action": "squat",
+      "source": "second",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.14773,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A175",
+      "action": "turn",
+      "source": "occlusion",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.11609,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A176",
+      "action": "arm_side",
+      "source": "occlusion",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.09594,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A177",
+      "action": "arm_up",
+      "source": "occlusion",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.25448,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A180",
+      "action": "turn",
+      "source": "wide",
+      "subset": "extra",
+      "state": "present",
+      "stable": false,
+      "peak": 0.46943,
+      "hit": true,
+      "sign_updown": null
+    },
+    {
+      "id": "A181",
+      "action": "squat",
+      "source": "wide",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.09325,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A182",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "extra",
+      "state": "present",
+      "stable": false,
+      "peak": 0.1035,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A183",
+      "action": "turn",
+      "source": "wide",
+      "subset": "extra",
+      "state": "absent",
+      "stable": false,
+      "peak": 0.28686,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A185",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "extra",
+      "state": "present",
+      "stable": false,
+      "peak": 0.20183,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A186",
+      "action": "arm_side",
+      "source": "wide",
+      "subset": "extra",
+      "state": "present",
+      "stable": true,
+      "peak": 0.02947,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A187",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "extra",
+      "state": "present",
+      "stable": true,
+      "peak": 0.33231,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A189",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "extra",
+      "state": "present",
+      "stable": false,
+      "peak": 0.80261,
+      "hit": true,
+      "sign_updown": true
+    },
+    {
+      "id": "A190",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "extra",
+      "state": "present",
+      "stable": false,
+      "peak": 0.34923,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A191",
+      "action": "arm_up",
+      "source": "wide",
+      "subset": "extra",
+      "state": "present",
+      "stable": false,
+      "peak": 0.23458,
+      "hit": false,
+      "sign_updown": null
+    },
+    {
+      "id": "A192",
+      "action": "turn",
+      "source": "wide",
+      "subset": "extra",
+      "state": "present",
+      "stable": false,
+      "peak": 0.69871,
+      "hit": true,
+      "sign_updown": null
+    }
+  ]
+}

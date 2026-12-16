@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动作复核 · 语义六轴</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#182722;font:15px/1.6 "Geist","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;--green:#196650;--line:#d6dcd7;min-height:100dvh}
+main{width:min(1360px,96%);margin:auto;padding:20px 10px 24px}header,.bar,nav,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:16px}h1{font-size:26px;letter-spacing:-.7px;margin:0}h2{font-size:21px;line-height:1.35;margin:5px 0}
+.small,label,footer{font-size:13px;color:#51655b}button,select{font:inherit;border:1px solid #cad4ce;border-radius:7px;background:white;color:#1c342b;padding:7px 12px;max-width:100%;cursor:pointer;transition:background .15s,transform .15s}
+button:hover,select:hover{background:#e2eee7}button:active{transform:scale(.98)}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #5bab95;outline-offset:3px}
+.main{color:white;background:var(--green);border-color:var(--green)}.main:hover{background:#174f40}
+.filters{display:grid;grid-template-columns:repeat(5,minmax(90px,1fr)) minmax(210px,2fr);gap:10px;padding-block:12px 18px;border-top:1px solid var(--line)}
+label select{display:block;width:100%;font-size:14px;margin-top:3px}
+.viewer{background:white;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:minmax(320px,36%) 1fr;overflow:hidden}
+aside{background:#14231e;color:#f3f5f2;display:flex;flex-direction:column;justify-content:center;min-width:0}
+video{width:100%;height:clamp(380px,58vh,640px);object-fit:contain;display:block;background:#101b18}
+nav{padding:14px;justify-content:center;gap:8px}nav button,nav select{font-size:13px;color:white;background:#2c4039;border-color:#485c55;padding:6px 11px}nav button:hover,nav select:hover{background:#486055}
+article{min-width:0;padding:20px 26px;display:flex;flex-direction:column;justify-content:center}
+.bar{justify-content:space-between}#id{font-weight:bold;color:var(--green)}#note{margin:3px 0 14px;min-height:24px}
+#time{font:600 19px "Consolas",monospace}
+#traces{border-block:1px solid var(--line);padding:6px 0}canvas{display:block;width:100%;height:64px;cursor:crosshair;touch-action:none}
+.trace{display:grid;grid-template-columns:145px 1fr 54px;gap:9px;align-items:center;padding:6px 0;font-size:14px}
+.trace+.trace{border-top:1px solid #ecf0ed}.value{text-align:right;font:16px "Consolas",monospace}
+#legend{margin-top:12px}.tools{margin-top:16px}.tools label{flex:1;min-width:140px}footer{margin-top:14px}#msg{text-align:center;padding:6px;font-size:13px}#msg:empty{display:none}
+@media(max-width:850px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.viewer{grid-template-columns:1fr}video{height:40vh}article{padding:14px}.trace{grid-template-columns:105px 1fr 46px;gap:5px;font-size:13px}button,select{padding:6px}h1{font-size:21px}nav{gap:4px;padding:8px}main{padding:12px 2px}.value{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main>
+<header><div><h1>动作复核</h1><span class="small">语义六轴　/　4 段原视频　/　342 条独立目视记录</span></div>
+<div class="bar"><span id="counter"></span><button id="prev">上一条</button><button class="main" id="next">下一条</button></div></header>
+<div class="filters">
+<label>原视频<select id="source"></select></label><label>动作<select id="action"></select></label>
+<label>目视判断<select id="status"></select></label><label>躯干<select id="trunk"></select></label>
+<label>置信度<select id="confidence"></select></label><label>区间<select id="event"></select></label>
+</div>
+<div id="empty" hidden>没有符合条件的记录，请放宽筛选。</div>
+<div class="viewer" id="viewer">
+<aside><video id="video" muted playsinline preload="auto" aria-label="原始舞蹈视频，无声复核副本"></video>
+<div aria-live="polite" id="msg">正在读取本地视频</div>
+<nav><button id="back">退一帧</button><button id="play" class="main">播放</button><button id="step">进一帧</button><button id="peak">定位峰值</button>
+<select aria-label="播放速度" id="speed"><option value="0.25">0.25 倍</option><option value="0.5" selected>0.5 倍</option><option value="1">原速</option></select></nav></aside>
+<article>
+<div class="bar"><span id="id"></span><span id="time"></span></div>
+<h2 id="title"></h2><p id="note"></p>
+<div id="traces"></div><div class="small" id="legend"></div>
+<div class="tools"><label>我的复核<select id="edit"><option value="">待复核</option><option>同意原标注</option><option>有动作</option><option>无动作</option><option>方向相反</option><option>无法判断</option></select></label><button id="export">导出我的复核</button><span id="saved" class="small" aria-live="polite"></span></div>
+</article></div>
+<footer>浅绿色为目视区间，深色竖线为播放位置，横向虚线为 0.35 响应阈值。点击曲线可以定位。左右依画面标注，曲线仅展示强度绝对值。原视频按 30 帧每秒播放，无声。复核意见仅保存在当前浏览器，可导出 JSON，不会改写训练数据。</footer>
+</main>
+<script src="review_data.js"></script>
+<script>
+const $=id=>document.getElementById(id), v=$('video'), rows=DATA.rows;
+const labels={first:'第一段',second:'第二段',wide:'横屏',occlusion:'黑裙出画',arm_side:'水平挥臂',arm_up:'上下挥臂',upper_side:'上身侧移',hip_side:'顶胯',turn:'转身',squat:'下蹲',bend:'俯身',present:'有动作',absent:'无动作',unknown:'无法判断',stable:'稳定',moving:'运动中',high:'高',medium:'中',up:'向上',down:'向下',screen_left:'画面左',screen_right:'画面右',forward:'向前',opposing:'双臂反向',none:''};
+let list=[],idx=0,row,start,end,center,edits={},traces=[],frame=0,source='',raf=0;
+const key='semantic-bridge-review-20261216';
+try{edits=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+const filters=['source','action','status','trunk','confidence'];
+const fmt=x=>(x/30).toFixed(2)+' s';
+const opt=(s,x,y)=>s.add(new Option(x,y));
+for(const f of filters){opt($(f),'全部','');for(const k of new Set(rows.map(r=>r[f])))opt($(f),labels[k],k);$(f).onchange=filter}
+function filter(){
+ list=rows.filter(r=>filters.every(f=>!$(f).value||r[f]===$(f).value));$('event').replaceChildren();
+ list.forEach((r,i)=>opt($('event'),r.id+' · '+labels[r.source]+' · '+fmt(r.start_f),i));
+ $('empty').hidden=!!list.length;$('viewer').style.display=list.length?'':'none';
+ $('next').disabled=$('prev').disabled=$('event').disabled=!list.length;
+ if(list.length)show(0);else{v.pause();$('counter').textContent='0 条'}
+}
+function jump(f){v.currentTime=Math.max(start,Math.min(end-1,f))/30+.0002;draw()}
+function show(i){
+ v.pause();idx=(i+list.length)%list.length;row=list[idx];$('event').value=idx;
+ const r=row, n=DATA.signals[r.source][0][0].length;
+ start=Math.max(0,r.start_f-36);end=Math.min(n,r.end_f+36);center=r.peak_f??Math.floor((r.start_f+r.end_f)/2);
+ $('peak').textContent=r.peak_f===null?'定位中点':'定位峰值';
+ $('id').textContent=r.id+'　'+labels[r.source]+'　'+fmt(r.start_f)+' – '+fmt(r.end_f);
+ $('counter').textContent=(idx+1)+' / '+list.length;
+ $('title').textContent=[labels[r.action],labels[r.status],labels[r.direction]].filter(Boolean).join(' · ');
+ $('note').textContent=r.note;$('edit').value=edits[r.id]||'';count();
+ const arm=r.action.startsWith('arm_'),k=r.action==='upper_side'?'chest_side':r.action;
+ const a=DATA.signals[r.source];
+ traces=[['冻结版 v2',a[0],k],['动作 Token',a[1],k]];
+ if(arm)traces.push(['二维轨迹参考',a[2],k],['RGB 手臂分支',a[3],k]);
+ $('legend').textContent=arm?'前两行按身体局部方向计分，后两行按画面方向计分。二维轨迹来自 RTMPose，只作诊断。':r.action==='upper_side'?'上身侧移沿用顶胸通道作参考，两者定义不同。':'转身强度是独立的动作通道，不能直接代表偏航角是否正确。';
+ $('traces').replaceChildren();
+ traces=traces.map(([name,arr,k],i)=>{
+ const div=document.createElement('div');div.className='trace';const c=document.createElement('canvas'),out=document.createElement('span'),lab=document.createElement('span');lab.textContent=name;out.className='value';c.tabIndex=0;c.setAttribute('aria-label',name+'响应曲线');
+ div.append(lab,c,out);$('traces').append(div);
+ c.onpointerdown=e=>{v.pause();jump(Math.floor(start+(e.clientX-c.getBoundingClientRect().left)/c.clientWidth*(end-start)))};
+ c.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();v.pause();jump(frame+(e.key==='ArrowRight'?1:-1))}};
+ return {c,out,arr:arr[DATA.rules.indexOf(k)]}
+ });
+ if(source!==r.source){source=r.source;$('msg').textContent='正在读取本地视频';v.src='assets/videos/'+source+'-30fps.mp4';v.load()}
+ if(v.readyState)jump(center);draw()
+}
+function draw(){
+ if(!row)return;frame=Math.floor(v.currentTime*30+.001);$('time').textContent=fmt(frame);
+ for(const {c,out,arr} of traces){
+ const w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;
+ if(!w)continue;
+ c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);
+ const x=t=>(t-start)/(end-start)*w,y=u=>h-4-u*(h-9);
+ g.fillStyle='#e3f2e9';g.fillRect(x(row.start_f),0,x(row.end_f)-x(row.start_f),h);
+ g.strokeStyle='#94a49a';g.setLineDash([4,4]);g.beginPath();g.moveTo(0,y(.35));g.lineTo(w,y(.35));g.stroke();g.setLineDash([]);
+ g.beginPath();g.strokeStyle='#207254';g.lineWidth=1.9;
+ for(let f=start;f<end;f++)g.lineTo(x(f),y(arr[f]/1000));g.stroke();
+ g.fillStyle='#132620';g.fillRect(x(frame),0,1.4,h);
+ out.textContent=((arr[frame]||0)/1000).toFixed(2)
+ }
+}
+function tick(){if(v.paused)return;if(v.currentTime>=end/30)jump(start);draw();raf=requestAnimationFrame(tick)}
+v.onloadedmetadata=()=>{v.playbackRate=+$('speed').value;jump(center)};
+v.oncanplay=()=>{$('msg').textContent=''};v.onerror=()=>{$('msg').textContent='视频加载失败，请检查本地 assets/videos 目录'};
+v.onseeked=draw;v.onplay=()=>{$('play').textContent='暂停';cancelAnimationFrame(raf);tick()};v.onpause=()=>{$('play').textContent='播放';cancelAnimationFrame(raf);draw()};
+$('play').onclick=()=>v.paused?v.play():v.pause();$('speed').onchange=()=>v.playbackRate=+$('speed').value;
+$('back').onclick=()=>{v.pause();jump(frame-1)};$('step').onclick=()=>{v.pause();jump(frame+1)};$('peak').onclick=()=>{v.pause();jump(center)};
+$('event').onchange=()=>show(+$('event').value);$('next').onclick=()=>show(idx+1);$('prev').onclick=()=>show(idx-1);
+function count(){$('saved').textContent='已复核 '+Object.keys(edits).length+' 条'}
+$('edit').onchange=()=>{if($('edit').value)edits[row.id]=$('edit').value;else delete edits[row.id];count();try{localStorage.setItem(key,JSON.stringify(edits))}catch{$('saved').textContent='无法保存，请导出'}}
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(edits,null,2)],{type:'application/json'}));a.download='review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+window.onresize=draw;filter();show(Math.max(0,list.findIndex(r=>r.action==='arm_side'&&r.status==='present'&&r.trunk==='stable'&&r.confidence==='high'&&r.direction!=='opposing'&&r.review_fps==='30')));
+</script></html>

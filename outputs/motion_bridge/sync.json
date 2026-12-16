@@ -1,0 +1,569 @@
+[
+  {
+    "key": "seq1_angry",
+    "video_s": 5.52,
+    "mocap_s": 6.920833333333333,
+    "offset_s": 0.872,
+    "norm_error": 0.2404,
+    "unaligned_error": 0.3276,
+    "valid": 156
+  },
+  {
+    "key": "seq1_content",
+    "video_s": 9.56,
+    "mocap_s": 9.8,
+    "offset_s": 0.01,
+    "norm_error": 0.1409,
+    "unaligned_error": 0.141,
+    "valid": 240
+  },
+  {
+    "key": "seq1_explanation",
+    "video_s": 13.84,
+    "mocap_s": 11.6,
+    "offset_s": -0.91,
+    "norm_error": 0.1905,
+    "unaligned_error": 0.2672,
+    "valid": 240
+  },
+  {
+    "key": "seq1_fearful",
+    "video_s": 10.56,
+    "mocap_s": 13.4,
+    "offset_s": 1.77,
+    "norm_error": 0.139,
+    "unaligned_error": 0.3118,
+    "valid": 240
+  },
+  {
+    "key": "seq1_joy",
+    "video_s": 8.44,
+    "mocap_s": 7.879166666666666,
+    "offset_s": -0.01,
+    "norm_error": 0.1512,
+    "unaligned_error": 0.1529,
+    "valid": 231
+  },
+  {
+    "key": "seq1_neutral",
+    "video_s": 8.24,
+    "mocap_s": 8.558333333333334,
+    "offset_s": 0.11,
+    "norm_error": 0.1547,
+    "unaligned_error": 0.1623,
+    "valid": 238
+  },
+  {
+    "key": "seq1_sad",
+    "video_s": 11.24,
+    "mocap_s": 12.441666666666666,
+    "offset_s": 0.11,
+    "norm_error": 0.142,
+    "unaligned_error": 0.1479,
+    "valid": 240
+  },
+  {
+    "key": "seq2_angry",
+    "video_s": 3.2,
+    "mocap_s": 5.920833333333333,
+    "offset_s": 1.17,
+    "norm_error": 0.1504,
+    "unaligned_error": 0.3899,
+    "valid": 86
+  },
+  {
+    "key": "seq2_content",
+    "video_s": 5.4,
+    "mocap_s": 7.6,
+    "offset_s": 0.96,
+    "norm_error": 0.1364,
+    "unaligned_error": 0.312,
+    "valid": 152
+  },
+  {
+    "key": "seq2_explanation",
+    "video_s": 14.04,
+    "mocap_s": 17.441666666666666,
+    "offset_s": 2.02,
+    "norm_error": 0.1553,
+    "unaligned_error": 0.2792,
+    "valid": 240
+  },
+  {
+    "key": "seq2_fearful",
+    "video_s": 9.24,
+    "mocap_s": 12.241666666666667,
+    "offset_s": 1.45,
+    "norm_error": 0.1309,
+    "unaligned_error": 0.2553,
+    "valid": 240
+  },
+  {
+    "key": "seq2_joy",
+    "video_s": 8.48,
+    "mocap_s": 9.358333333333333,
+    "offset_s": 0.03,
+    "norm_error": 0.1441,
+    "unaligned_error": 0.1449,
+    "valid": 240
+  },
+  {
+    "key": "seq2_neutral",
+    "video_s": 7.96,
+    "mocap_s": 9.441666666666666,
+    "offset_s": -0.06,
+    "norm_error": 0.136,
+    "unaligned_error": 0.138,
+    "valid": 230
+  },
+  {
+    "key": "seq2_sad",
+    "video_s": 10.24,
+    "mocap_s": 13.158333333333333,
+    "offset_s": -0.2,
+    "norm_error": 0.1768,
+    "unaligned_error": 0.1808,
+    "valid": 240
+  },
+  {
+    "key": "seq3_angry",
+    "video_s": 5.64,
+    "mocap_s": 6.241666666666666,
+    "offset_s": 0.834,
+    "norm_error": 0.1452,
+    "unaligned_error": 0.4373,
+    "valid": 158
+  },
+  {
+    "key": "seq3_content",
+    "video_s": 10.88,
+    "mocap_s": 11.2,
+    "offset_s": -0.08,
+    "norm_error": 0.1565,
+    "unaligned_error": 0.1631,
+    "valid": 240
+  },
+  {
+    "key": "seq3_explanation",
+    "video_s": 20.12,
+    "mocap_s": 21.8,
+    "offset_s": 0.58,
+    "norm_error": 0.1515,
+    "unaligned_error": 0.213,
+    "valid": 240
+  },
+  {
+    "key": "seq3_fearful",
+    "video_s": 10.68,
+    "mocap_s": 12.0,
+    "offset_s": 1.39,
+    "norm_error": 0.1617,
+    "unaligned_error": 0.4092,
+    "valid": 240
+  },
+  {
+    "key": "seq3_joy",
+    "video_s": 10.08,
+    "mocap_s": 8.841666666666667,
+    "offset_s": 0.11,
+    "norm_error": 0.1949,
+    "unaligned_error": 0.214,
+    "valid": 231
+  },
+  {
+    "key": "seq3_neutral",
+    "video_s": 9.76,
+    "mocap_s": 11.6,
+    "offset_s": 0.99,
+    "norm_error": 0.1616,
+    "unaligned_error": 0.3705,
+    "valid": 240
+  },
+  {
+    "key": "seq3_sad",
+    "video_s": 11.72,
+    "mocap_s": 12.041666666666666,
+    "offset_s": 0.26,
+    "norm_error": 0.148,
+    "unaligned_error": 0.1863,
+    "valid": 240
+  },
+  {
+    "key": "seq4_angry",
+    "video_s": 6.6,
+    "mocap_s": 8.720833333333333,
+    "offset_s": 0.96,
+    "norm_error": 0.1509,
+    "unaligned_error": 0.3927,
+    "valid": 188
+  },
+  {
+    "key": "seq4_content",
+    "video_s": 11.12,
+    "mocap_s": 13.4,
+    "offset_s": 1.63,
+    "norm_error": 0.1433,
+    "unaligned_error": 0.3972,
+    "valid": 240
+  },
+  {
+    "key": "seq4_explanation",
+    "video_s": 16.76,
+    "mocap_s": 17.679166666666667,
+    "offset_s": -0.24,
+    "norm_error": 0.1389,
+    "unaligned_error": 0.1698,
+    "valid": 240
+  },
+  {
+    "key": "seq4_fearful",
+    "video_s": 10.72,
+    "mocap_s": 13.641666666666667,
+    "offset_s": 1.63,
+    "norm_error": 0.1448,
+    "unaligned_error": 0.3639,
+    "valid": 240
+  },
+  {
+    "key": "seq4_joy",
+    "video_s": 6.32,
+    "mocap_s": 7.441666666666666,
+    "offset_s": 0.62,
+    "norm_error": 0.1357,
+    "unaligned_error": 0.3409,
+    "valid": 180
+  },
+  {
+    "key": "seq4_neutral",
+    "video_s": 9.08,
+    "mocap_s": 10.479166666666666,
+    "offset_s": 0.98,
+    "norm_error": 0.1373,
+    "unaligned_error": 0.3585,
+    "valid": 240
+  },
+  {
+    "key": "seq4_sad",
+    "video_s": 12.6,
+    "mocap_s": 16.320833333333333,
+    "offset_s": 2.01,
+    "norm_error": 0.139,
+    "unaligned_error": 0.4007,
+    "valid": 240
+  },
+  {
+    "key": "seq5_angry",
+    "video_s": 8.48,
+    "mocap_s": 9.8,
+    "offset_s": 0.71,
+    "norm_error": 0.1494,
+    "unaligned_error": 0.2875,
+    "valid": 240
+  },
+  {
+    "key": "seq5_content",
+    "video_s": 7.0,
+    "mocap_s": 8.4,
+    "offset_s": 0.44,
+    "norm_error": 0.1605,
+    "unaligned_error": 0.2607,
+    "valid": 200
+  },
+  {
+    "key": "seq5_explanation",
+    "video_s": 20.4,
+    "mocap_s": 21.6,
+    "offset_s": 1.09,
+    "norm_error": 0.1516,
+    "unaligned_error": 0.236,
+    "valid": 240
+  },
+  {
+    "key": "seq5_fearful",
+    "video_s": 9.72,
+    "mocap_s": 11.841666666666667,
+    "offset_s": 0.96,
+    "norm_error": 0.1474,
+    "unaligned_error": 0.2904,
+    "valid": 240
+  },
+  {
+    "key": "seq5_joy",
+    "video_s": 7.52,
+    "mocap_s": 9.241666666666667,
+    "offset_s": 1.16,
+    "norm_error": 0.1387,
+    "unaligned_error": 0.3606,
+    "valid": 216
+  },
+  {
+    "key": "seq5_neutral",
+    "video_s": 9.08,
+    "mocap_s": 9.841666666666667,
+    "offset_s": 0.04,
+    "norm_error": 0.1453,
+    "unaligned_error": 0.1468,
+    "valid": 240
+  },
+  {
+    "key": "seq5_sad",
+    "video_s": 11.8,
+    "mocap_s": 13.479166666666666,
+    "offset_s": 0.66,
+    "norm_error": 0.1472,
+    "unaligned_error": 0.2473,
+    "valid": 240
+  },
+  {
+    "key": "seq6_angry",
+    "video_s": 8.6,
+    "mocap_s": 9.879166666666666,
+    "offset_s": 0.08,
+    "norm_error": 0.1764,
+    "unaligned_error": 0.1874,
+    "valid": 240
+  },
+  {
+    "key": "seq6_content",
+    "video_s": 7.76,
+    "mocap_s": 10.279166666666667,
+    "offset_s": 1.74,
+    "norm_error": 0.1911,
+    "unaligned_error": 0.4557,
+    "valid": 223
+  },
+  {
+    "key": "seq6_explanation",
+    "video_s": 27.88,
+    "mocap_s": 27.558333333333334,
+    "offset_s": -0.6,
+    "norm_error": 0.1613,
+    "unaligned_error": 0.1888,
+    "valid": 240
+  },
+  {
+    "key": "seq6_fearful",
+    "video_s": 13.32,
+    "mocap_s": 15.4,
+    "offset_s": 1.37,
+    "norm_error": 0.1624,
+    "unaligned_error": 0.3431,
+    "valid": 240
+  },
+  {
+    "key": "seq6_joy",
+    "video_s": 7.48,
+    "mocap_s": 9.2,
+    "offset_s": 1.05,
+    "norm_error": 0.1923,
+    "unaligned_error": 0.4473,
+    "valid": 215
+  },
+  {
+    "key": "seq6_neutral",
+    "video_s": 10.08,
+    "mocap_s": 12.2,
+    "offset_s": 1.34,
+    "norm_error": 0.1629,
+    "unaligned_error": 0.3507,
+    "valid": 240
+  },
+  {
+    "key": "seq6_sad",
+    "video_s": 13.28,
+    "mocap_s": 15.358333333333333,
+    "offset_s": 1.74,
+    "norm_error": 0.1911,
+    "unaligned_error": 0.4302,
+    "valid": 240
+  },
+  {
+    "key": "seq7_angry",
+    "video_s": 8.12,
+    "mocap_s": 9.079166666666667,
+    "offset_s": 0.15,
+    "norm_error": 0.2231,
+    "unaligned_error": 0.2713,
+    "valid": 234
+  },
+  {
+    "key": "seq7_content",
+    "video_s": 10.56,
+    "mocap_s": 11.0,
+    "offset_s": 0.36,
+    "norm_error": 0.1645,
+    "unaligned_error": 0.2756,
+    "valid": 240
+  },
+  {
+    "key": "seq7_explanation",
+    "video_s": 18.16,
+    "mocap_s": 22.041666666666668,
+    "offset_s": 2.73,
+    "norm_error": 0.1779,
+    "unaligned_error": 0.5142,
+    "valid": 240
+  },
+  {
+    "key": "seq7_fearful",
+    "video_s": 10.28,
+    "mocap_s": 11.958333333333334,
+    "offset_s": 1.17,
+    "norm_error": 0.1734,
+    "unaligned_error": 0.4643,
+    "valid": 240
+  },
+  {
+    "key": "seq7_joy",
+    "video_s": 9.16,
+    "mocap_s": 9.879166666666666,
+    "offset_s": 0.04,
+    "norm_error": 0.187,
+    "unaligned_error": 0.191,
+    "valid": 240
+  },
+  {
+    "key": "seq7_neutral",
+    "video_s": 9.04,
+    "mocap_s": 10.241666666666667,
+    "offset_s": 0.55,
+    "norm_error": 0.1791,
+    "unaligned_error": 0.3782,
+    "valid": 240
+  },
+  {
+    "key": "seq7_sad",
+    "video_s": 11.8,
+    "mocap_s": 12.8,
+    "offset_s": 0.25,
+    "norm_error": 0.1692,
+    "unaligned_error": 0.2227,
+    "valid": 240
+  },
+  {
+    "key": "seq8_angry",
+    "video_s": 7.2,
+    "mocap_s": 10.279166666666667,
+    "offset_s": 0.9,
+    "norm_error": 0.2043,
+    "unaligned_error": 0.4607,
+    "valid": 206
+  },
+  {
+    "key": "seq8_content",
+    "video_s": 9.76,
+    "mocap_s": 10.158333333333333,
+    "offset_s": -0.28,
+    "norm_error": 0.1817,
+    "unaligned_error": 0.2294,
+    "valid": 240
+  },
+  {
+    "key": "seq8_explanation",
+    "video_s": 21.64,
+    "mocap_s": 21.679166666666667,
+    "offset_s": -0.01,
+    "norm_error": 0.1872,
+    "unaligned_error": 0.1872,
+    "valid": 240
+  },
+  {
+    "key": "seq8_fearful",
+    "video_s": 9.24,
+    "mocap_s": 11.041666666666666,
+    "offset_s": -0.16,
+    "norm_error": 0.172,
+    "unaligned_error": 0.1864,
+    "valid": 240
+  },
+  {
+    "key": "seq8_joy",
+    "video_s": 8.2,
+    "mocap_s": 8.720833333333333,
+    "offset_s": 0.47,
+    "norm_error": 0.1909,
+    "unaligned_error": 0.3273,
+    "valid": 236
+  },
+  {
+    "key": "seq8_neutral",
+    "video_s": 8.24,
+    "mocap_s": 10.0,
+    "offset_s": 0.08,
+    "norm_error": 0.2005,
+    "unaligned_error": 0.2073,
+    "valid": 238
+  },
+  {
+    "key": "seq8_sad",
+    "video_s": 14.32,
+    "mocap_s": 14.8,
+    "offset_s": 0.14,
+    "norm_error": 0.1792,
+    "unaligned_error": 0.1843,
+    "valid": 240
+  },
+  {
+    "key": "seq9_angry",
+    "video_s": 7.96,
+    "mocap_s": 8.041666666666666,
+    "offset_s": -0.01,
+    "norm_error": 0.1612,
+    "unaligned_error": 0.1619,
+    "valid": 230
+  },
+  {
+    "key": "seq9_content",
+    "video_s": 7.96,
+    "mocap_s": 7.479166666666667,
+    "offset_s": 0.15,
+    "norm_error": 0.1673,
+    "unaligned_error": 0.219,
+    "valid": 216
+  },
+  {
+    "key": "seq9_explanation",
+    "video_s": 12.04,
+    "mocap_s": 12.079166666666667,
+    "offset_s": -0.44,
+    "norm_error": 0.1578,
+    "unaligned_error": 0.2643,
+    "valid": 240
+  },
+  {
+    "key": "seq9_fearful",
+    "video_s": 8.44,
+    "mocap_s": 8.841666666666667,
+    "offset_s": -0.13,
+    "norm_error": 0.1575,
+    "unaligned_error": 0.1898,
+    "valid": 240
+  },
+  {
+    "key": "seq9_joy",
+    "video_s": 7.08,
+    "mocap_s": 8.479166666666666,
+    "offset_s": 0.1,
+    "norm_error": 0.1521,
+    "unaligned_error": 0.1811,
+    "valid": 203
+  },
+  {
+    "key": "seq9_neutral",
+    "video_s": 6.2,
+    "mocap_s": 7.879166666666666,
+    "offset_s": 0.03,
+    "norm_error": 0.1427,
+    "unaligned_error": 0.1444,
+    "valid": 176
+  },
+  {
+    "key": "seq9_sad",
+    "video_s": 8.8,
+    "mocap_s": 9.520833333333334,
+    "offset_s": 0.28,
+    "norm_error": 0.1456,
+    "unaligned_error": 0.2517,
+    "valid": 240
+  }
+]

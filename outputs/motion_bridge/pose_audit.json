@@ -1,0 +1,1214 @@
+{
+  "two_d": {
+    "audit": {
+      "main": {
+        "arm_side": {
+          "hit": [
+            3,
+            11
+          ],
+          "false_alarm": [
+            0,
+            13
+          ],
+          "stable_hit": [
+            1,
+            2
+          ],
+          "pos_median": 0.297
+        },
+        "arm_up": {
+          "hit": [
+            15,
+            28
+          ],
+          "false_alarm": [
+            1,
+            14
+          ],
+          "stable_hit": [
+            6,
+            11
+          ],
+          "pos_median": 0.443,
+          "signed_hit": [
+            14,
+            28
+          ]
+        }
+      },
+      "extra": {
+        "arm_side": {
+          "hit": [
+            0,
+            1
+          ],
+          "false_alarm": [
+            0,
+            3
+          ],
+          "stable_hit": [
+            0,
+            1
+          ],
+          "pos_median": 0.04
+        },
+        "arm_up": {
+          "hit": [
+            9,
+            12
+          ],
+          "false_alarm": [
+            0,
+            3
+          ],
+          "stable_hit": [
+            3,
+            4
+          ],
+          "pos_median": 0.86,
+          "signed_hit": [
+            9,
+            12
+          ]
+        }
+      },
+      "all": {
+        "arm_side": {
+          "hit": [
+            3,
+            12
+          ],
+          "false_alarm": [
+            0,
+            16
+          ],
+          "stable_hit": [
+            1,
+            3
+          ],
+          "pos_median": 0.289
+        },
+        "arm_up": {
+          "hit": [
+            24,
+            40
+          ],
+          "false_alarm": [
+            1,
+            17
+          ],
+          "stable_hit": [
+            9,
+            15
+          ],
+          "pos_median": 0.593,
+          "signed_hit": [
+            23,
+            40
+          ]
+        }
+      },
+      "lateral": {
+        "arm_side": {
+          "hit": [
+            20,
+            46
+          ],
+          "false_alarm": [
+            0,
+            28
+          ],
+          "stable_hit": [
+            3,
+            15
+          ],
+          "pos_median": 0.347
+        }
+      },
+      "opposing_response": {
+        "arm_side": {
+          "hit": [
+            2,
+            16
+          ],
+          "false_alarm": [
+            0,
+            0
+          ],
+          "stable_hit": [
+            1,
+            6
+          ],
+          "pos_median": 0.131
+        }
+      }
+    },
+    "coverage": {
+      "first": {
+        "frames": 2700,
+        "accepted": 2687,
+        "ratio": 0.9951851963996887
+      },
+      "second": {
+        "frames": 2550,
+        "accepted": 2509,
+        "ratio": 0.9839215278625488
+      },
+      "occlusion": {
+        "frames": 8880,
+        "accepted": 2462,
+        "ratio": 0.2772522568702698
+      },
+      "wide": {
+        "frames": 3727,
+        "accepted": 3631,
+        "ratio": 0.9742420315742493
+      }
+    }
+  },
+  "clean": {
+    "audit": {
+      "main": {
+        "arm_side": {
+          "hit": [
+            1,
+            11
+          ],
+          "false_alarm": [
+            0,
+            13
+          ],
+          "stable_hit": [
+            0,
+            2
+          ],
+          "pos_median": 0.136
+        },
+        "arm_up": {
+          "hit": [
+            7,
+            28
+          ],
+          "false_alarm": [
+            1,
+            14
+          ],
+          "stable_hit": [
+            2,
+            11
+          ],
+          "pos_median": 0.236,
+          "signed_hit": [
+            7,
+            28
+          ]
+        },
+        "bend": {
+          "hit": [
+            1,
+            1
+          ],
+          "false_alarm": [
+            0,
+            7
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.941
+        },
+        "hip_side": {
+          "hit": [
+            0,
+            3
+          ],
+          "false_alarm": [
+            0,
+            0
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.007
+        },
+        "squat": {
+          "hit": [
+            3,
+            3
+          ],
+          "false_alarm": [
+            0,
+            8
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.422
+        },
+        "turn": {
+          "hit": [
+            6,
+            6
+          ],
+          "false_alarm": [
+            2,
+            14
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.704
+        }
+      },
+      "extra": {
+        "arm_side": {
+          "hit": [
+            0,
+            1
+          ],
+          "false_alarm": [
+            0,
+            3
+          ],
+          "stable_hit": [
+            0,
+            1
+          ],
+          "pos_median": 0.048
+        },
+        "arm_up": {
+          "hit": [
+            2,
+            12
+          ],
+          "false_alarm": [
+            0,
+            3
+          ],
+          "stable_hit": [
+            0,
+            4
+          ],
+          "pos_median": 0.317,
+          "signed_hit": [
+            2,
+            12
+          ]
+        },
+        "bend": {
+          "hit": [
+            0,
+            0
+          ],
+          "false_alarm": [
+            0,
+            2
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": null
+        },
+        "hip_side": {
+          "hit": [
+            0,
+            2
+          ],
+          "false_alarm": [
+            0,
+            0
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.007
+        },
+        "squat": {
+          "hit": [
+            0,
+            0
+          ],
+          "false_alarm": [
+            0,
+            3
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": null
+        },
+        "turn": {
+          "hit": [
+            2,
+            2
+          ],
+          "false_alarm": [
+            1,
+            4
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.95
+        }
+      },
+      "all": {
+        "arm_side": {
+          "hit": [
+            1,
+            12
+          ],
+          "false_alarm": [
+            0,
+            16
+          ],
+          "stable_hit": [
+            0,
+            3
+          ],
+          "pos_median": 0.111
+        },
+        "arm_up": {
+          "hit": [
+            9,
+            40
+          ],
+          "false_alarm": [
+            1,
+            17
+          ],
+          "stable_hit": [
+            2,
+            15
+          ],
+          "pos_median": 0.249,
+          "signed_hit": [
+            9,
+            40
+          ]
+        },
+        "bend": {
+          "hit": [
+            1,
+            1
+          ],
+          "false_alarm": [
+            0,
+            9
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.941
+        },
+        "hip_side": {
+          "hit": [
+            0,
+            5
+          ],
+          "false_alarm": [
+            0,
+            0
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.007
+        },
+        "squat": {
+          "hit": [
+            3,
+            3
+          ],
+          "false_alarm": [
+            0,
+            11
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.422
+        },
+        "turn": {
+          "hit": [
+            8,
+            8
+          ],
+          "false_alarm": [
+            3,
+            18
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.853
+        }
+      },
+      "lateral": {
+        "arm_side": {
+          "hit": [
+            1,
+            46
+          ],
+          "false_alarm": [
+            0,
+            28
+          ],
+          "stable_hit": [
+            0,
+            15
+          ],
+          "pos_median": 0.07
+        }
+      },
+      "opposing_response": {
+        "arm_side": {
+          "hit": [
+            0,
+            16
+          ],
+          "false_alarm": [
+            0,
+            0
+          ],
+          "stable_hit": [
+            0,
+            6
+          ],
+          "pos_median": 0.046
+        }
+      }
+    },
+    "coverage": {
+      "first": {
+        "frames": 2700,
+        "accepted": 2687,
+        "ratio": 0.9951851963996887
+      },
+      "second": {
+        "frames": 2550,
+        "accepted": 2509,
+        "ratio": 0.9839215278625488
+      },
+      "occlusion": {
+        "frames": 8880,
+        "accepted": 2462,
+        "ratio": 0.2772522568702698
+      },
+      "wide": {
+        "frames": 3727,
+        "accepted": 3631,
+        "ratio": 0.9742420315742493
+      }
+    }
+  },
+  "robust": {
+    "audit": {
+      "main": {
+        "arm_side": {
+          "hit": [
+            1,
+            11
+          ],
+          "false_alarm": [
+            0,
+            13
+          ],
+          "stable_hit": [
+            1,
+            2
+          ],
+          "pos_median": 0.155
+        },
+        "arm_up": {
+          "hit": [
+            6,
+            28
+          ],
+          "false_alarm": [
+            2,
+            14
+          ],
+          "stable_hit": [
+            2,
+            11
+          ],
+          "pos_median": 0.202,
+          "signed_hit": [
+            6,
+            28
+          ]
+        },
+        "bend": {
+          "hit": [
+            1,
+            1
+          ],
+          "false_alarm": [
+            0,
+            7
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 1.0
+        },
+        "hip_side": {
+          "hit": [
+            0,
+            3
+          ],
+          "false_alarm": [
+            0,
+            0
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.009
+        },
+        "squat": {
+          "hit": [
+            1,
+            3
+          ],
+          "false_alarm": [
+            0,
+            8
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.358
+        },
+        "turn": {
+          "hit": [
+            5,
+            6
+          ],
+          "false_alarm": [
+            3,
+            14
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.741
+        }
+      },
+      "extra": {
+        "arm_side": {
+          "hit": [
+            0,
+            1
+          ],
+          "false_alarm": [
+            0,
+            3
+          ],
+          "stable_hit": [
+            0,
+            1
+          ],
+          "pos_median": 0.046
+        },
+        "arm_up": {
+          "hit": [
+            4,
+            12
+          ],
+          "false_alarm": [
+            0,
+            3
+          ],
+          "stable_hit": [
+            2,
+            4
+          ],
+          "pos_median": 0.318,
+          "signed_hit": [
+            4,
+            12
+          ]
+        },
+        "bend": {
+          "hit": [
+            0,
+            0
+          ],
+          "false_alarm": [
+            0,
+            2
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": null
+        },
+        "hip_side": {
+          "hit": [
+            0,
+            2
+          ],
+          "false_alarm": [
+            0,
+            0
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.004
+        },
+        "squat": {
+          "hit": [
+            0,
+            0
+          ],
+          "false_alarm": [
+            0,
+            3
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": null
+        },
+        "turn": {
+          "hit": [
+            2,
+            2
+          ],
+          "false_alarm": [
+            1,
+            4
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.957
+        }
+      },
+      "all": {
+        "arm_side": {
+          "hit": [
+            1,
+            12
+          ],
+          "false_alarm": [
+            0,
+            16
+          ],
+          "stable_hit": [
+            1,
+            3
+          ],
+          "pos_median": 0.135
+        },
+        "arm_up": {
+          "hit": [
+            10,
+            40
+          ],
+          "false_alarm": [
+            2,
+            17
+          ],
+          "stable_hit": [
+            4,
+            15
+          ],
+          "pos_median": 0.215,
+          "signed_hit": [
+            10,
+            40
+          ]
+        },
+        "bend": {
+          "hit": [
+            1,
+            1
+          ],
+          "false_alarm": [
+            0,
+            9
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 1.0
+        },
+        "hip_side": {
+          "hit": [
+            0,
+            5
+          ],
+          "false_alarm": [
+            0,
+            0
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.008
+        },
+        "squat": {
+          "hit": [
+            1,
+            3
+          ],
+          "false_alarm": [
+            0,
+            11
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.358
+        },
+        "turn": {
+          "hit": [
+            7,
+            8
+          ],
+          "false_alarm": [
+            4,
+            18
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.857
+        }
+      },
+      "lateral": {
+        "arm_side": {
+          "hit": [
+            2,
+            46
+          ],
+          "false_alarm": [
+            0,
+            28
+          ],
+          "stable_hit": [
+            0,
+            15
+          ],
+          "pos_median": 0.056
+        }
+      },
+      "opposing_response": {
+        "arm_side": {
+          "hit": [
+            0,
+            16
+          ],
+          "false_alarm": [
+            0,
+            0
+          ],
+          "stable_hit": [
+            0,
+            6
+          ],
+          "pos_median": 0.043
+        }
+      }
+    },
+    "coverage": {
+      "first": {
+        "frames": 2700,
+        "accepted": 2687,
+        "ratio": 0.9951851963996887
+      },
+      "second": {
+        "frames": 2550,
+        "accepted": 2509,
+        "ratio": 0.9839215278625488
+      },
+      "occlusion": {
+        "frames": 8880,
+        "accepted": 2462,
+        "ratio": 0.2772522568702698
+      },
+      "wide": {
+        "frames": 3727,
+        "accepted": 3631,
+        "ratio": 0.9742420315742493
+      }
+    }
+  },
+  "robust_balanced": {
+    "audit": {
+      "main": {
+        "arm_side": {
+          "hit": [
+            1,
+            11
+          ],
+          "false_alarm": [
+            0,
+            13
+          ],
+          "stable_hit": [
+            1,
+            2
+          ],
+          "pos_median": 0.157
+        },
+        "arm_up": {
+          "hit": [
+            7,
+            28
+          ],
+          "false_alarm": [
+            2,
+            14
+          ],
+          "stable_hit": [
+            2,
+            11
+          ],
+          "pos_median": 0.205,
+          "signed_hit": [
+            7,
+            28
+          ]
+        },
+        "bend": {
+          "hit": [
+            1,
+            1
+          ],
+          "false_alarm": [
+            0,
+            7
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 1.0
+        },
+        "hip_side": {
+          "hit": [
+            0,
+            3
+          ],
+          "false_alarm": [
+            0,
+            0
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.009
+        },
+        "squat": {
+          "hit": [
+            1,
+            3
+          ],
+          "false_alarm": [
+            0,
+            8
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.339
+        },
+        "turn": {
+          "hit": [
+            5,
+            6
+          ],
+          "false_alarm": [
+            3,
+            14
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.653
+        }
+      },
+      "extra": {
+        "arm_side": {
+          "hit": [
+            0,
+            1
+          ],
+          "false_alarm": [
+            0,
+            3
+          ],
+          "stable_hit": [
+            0,
+            1
+          ],
+          "pos_median": 0.056
+        },
+        "arm_up": {
+          "hit": [
+            5,
+            12
+          ],
+          "false_alarm": [
+            0,
+            3
+          ],
+          "stable_hit": [
+            2,
+            4
+          ],
+          "pos_median": 0.385,
+          "signed_hit": [
+            5,
+            12
+          ]
+        },
+        "bend": {
+          "hit": [
+            0,
+            0
+          ],
+          "false_alarm": [
+            0,
+            2
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": null
+        },
+        "hip_side": {
+          "hit": [
+            0,
+            2
+          ],
+          "false_alarm": [
+            0,
+            0
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.011
+        },
+        "squat": {
+          "hit": [
+            0,
+            0
+          ],
+          "false_alarm": [
+            0,
+            3
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": null
+        },
+        "turn": {
+          "hit": [
+            2,
+            2
+          ],
+          "false_alarm": [
+            1,
+            4
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.957
+        }
+      },
+      "all": {
+        "arm_side": {
+          "hit": [
+            1,
+            12
+          ],
+          "false_alarm": [
+            0,
+            16
+          ],
+          "stable_hit": [
+            1,
+            3
+          ],
+          "pos_median": 0.154
+        },
+        "arm_up": {
+          "hit": [
+            12,
+            40
+          ],
+          "false_alarm": [
+            2,
+            17
+          ],
+          "stable_hit": [
+            4,
+            15
+          ],
+          "pos_median": 0.236,
+          "signed_hit": [
+            12,
+            40
+          ]
+        },
+        "bend": {
+          "hit": [
+            1,
+            1
+          ],
+          "false_alarm": [
+            0,
+            9
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 1.0
+        },
+        "hip_side": {
+          "hit": [
+            0,
+            5
+          ],
+          "false_alarm": [
+            0,
+            0
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.009
+        },
+        "squat": {
+          "hit": [
+            1,
+            3
+          ],
+          "false_alarm": [
+            0,
+            11
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.339
+        },
+        "turn": {
+          "hit": [
+            7,
+            8
+          ],
+          "false_alarm": [
+            4,
+            18
+          ],
+          "stable_hit": [
+            0,
+            0
+          ],
+          "pos_median": 0.866
+        }
+      },
+      "lateral": {
+        "arm_side": {
+          "hit": [
+            2,
+            46
+          ],
+          "false_alarm": [
+            0,
+            28
+          ],
+          "stable_hit": [
+            0,
+            15
+          ],
+          "pos_median": 0.111
+        }
+      },
+      "opposing_response": {
+        "arm_side": {
+          "hit": [
+            0,
+            16
+          ],
+          "false_alarm": [
+            0,
+            0
+          ],
+          "stable_hit": [
+            0,
+            6
+          ],
+          "pos_median": 0.078
+        }
+      }
+    },
+    "coverage": {
+      "first": {
+        "frames": 2700,
+        "accepted": 2687,
+        "ratio": 0.9951851963996887
+      },
+      "second": {
+        "frames": 2550,
+        "accepted": 2509,
+        "ratio": 0.9839215278625488
+      },
+      "occlusion": {
+        "frames": 8880,
+        "accepted": 2462,
+        "ratio": 0.2772522568702698
+      },
+      "wide": {
+        "frames": 3727,
+        "accepted": 3631,
+        "ratio": 0.9742420315742493
+      }
+    }
+  }
+}
