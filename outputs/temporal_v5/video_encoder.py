@@ -22,16 +22,17 @@ def indices(key):
 
 def embed(core,rgb,mean,std):
     a=((rgb.float()/255-mean)/std).permute(0,3,1,2).reshape(12,20,3,384,224).transpose(1,2).contiguous().bfloat16()
-    return (core.patch_embed(a)+core.video_mod_embed).reshape(120,336,768)
+    return (core.patch_embed(a)+core.video_mod_embed).reshape(120,336,-1)
 
 def encode(core,x,layout):
     t,ix,first,last=layout
-    z=x.index_select(0,ix).reshape(-1,t*336,768)
+    dim=x.shape[-1]
+    z=x.index_select(0,ix).reshape(-1,t*336,dim)
     for blk in core.blocks:z=blk(z,T=t,H_patches=24,W_patches=14,mode='video')[0]
-    z=core.norms_block[-1](z).reshape(-1,336,768)
+    z=core.norms_block[-1](z).reshape(-1,336,dim)
     y=z.index_select(0,first)
     if t==32:y=(y.float()+z.index_select(0,last).float())*.5
-    return y.reshape(60,2,12,2,7,2,768).mean((1,3,5)).half().reshape(60,84,768)
+    return y.reshape(60,2,12,2,7,2,dim).mean((1,3,5)).half().reshape(60,84,dim)
 
 class Encoder:
     def __init__(self,keys='BCD',core=None):
