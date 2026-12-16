@@ -1,0 +1,25 @@
+{
+  "version": "factorial-v5-vj-geo",
+  "branch": "experiments/factorial-v5-vj-geo",
+  "entry": "outputs/factorial_v5/fit.py",
+  "weights": [
+    {
+      "file": "outputs/factorial_v5/vj_geo/pre.pt",
+      "sha256": "9f69e75553f97878c8c1a8d8767015188d5fd997649497079f5cced965f533c9",
+      "bytes": 5173502,
+      "archive": "artifacts/checkpoints/factorial-v5-vj-geo/outputs/factorial_v5/vj_geo/pre.pt"
+    },
+    {
+      "file": "outputs/factorial_v5/vj_geo/joint.pt",
+      "sha256": "2f5724379b37b38b01b97857c4c9cc2ae37611635f555cc055755ab40c70a985",
+      "bytes": 5173664,
+      "archive": "artifacts/checkpoints/factorial-v5-vj-geo/outputs/factorial_v5/vj_geo/joint.pt"
+    },
+    {
+      "file": "outputs/factorial_v5/vj_geo/best.pt",
+      "sha256": "d39293681cc11cd03685922630cb1012ecc99bf21e88681a5bf7452437596f06",
+      "bytes": 5173583,
+      "archive": "artifacts/checkpoints/factorial-v5-vj-geo/outputs/factorial_v5/vj_geo/best.pt"
+    }
+  ]
+}
