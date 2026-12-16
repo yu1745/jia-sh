@@ -1,0 +1,37 @@
+{
+  "version": "c40-vmd-discovery",
+  "branch": "models/c40-vmd-discovery",
+  "entry": "outputs/temporal_v5/expand/pipeline.py",
+  "weights": [
+    {
+      "file": "artifacts/runs/c40_expand01/teacher.pt",
+      "sha256": "3f36d0c259be93452833b1d223ecba46771fb28ddd039670866702356eac407f",
+      "bytes": 271987,
+      "archive": "artifacts/checkpoints/c40-vmd-discovery/artifacts/runs/c40_expand01/teacher.pt"
+    },
+    {
+      "file": "artifacts/runs/c40_expand01/readout.pt",
+      "sha256": "b53ae0f247ed16346dd5fa2f407f6981f492fe2b06a1593529f48c3881afc11c",
+      "bytes": 205001,
+      "archive": "artifacts/checkpoints/c40-vmd-discovery/artifacts/runs/c40_expand01/readout.pt"
+    },
+    {
+      "file": "artifacts/runs/c40_expand01/w1342_S/pre.pt",
+      "sha256": "5bded6c9715b2b008db27be2c6814de8a9a6495295336ee93e29e2e21ce018f1",
+      "bytes": 4522280,
+      "archive": "artifacts/checkpoints/c40-vmd-discovery/artifacts/runs/c40_expand01/w1342_S/pre.pt"
+    },
+    {
+      "file": "artifacts/runs/c40_expand01/w1342_S/final.pt",
+      "sha256": "b5103fc58311fef663a97ec0f1b6a2a5acbc14f3afb2a81e707ce785a39580b1",
+      "bytes": 4522430,
+      "archive": "artifacts/checkpoints/c40-vmd-discovery/artifacts/runs/c40_expand01/w1342_S/final.pt"
+    },
+    {
+      "file": "artifacts/runs/c40_expand01/w1342_S/direct.pt",
+      "sha256": "6755c4fa411eb86be6e7b82bac94b531779652d73b13db703c85d5c67550d2be",
+      "bytes": 204922,
+      "archive": "artifacts/checkpoints/c40-vmd-discovery/artifacts/runs/c40_expand01/w1342_S/direct.pt"
+    }
+  ]
+}

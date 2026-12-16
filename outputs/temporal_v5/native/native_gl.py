@@ -63,7 +63,8 @@ class Renderer:
 
     def load(self,key):
         if key in self.cache:return self.cache[key]
-        if key not in ('01','02','03','04','05','07','08','09'):raise ValueError(key)
+        if key not in ('01','02','03','04','05','07','08','09','11','12','13','14','15','17',
+                       'm01','m04','m08','m12'):raise ValueError(key)
         rig=Rig(WORK/'rocket'/(key+'.glb'));d=rig.data
         items=[]
         for p in d['meshes'][0]['primitives']:
@@ -83,11 +84,12 @@ class Renderer:
         self.cache[key]=rig,items
         return rig,items
 
-    def render(self,c):
+    def render(self,c,*,data=None):
         if c.get('cut') is not None or c.get('shift') is not None:raise ValueError('Only full-frame recipes are supported')
         t=clock()
         key=c['wear'];rig,items=self.load(key)
-        data=motion(c)
+        if data is None:data=motion(c)
+        if data.shape!=(240,87) or not np.isfinite(data).all():raise ValueError('Bad motion buffer')
         if self.indoor:data,_=align_targets(rig,data)
         mat=rig.matrices(data)
         if self.indoor:
@@ -146,7 +148,7 @@ class Renderer:
         self.cache.clear()
         self.g.release()
 
-def render(syn,recipes,store):
+def render(syn,recipes,store,*,provider=None):
     """Bounded producer. The OpenGL context belongs to its thread."""
     if not syn:return
     q=queue.Queue(1)
@@ -161,7 +163,8 @@ def render(syn,recipes,store):
             try:
                 for i in syn:
                     if stop.is_set():break
-                    send((i,renderer.render(recipes[i])))
+                    c=recipes[i]
+                    send((i,renderer.render(c,data=None if provider is None else provider(c))))
             finally:renderer.close()
         except BaseException as e:send(e)
     worker=threading.Thread(target=draw,daemon=True)

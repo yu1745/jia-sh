@@ -1,5 +1,7 @@
 # 舞蹈动作项目工程入口
 
+[连续动作发现和冻结读出](outputs/temporal_v5/expand/README.md)记录 VMD 自监督教师、独立动作选片、数据规模和旧动作解释实验。[室内 C40 Pure 基准](outputs/temporal_v5/indoor/README.md)使用原 32 项监督，独立保存在 models/time-v5-c-pure-indoor。
+
 [C40 纯动作扩容对照](outputs/semantic_v6/scale/README.md)比较 112 万、595 万和 1,999 万参数的动作网络，附五段本地回放。
 
 [V6 C40 动作与独立朝向头](outputs/semantic_v6/README.md)包含留出评估、五段真人回放、推理命令和阈值分析。实验分支为 `models/semantic-v6-c40`。

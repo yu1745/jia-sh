@@ -50,17 +50,22 @@ def build(k,mode,second):
     assert not hasattr(model,'six')
     return model
 
-def train_phase(k,mode,second,x,*,factory=None,folder=None,logs=CACHE):
+def train_phase(k,mode,second,x,*,factory=None,folder=None,logs=CACHE,continuous=None):
     if folder is None:folder=location(k,mode)
     folder.mkdir(exist_ok=True,parents=True)
     label='final' if second else 'pre'
     if (folder/(label+'.pt')).exists():return
-    idx=np.r_[0:D,L:n]
-    data=np.load(P/'targets.npz')
-    y=data['truth'][idx,:,:32]
-    goal=torch.from_numpy((y-MEAN)/STD).cuda()
-    w=torch.from_numpy(data['quality'][idx]).cuda()
-    if mode=='no6':heading=torch.from_numpy(data['physical'][idx,:,5:]).cuda()
+    if continuous is None:
+        idx=np.r_[0:D,L:n]
+        data=np.load(P/'targets.npz')
+        y=data['truth'][idx,:,:32]
+        goal=torch.from_numpy((y-MEAN)/STD).cuda()
+        w=torch.from_numpy(data['quality'][idx]).cuda()
+        if mode=='no6':heading=torch.from_numpy(data['physical'][idx,:,5:]).cuda()
+    else:
+        assert mode=='pure'
+        goal=continuous.targets.cuda().repeat_interleave(4,dim=1)
+        w=goal.new_ones((len(goal),1,1))
     model=build(k,mode,second) if factory is None else factory(second)
     if not second:
         z=x[:N:5,::6,::4].float()
@@ -97,9 +102,12 @@ def train_phase(k,mode,second,x,*,factory=None,folder=None,logs=CACHE):
         stat.add_(torch.stack([loss,aux]).detach())
     history=[];steps=1500 if second else 2125
     start=time.time()
-    for i,ix in enumerate(order(second,steps)):
+    sampling=order if continuous is None else continuous.order
+    for i,ix in enumerate(sampling(second,steps)):
         slot=i%3;xs=torch.from_numpy(ix);index.copy_(xs)
-        ev[slot].synchronize();torch.index_select(x,0,xs,out=slots[slot])
+        ev[slot].synchronize()
+        if continuous is None:torch.index_select(x,0,xs,out=slots[slot])
+        else:continuous.gather(ix,slots[slot])
         buf.copy_(slots[slot],non_blocking=True);ev[slot].record()
         lr=(.00018 if second else .00053)*min((i+1)/100,1)*(.06+.94*np.cos(np.pi*i/(1500 if second else 2500)/2)**2)
         opt.param_groups[0]['lr'].fill_(float(lr))
