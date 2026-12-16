@@ -1,0 +1,102 @@
+{
+  "first": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1600,
+      "height": 900,
+      "avg_frame_rate": "30/1",
+      "start_time": "0.000000",
+      "duration": "90.000000",
+      "nb_read_frames": "2700"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "90.000000",
+      "nb_read_frames": "3876"
+    }
+  ],
+  "second": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1600,
+      "height": 900,
+      "avg_frame_rate": "30/1",
+      "start_time": "0.000000",
+      "duration": "85.000000",
+      "nb_read_frames": "2550"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "85.000000",
+      "nb_read_frames": "3661"
+    }
+  ],
+  "occlusion": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1600,
+      "height": 900,
+      "avg_frame_rate": "30/1",
+      "start_time": "0.000000",
+      "duration": "296.000000",
+      "nb_read_frames": "8880"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "296.000000",
+      "nb_read_frames": "12748"
+    }
+  ],
+  "wide": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1600,
+      "height": 900,
+      "avg_frame_rate": "30/1",
+      "start_time": "0.000000",
+      "duration": "124.233333",
+      "nb_read_frames": "3727"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "124.232993",
+      "nb_read_frames": "5351"
+    }
+  ],
+  "highlights": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1600,
+      "height": 900,
+      "avg_frame_rate": "30/1",
+      "start_time": "0.000000",
+      "duration": "40.000000",
+      "nb_read_frames": "1200"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "40.000000",
+      "nb_read_frames": "1875"
+    }
+  ]
+}
