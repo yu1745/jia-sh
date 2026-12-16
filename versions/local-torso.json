@@ -1,0 +1,13 @@
+{
+  "version": "local-torso",
+  "branch": "experiments/local-torso",
+  "entry": "outputs/local_torso/train.py",
+  "weights": [
+    {
+      "file": "outputs/local_torso/best.pt",
+      "sha256": "5662ee6282b02354e4eb81ab00b158d328ac726c1d99083c051a9aa02f80a85f",
+      "bytes": 2856581,
+      "archive": "artifacts/checkpoints/local-torso/outputs/local_torso/best.pt"
+    }
+  ]
+}
