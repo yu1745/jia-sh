@@ -1,0 +1,13 @@
+{
+  "version": "v5-repeat",
+  "branch": "models/v5-repeat",
+  "entry": "outputs/semantic_v5/azimuth.py",
+  "weights": [
+    {
+      "file": "outputs/semantic_v5/repeat/best.pt",
+      "sha256": "878dbe2316655a749ce6bc6af23a967c5baadb1fa9335fd947a2b3f53a100a56",
+      "bytes": 5082151,
+      "archive": "artifacts/checkpoints/v5-repeat/outputs/semantic_v5/repeat/best.pt"
+    }
+  ]
+}
