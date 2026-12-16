@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六轴动作 · 种子规则回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#0d141e;color:#edf2f7;font:14px "Microsoft YaHei",sans-serif;max-width:1280px;padding:22px 3%}header,nav,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:23px;margin:0 auto 0 0;letter-spacing:.04em}small,p,span{color:#9eafbf}small{font-size:12px}nav{gap:6px;margin:18px 0}
+button,select{background:#1e2b3c;color:#c3d3e1;border:1px solid #2a3848;border-radius:7px;cursor:pointer;font:inherit;padding:7px 12px}
+button:hover{border-color:#68e0c3}button.current{background:#6ce3c3;color:#0c2724;border-color:#6ce3c3;font-weight:bold}
+main{display:grid;grid-template-columns:1fr 1fr .85fr;gap:12px}section{border:1px solid #263648;background:#141f2e;border-radius:12px;padding:14px;min-width:0}
+h2{font-size:15px;margin:0;display:flex;justify-content:space-between;align-items:center;font-weight:600}h2 small{font-weight:400}
+canvas{display:block;width:100%}footer{margin:14px 0}input{accent-color:#69dfc2;flex:1;cursor:pointer;min-width:70px}#stamp,b{font:14px Consolas,monospace;font-variant-numeric:tabular-nums}
+.r{display:grid;grid-template-columns:80px 1fr 54px;align-items:center;gap:8px;margin:13px 0}.r i{background:#26374b;height:6px;border-radius:4px;overflow:hidden}.r em{height:100%;display:block;background:#6ce3c3}b{text-align:right}
+#plots{padding:10px 15px}#plots canvas{height:154px;cursor:crosshair}#vals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px;margin:14px 0 18px}
+#vals div{display:flex;justify-content:space-between;align-items:center;gap:4px}#vals b{font-size:17px}
+p{font-size:13px;line-height:1.75;margin:10px 0}.foot{display:flex;justify-content:center;gap:20px;font-size:12px}
+hr{border:none;border-top:1px solid #2a3848;margin:15px 0}a{color:#6ce3c3;text-decoration:none}
+@media(max-width:920px){main{grid-template-columns:1fr 1fr}#info{grid-column:span 2}.r{margin:8px 0}body{padding:12px}button{padding:6px 9px}}
+@media(max-width:570px){main{display:block}section{margin-bottom:10px}#info{padding:12px}#plots canvas{height:190px}}
+</style>
+<header><h1>六轴动作回放</h1><span>种子规则 v1　·　自动筛选，待确认</span><a id="csv">下载全段 CSV ↓</a></header>
+<nav></nav><main>
+<section><h2>原始舞蹈骨架 <small id="clipid"></small></h2>
+<canvas id="body" width="640" height="556"></canvas>
+<div class="foot"><span style="color:#6ce3c3">● 舞者左侧</span><span style="color:#ffb578">● 舞者右侧</span><button id="view">切换侧视</button></div></section>
+<section><h2>语义六轴 <small>虚拟刚体 · ROS</small></h2>
+<canvas id="rig" width="640" height="556"></canvas>
+<div class="foot"><span style="color:#ff827c">X 向前</span><span style="color:#79e0b0">Y 向左</span><span style="color:#8cb7ff">Z 向上</span></div></section>
+<section id="info"><h2>输出 <small>位移 ±1　转角 °</small></h2><div id="vals"></div><hr>
+<h2>当前动作强度 <small>可叠加</small></h2><div id="levels"></div>
+<hr><small id="focus"></small><p id="desc"></p></section>
+</main>
+<footer><button id="play" class="current">播放</button><button id="back">−1 帧</button><button id="next">+1 帧</button><input id="seek" type="range" min="0" max="179" value="90"><span id="stamp"></span>
+<select id="speed"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option selected value="1">1 ×</option></select></footer>
+<section id="plots"><h2>六轴轨迹 <small>点击定位　·　各行独立纵轴　·　6 秒</small></h2><canvas id="chart"></canvas></section>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:#6ce3c3">手工修正当前片段</summary>
+<p>拖动时间轴，分别标记首帧与末帧，再选择规则和强度。双向动作正值向左，负值向右，0 表示取消该动作。整身转向由髋朝向决定。</p>
+<div class="row"><button id="first"></button><button id="last"></button><select id="rule"></select>
+<input id="level" type="range" min="-100" max="100" value="0" style="max-width:180px"><b id="num"></b>
+<button id="apply" class="current">应用</button><button id="undo">撤销</button><button id="download">导出标注</button></div>
+<p id="msg"></p></details>
+<p>左右按舞者自身判断，局部动作随髋朝向转入固定坐标系。骨架视图会跟随水平移动。Yaw 数值折回 ±180° 便于阅读，曲线与导出文件保留连续转数。强度表示规则激活程度。</p>
+<script>
+const data=__CLIPS__,cfg=__CFG__,keys=Object.keys(cfg.rules)
+const $=id=>document.getElementById(id), ctx=id=>$(id).getContext('2d')
+const labels=['左右顶胸','侧伸','顶胯','下蹲','俯身','后仰','挺胸','扭身','腾空','横跳','转身']
+const help=['用胸部相对髋部的侧移驱动 Y 和侧倾，胯部主导时减弱。','手臂向外伸展且身体向同侧倾斜时，额外增加横向位移。','双脚稳定且髋比胸横移更多时，向顶胯侧移动，侧倾方向与顶胸相反。','双膝弯曲与支撑腿高度下降共同触发下沉。单腿抬起不会直接判为下蹲。','越向前弯，向前俯仰与下沉越明显。','躯干向后倾斜，产生负俯仰和少量下沉。','胸部向前推出，同时上背相对后仰。','肩髋水平扭转增加偏航。整身快速旋转时会削弱额外扭转。','双脚抬离局部低点且髋部同步上升时，增加高度。','腾空前后的横移决定方向，同时保留跳跃高度。','完整转身来自连续的髋部方向。转身强度用于抑制重复扭转和横跳误判。']
+const colors=['#ff827c','#79e0b0','#8cb7ff','#f4bd73','#c49bff','#65dbe5'],axes=['X','Y','Z','Roll','Pitch','Yaw']
+let k=0,t=90,side=false,playing=false,then=0
+const nav=data.map((o,i)=>{let b=document.createElement('button');b.textContent=labels[i];b.onclick=()=>{k=i;t=90;side=[4,5,6].includes(i);initEdit();draw()};document.querySelector('nav').append(b);return b})
+const line=(c,a,b,w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
+function dot(c,a,r,col){c.fillStyle=col;c.beginPath();c.arc(...a,r,0,Math.PI*2);c.fill()}
+function text(c,p,s,color,size=21){c.font='bold '+size+'px Consolas,monospace';c.fillStyle=color;c.textAlign='center';c.fillText(s,...p)}
+const add=(a,b,f=1)=>a.map((v,i)=>v+b[i]*f)
+function human(o){
+ const c=ctx('body');c.clearRect(0,0,640,556)
+ const p=o.pos[t],view=([x,y,z])=>[320+(side?z:x)*.238,499-y*.238+(side?-x:z)*.037]
+ for(let i=-5;i<=5;i++){
+  line(c,view([-1300,0,i*240]),view([1300,0,i*240]),1.4,'#293c51')
+  line(c,view([i*240,0,-1300]),view([i*240,0,1300]),1.4,'#293c51')}
+ const bone=(a,b,w,col)=>line(c,view(p[a]),view(p[b]),w,col)
+ for(const [a,b] of [[11,12],[5,6],[11,4],[12,4],[3,4],[0,3],[5,4],[6,4]])bone(a,b,13,'#b3c4d6')
+ const head=add(p[0],add(p[0],p[3],-1),.5)
+ dot(c,view(head),25,'#dbe7f3')
+ for(let i of [1,2])line(c,view(head),view(p[i]),5,'#728fa7')
+ for(let s of [0,1].sort((a,b)=>side?p[5+b][0]-p[5+a][0]:p[5+a][2]-p[5+b][2])){
+  let col=s?'#ffb578':'#6ce3c3'
+  for(let i of [5,7,11,13])bone(i+s,i+s+2,i>=11?16:12,col)
+  for(let i of [5,7,9,11,13,15])dot(c,view(p[i+s]),10,col)
+ }
+}
+function robot(o){
+ const c=ctx('rig');c.clearRect(0,0,640,556)
+ const v=o.axes[t],p=v.slice(0,3),[r,a,y]=v.slice(3).map(u=>u*Math.PI/180),S=Math.sin,C=Math.cos
+ const basis=[[C(y)*C(a),S(y)*C(a),-S(a)],[C(y)*S(a)*S(r)-S(y)*C(r),S(y)*S(a)*S(r)+C(y)*C(r),C(a)*S(r)],[C(y)*S(a)*C(r)+S(y)*S(r),S(y)*S(a)*C(r)-C(y)*S(r),C(a)*C(r)]]
+ const project=([x,y,z])=>[320+133*(.61*x+.79*y),294+133*(.32*x-.25*y-.91*z)]
+ for(let i=-5;i<=5;i++){
+   line(c,project([i/4,-1.25,-1]),project([i/4,1.25,-1]),1.5,'#30445b')
+   line(c,project([-1.25,i/4,-1]),project([1.25,i/4,-1]),1.5,'#30445b')}
+ const q=project(p)
+ dot(c,project([0,0,0]),6,'#a8bbce')
+ c.setLineDash([6,7]);line(c,q,project([0,0,0]),2,'#acbdce');line(c,q,project([p[0],p[1],-1]),2,'#7c91a6');c.setLineDash([])
+ for(let i=Math.max(1,t-25);i<=t;i++)line(c,project(o.axes[i-1]),project(o.axes[i]),4,'rgba(163,205,247,'+(.8-(t-i)/34)+')')
+ for(let i of [0,1,2]){
+   let b=basis[i],v=project(add(p,b,.84)),d=Math.atan2(v[1]-q[1],v[0]-q[0])
+   line(c,q,v,10,colors[i])
+   for(let h of [-.47,.47])line(c,v,add(v,[C(d+h),S(d+h)],-22),7,colors[i])
+   text(c,[v[0]+30*C(d),v[1]+30*S(d)+8],axes[i],colors[i],28)
+ }
+ dot(c,q,12,'white');dot(c,q,7,'#40526a')
+}
+function plot(o){
+ const c=ctx('chart'),w=c.canvas.width=c.canvas.clientWidth*2,h=c.canvas.height=c.canvas.clientHeight*2
+ const dx=i=>96+i*(w-112)/179
+ for(let a=0;a<6;a++){
+  const y=(a+.5)*h/6
+  text(c,[43,y+7],axes[a],colors[a],22)
+  line(c,[96,y],[w-16,y],1.7,'#34445a')
+  let series=o.axes.map(v=>v[a]),base=a===5?Math.round(series[90]/360)*360:0
+  let scale=[1,1,1,48,85,Math.max(90,...series.map(v=>Math.abs(v-base)))][a]
+  const point=i=>[dx(i),y-(series[i]-base)/scale*h/14]
+  for(let i=1;i<180;i++)line(c,point(i-1),point(i),3,colors[a])
+  dot(c,point(t),6,colors[a])
+ }
+ line(c,[dx(t),0],[dx(t),h],2,'#ffffffaa')
+}
+function draw(){
+ const o=data[k],v=o.axes[t],s=o.strength[t]
+ nav.forEach((b,i)=>b.className=i===k?'current':'')
+ $('seek').value=t;$('stamp').textContent=(t/30).toFixed(2)+' s  /  6 s'
+ $('clipid').textContent='VMD '+o.id+' · 帧 '+(o.start+t)
+ $('csv').href='examples/'+o.id+'.csv';$('csv').textContent='下载原始 CSV ↓'
+ $('view').textContent=side?'切换正视':'切换侧视'
+ $('vals').innerHTML=axes.map((name,i)=>'<div style="color:'+colors[i]+'">'+name+'<b>'+(i===5?Math.atan2(Math.sin(v[i]*Math.PI/180),Math.cos(v[i]*Math.PI/180))*180/Math.PI:v[i]).toFixed(i<3?2:1)+'</b></div>').join('')
+ $('levels').innerHTML=keys.map((name,i)=>[i,Math.abs(s[i])]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([i,z])=>{
+  let l=cfg.rules[keys[i]].label.split(' / ')
+  return '<div class="r">'+(z<.01?labels[i]:l[s[i]<0?1:0])+'<i><em style="width:'+100*z+'%"></em></i><b>'+z.toFixed(2)+'</b></div>'}).join('')
+ $('focus').textContent=labels[k]+' · 当前强度 '+Math.abs(s[k]).toFixed(2)
+ $('desc').textContent=help[k]
+ human(o);robot(o);plot(o)
+}
+$('play').onclick=()=>{playing=!playing;then=performance.now();$('play').textContent=playing?'暂停':'播放'}
+$('seek').oninput=e=>{t=+e.target.value;draw()}
+$('view').onclick=()=>{side=!side;draw()}
+$('chart').onclick=e=>{t=Math.max(0,Math.min(179,Math.round((e.offsetX-48)/($('chart').clientWidth-56)*179)));draw()}
+function step(n){if(playing)$('play').click();t=(t+n+180)%180;draw()}
+$('back').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
+onresize=draw
+function tick(now){let rate=.03*(+$('speed').value);if(playing&&(now-then)*rate>=1){let n=Math.floor((now-then)*rate);then+=n/rate;t=(t+n)%180;draw()}requestAnimationFrame(tick)}
+__EDIT__
+initEdit();draw();requestAnimationFrame(tick)
+</script></html>
