@@ -91,3 +91,21 @@
 !/outputs/training/
 /outputs/training/*
 !/outputs/training/rtmpose.py
+
+# Generated training traces, intermediate predictions and view exports
+/outputs/**/history.json
+/outputs/semantic_v3/samples/
+/outputs/motion_bridge/six_compare/*.csv
+/outputs/semantic_v5/partial.json
+/outputs/factorial_v5/*/pre.json
+/outputs/factorial_v5/*/joint.json
+/outputs/local_torso/full/
+/outputs/**/real/
+*.part
+*.webm
+*.mkv
+*.avi
+*.mp3
+*.pkl
+*.parquet
+*.h5

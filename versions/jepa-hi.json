@@ -1,0 +1,13 @@
+{
+  "version": "jepa-hi",
+  "branch": "models/jepa-hi",
+  "entry": "outputs/jepa/probe_train.py",
+  "weights": [
+    {
+      "file": "outputs/jepa/hi/best.pt",
+      "sha256": "93a7168f4877c007baa11e283248c7ca445efb7a990446e1e08b22490ebf7d32",
+      "bytes": 149928785,
+      "archive": "artifacts/checkpoints/jepa-hi/outputs/jepa/hi/best.pt"
+    }
+  ]
+}
