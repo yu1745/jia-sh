@@ -1,0 +1,13 @@
+{
+  "version": "v5-four",
+  "branch": "models/v5-four",
+  "entry": "outputs/semantic_v5/train_main.py",
+  "weights": [
+    {
+      "file": "outputs/semantic_v5/four/best.pt",
+      "sha256": "761823b9b7dc612619614ae0bc799a796f8f26c08e53034ff6806a8d02b0bdb7",
+      "bytes": 5082151,
+      "archive": "artifacts/checkpoints/v5-four/outputs/semantic_v5/four/best.pt"
+    }
+  ]
+}
