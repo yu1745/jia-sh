@@ -47,7 +47,7 @@ def scores(q,t,mask,ids):
         if support[col]:r[name]=f[:,col]
     return r,float(np.nanmean(corr)),int(support.sum())
 
-def report(k):
+def report(k,draws=None):
     src=np.load(CACHE/f'focus_{k}.npz')
     result={}
     for domain in ('paired','synthetic'):
@@ -57,6 +57,7 @@ def report(k):
         for m in MODES:
             q=src[domain+'_'+m].astype(float)
             values[m],corr[m],count=scores(q,t,mask,ids)
+        if draws is not None:draws[domain].append(values)
         rows=dict(groups=len(np.unique(ids)),classes=count,macro_corr=corr)
         if domain=='synthetic':
             rows['matched_count']={}
@@ -75,6 +76,23 @@ def report(k):
         result[domain]=rows
     return result
 
+def pooled(draws):
+    # All sampling arms see the same test IDs and identical bootstrap draws.
+    # Average within each draw. Do not treat the four arms as independent datasets.
+    result={}
+    for domain,arms in draws.items():
+        assert len(arms)==4
+        out={}
+        for key in arms[0]['joint']:
+            v={m:np.mean([arm[m][key] for arm in arms],axis=0) for m in MODES}
+            row={m:float(v[m][0]) for m in MODES}
+            for a,b in [('pure','joint'),('no6','joint'),('pure','no6')]:
+                delta=v[a]-v[b]
+                row[a+'-'+b]=[float(delta[0]),*np.nanpercentile(delta[1:],[2.5,97.5]).tolist()]
+            out[key]=row
+        result[domain]=out
+    return result
+
 def hip_check():
     data=np.load(CACHE/'hip.npz')
     r={}
@@ -84,6 +102,11 @@ def hip_check():
         for mode in MODES:
             q=predict_actions(k,mode,x)
             raw=combine(q,1020,data['starts'])
+            if mode=='pure':
+                assert raw.shape==(1020,32) and np.isfinite(raw).all()
+                np.savetxt(CACHE/f'hip_{k}_actions.csv',
+                           np.column_stack([np.arange(1020)/30,raw]),fmt='%.6f',
+                           delimiter=',',header=','.join(['seconds',*lab['names']]),comments='')
             r[k][mode]={name:[float(abs(raw[a:b,list(lab['names']).index(name)]).mean()) for a,b in [(90,330),(330,495),(570,810)]] for name in ('hip_twist','chest_twist','level','hip_side')}
     return r
 
@@ -98,6 +121,9 @@ def ambiguity():
 
 if __name__=='__main__':
     pilot='--pilot' in sys.argv
-    result=dict(ambiguity=ambiguity(),runs={k:report(k) for k in (['legacy'] if pilot else 'ABCD')})
-    if not pilot:result['hip_response']=hip_check()
+    draws={'paired':[],'synthetic':[]}
+    result=dict(ambiguity=ambiguity(),runs={k:report(k,draws) for k in (['legacy'] if pilot else 'ABCD')})
+    if not pilot:
+        result['average']=pooled(draws)
+        result['hip_response']=hip_check()
     (OUT/('pilot.json' if pilot else 'comparison.json')).write_text(json.dumps(result,indent=2,allow_nan=False))

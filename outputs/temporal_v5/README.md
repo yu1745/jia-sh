@@ -1,6 +1,6 @@
 # V-JEPA 时间采样实验
 
-[实验设计和复跑](PROTOCOL.md) · [配对区间与末步结果](effects.json) · [韩舞响应](hip_response.json) · [去六轴与纯动作对照](motion/PROTOCOL.md)
+[实验设计和复跑](PROTOCOL.md) · [配对区间与末步结果](effects.json) · [韩舞响应](hip_response.json) · [去六轴与纯动作对照](motion/README.md)
 
 ## 关心什么，决定选哪种采样
 
