@@ -1,0 +1,13 @@
+{
+  "version": "semantic-v3",
+  "branch": "models/semantic-v3",
+  "entry": "outputs/semantic_v3/train.py",
+  "weights": [
+    {
+      "file": "outputs/semantic_v3/best.pt",
+      "sha256": "5a32f1a7b905e0bb62513da3abc5b404373a934c3f28c5df7972c5727c79b112",
+      "bytes": 5082151,
+      "archive": "artifacts/checkpoints/semantic-v3/outputs/semantic_v3/best.pt"
+    }
+  ]
+}
