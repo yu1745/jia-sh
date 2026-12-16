@@ -1,0 +1,272 @@
+{
+  "hip": {
+    "curtain": {
+      "hip_twist": {
+        "mean": 0.12698493897914886,
+        "active_frames": 123,
+        "frames": 1020,
+        "regions": [
+          0.3223118484020233,
+          0.14104238152503967,
+          0.02637447603046894
+        ]
+      },
+      "hip_side": {
+        "mean": 0.0601317472755909,
+        "active_frames": 0,
+        "frames": 1020,
+        "regions": [
+          0.10112061351537704,
+          0.08965674787759781,
+          0.02256377972662449
+        ]
+      },
+      "chest_twist": {
+        "mean": 0.027033738791942596,
+        "active_frames": 0,
+        "frames": 1020,
+        "regions": [
+          0.028787098824977875,
+          0.041945792734622955,
+          0.019462913274765015
+        ]
+      },
+      "level": {
+        "mean": 0.6559508442878723,
+        "active_frames": 978,
+        "frames": 1020,
+        "regions": [
+          0.6834974884986877,
+          0.42511749267578125,
+          0.7951746582984924
+        ]
+      }
+    },
+    "indoor": {
+      "hip_twist": {
+        "mean": 0.04180225357413292,
+        "active_frames": 0,
+        "frames": 1020,
+        "regions": [
+          0.04024629667401314,
+          0.02640722133219242,
+          0.04901427775621414
+        ]
+      },
+      "hip_side": {
+        "mean": 0.05655374377965927,
+        "active_frames": 0,
+        "frames": 1020,
+        "regions": [
+          0.0554756335914135,
+          0.06699268519878387,
+          0.0562458373606205
+        ]
+      },
+      "chest_twist": {
+        "mean": 0.033253517001867294,
+        "active_frames": 0,
+        "frames": 1020,
+        "regions": [
+          0.03427579253911972,
+          0.02719826065003872,
+          0.0318509116768837
+        ]
+      },
+      "level": {
+        "mean": 0.5553972721099854,
+        "active_frames": 981,
+        "frames": 1020,
+        "regions": [
+          0.6890965104103088,
+          0.5073651075363159,
+          0.5318105220794678
+        ]
+      }
+    }
+  },
+  "first": {
+    "curtain": {
+      "hip_twist": {
+        "mean": 0.0793885663151741,
+        "active_frames": 39,
+        "frames": 2700
+      },
+      "hip_side": {
+        "mean": 0.05321376770734787,
+        "active_frames": 13,
+        "frames": 2700
+      },
+      "chest_twist": {
+        "mean": 0.03991643711924553,
+        "active_frames": 0,
+        "frames": 2700
+      },
+      "level": {
+        "mean": 0.044216036796569824,
+        "active_frames": 34,
+        "frames": 2700
+      }
+    },
+    "indoor": {
+      "hip_twist": {
+        "mean": 0.06547988206148148,
+        "active_frames": 1,
+        "frames": 2700
+      },
+      "hip_side": {
+        "mean": 0.09782660752534866,
+        "active_frames": 122,
+        "frames": 2700
+      },
+      "chest_twist": {
+        "mean": 0.03987753763794899,
+        "active_frames": 0,
+        "frames": 2700
+      },
+      "level": {
+        "mean": 0.0875774547457695,
+        "active_frames": 87,
+        "frames": 2700
+      }
+    }
+  },
+  "second": {
+    "curtain": {
+      "hip_twist": {
+        "mean": 0.08614414185285568,
+        "active_frames": 3,
+        "frames": 2550
+      },
+      "hip_side": {
+        "mean": 0.0721917375922203,
+        "active_frames": 20,
+        "frames": 2550
+      },
+      "chest_twist": {
+        "mean": 0.053708430379629135,
+        "active_frames": 0,
+        "frames": 2550
+      },
+      "level": {
+        "mean": 0.025933045893907547,
+        "active_frames": 0,
+        "frames": 2550
+      }
+    },
+    "indoor": {
+      "hip_twist": {
+        "mean": 0.07587327808141708,
+        "active_frames": 2,
+        "frames": 2550
+      },
+      "hip_side": {
+        "mean": 0.08614133298397064,
+        "active_frames": 50,
+        "frames": 2550
+      },
+      "chest_twist": {
+        "mean": 0.04510526731610298,
+        "active_frames": 0,
+        "frames": 2550
+      },
+      "level": {
+        "mean": 0.05532999709248543,
+        "active_frames": 8,
+        "frames": 2550
+      }
+    }
+  },
+  "occlusion": {
+    "curtain": {
+      "hip_twist": {
+        "mean": 0.04180891811847687,
+        "active_frames": 0,
+        "frames": 8880
+      },
+      "hip_side": {
+        "mean": 0.04501326382160187,
+        "active_frames": 0,
+        "frames": 8880
+      },
+      "chest_twist": {
+        "mean": 0.03319137170910835,
+        "active_frames": 0,
+        "frames": 8880
+      },
+      "level": {
+        "mean": 0.714562714099884,
+        "active_frames": 8809,
+        "frames": 8880
+      }
+    },
+    "indoor": {
+      "hip_twist": {
+        "mean": 0.04940032213926315,
+        "active_frames": 0,
+        "frames": 8880
+      },
+      "hip_side": {
+        "mean": 0.05020933970808983,
+        "active_frames": 0,
+        "frames": 8880
+      },
+      "chest_twist": {
+        "mean": 0.041858233511447906,
+        "active_frames": 9,
+        "frames": 8880
+      },
+      "level": {
+        "mean": 0.42513540387153625,
+        "active_frames": 5247,
+        "frames": 8880
+      }
+    }
+  },
+  "wide": {
+    "curtain": {
+      "hip_twist": {
+        "mean": 0.03540511801838875,
+        "active_frames": 0,
+        "frames": 3727
+      },
+      "hip_side": {
+        "mean": 0.03632611408829689,
+        "active_frames": 0,
+        "frames": 3727
+      },
+      "chest_twist": {
+        "mean": 0.02908642403781414,
+        "active_frames": 0,
+        "frames": 3727
+      },
+      "level": {
+        "mean": 0.07285403460264206,
+        "active_frames": 270,
+        "frames": 3727
+      }
+    },
+    "indoor": {
+      "hip_twist": {
+        "mean": 0.06081484630703926,
+        "active_frames": 25,
+        "frames": 3727
+      },
+      "hip_side": {
+        "mean": 0.05680857226252556,
+        "active_frames": 0,
+        "frames": 3727
+      },
+      "chest_twist": {
+        "mean": 0.05628771334886551,
+        "active_frames": 10,
+        "frames": 3727
+      },
+      "level": {
+        "mean": 0.11024637520313263,
+        "active_frames": 285,
+        "frames": 3727
+      }
+    }
+  }
+}

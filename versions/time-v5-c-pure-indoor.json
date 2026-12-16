@@ -1,0 +1,19 @@
+{
+  "version": "time-v5-c-pure-indoor",
+  "branch": "models/time-v5-c-pure-indoor",
+  "entry": "outputs/temporal_v5/indoor/run.py",
+  "weights": [
+    {
+      "file": "artifacts/runs/c40_pure_indoor01/pre.pt",
+      "sha256": "c7dbcb728ae0bb6b0a4ed3983bacdeace3f236007a0cfe2643b1c7291472f653",
+      "bytes": 4522280,
+      "archive": "artifacts/checkpoints/time-v5-c-pure-indoor/artifacts/runs/c40_pure_indoor01/pre.pt"
+    },
+    {
+      "file": "artifacts/runs/c40_pure_indoor01/final.pt",
+      "sha256": "b081f98b621d40303cf0e0fbe9847ab268b4e66120e25b42f77bf46a62941fc9",
+      "bytes": 4522430,
+      "archive": "artifacts/checkpoints/time-v5-c-pure-indoor/artifacts/runs/c40_pure_indoor01/final.pt"
+    }
+  ]
+}
