@@ -111,4 +111,3 @@ if __name__=='__main__':
     assert kind in ('vj','rx')
     x=read(kind,np.arange(n))
     for task in ('geo','sem'):run(kind+'_'+task,x)
-

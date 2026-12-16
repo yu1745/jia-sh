@@ -52,4 +52,3 @@ if __name__=='__main__':
     if cmd=='ingest':ingest()
     elif cmd=='restore':restore()
     else:check(cmd=='checksum')
-

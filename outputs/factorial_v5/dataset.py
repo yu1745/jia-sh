@@ -29,4 +29,3 @@ def rxpath(i):return P/'rx'/f'{i}.npy'
 def vjread(i):
     if i<L:return np.load(vj[i])
     return np.load(V/f'{keys[i]}.npy',mmap_mode='r')[source[i]]
-
