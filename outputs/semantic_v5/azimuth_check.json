@@ -1,0 +1,31 @@
+{
+  "bins30": [
+    20,
+    15,
+    13,
+    14,
+    12,
+    24,
+    14,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "multiplicities": {
+    "1": 68,
+    "3": 40,
+    "2": 2
+  },
+  "seed": 10838,
+  "azimuth": {
+    "axes_max_error": 2.5033950805664062e-06,
+    "strong_turn_frames": 8309
+  },
+  "oblique": {
+    "axes_max_error": 2.0563602447509766e-06,
+    "strong_turn_frames": 924
+  },
+  "replay_max": 7.167205717450997e-05
+}

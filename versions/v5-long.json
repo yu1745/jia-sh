@@ -1,0 +1,13 @@
+{
+  "version": "v5-long",
+  "branch": "models/v5-long",
+  "entry": "outputs/semantic_v5/train_main.py",
+  "weights": [
+    {
+      "file": "outputs/semantic_v5/long/best.pt",
+      "sha256": "001dfd13ac363a522615b8ff1cb644498215bdeedc748bcf5ed72b825cd7129a",
+      "bytes": 5082151,
+      "archive": "artifacts/checkpoints/v5-long/outputs/semantic_v5/long/best.pt"
+    }
+  ]
+}
