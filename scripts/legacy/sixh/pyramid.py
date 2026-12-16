@@ -1,0 +1,27 @@
+from pathlib import Path
+p=Path('outputs/sixh/model.py')
+s=p.read_text()
+s=s.replace("if arch in ('fine','fine2'):","if arch in ('fine','pyramid','pyramid2'):")
+s=s.replace(' def forward(self,x):',"""  if arch in ('pyramid','pyramid2'):
+   self.fine=nn.Sequential(nn.Conv2d(48,48,3,1,1,bias=False),nn.BatchNorm2d(48),nn.SiLU(),nn.Conv2d(48,64,4,2,1,bias=False),nn.BatchNorm2d(64),nn.SiLU())
+   self.fuse=nn.Sequential(nn.Conv2d(128,96,3,1,1,bias=False),nn.BatchNorm2d(96),nn.SiLU(),nn.Conv2d(96,64,3,1,1,bias=False),nn.BatchNorm2d(64))
+   nn.init.zeros_(self.fuse[-1].weight)
+   self.part=nn.Sequential(nn.Linear(128,32),nn.LayerNorm(32),nn.GELU(),nn.Linear(32,16))
+   self.motion=nn.Sequential(nn.Linear(17*16,256),nn.LayerNorm(256),nn.SiLU())
+   self.context=nn.Sequential(nn.Conv1d(256,256,3,padding=1),nn.GroupNorm(16,256),nn.GELU(),nn.Conv1d(256,512,3,padding=1))
+   nn.init.zeros_(self.context[-1].weight);nn.init.zeros_(self.context[-1].bias)
+   self.fine.to(memory_format=torch.channels_last);self.fuse.to(memory_format=torch.channels_last)
+ def forward(self,x):""")
+s=s.replace('   a=self.stem(x.flatten(0,1).permute(0,3,1,2))',"""   raw=x.flatten(0,1).permute(0,3,1,2)
+   if hasattr(self,'fine'):
+    f=self.stem[0](raw)
+    a=self.stem[3](self.stem[2](self.stem[1](f)))
+    detail=self.fine(f)
+    a=a+self.fuse(torch.cat([a,detail],1))
+   else:a=self.stem(raw)""")
+s=s.replace('   for block in self.blocks:z=block(z)',"""   if hasattr(self,'fine'):
+    pockets=mask@torch.cat([a,detail],1).flatten(2).transpose(1,2)
+    embedding=self.motion(self.part(pockets).reshape(b,25,-1))
+    z=z+self.context(embedding.transpose(1,2)).transpose(1,2)
+   for block in self.blocks:z=block(z)""")
+p.write_text(s)

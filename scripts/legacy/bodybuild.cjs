@@ -1,0 +1,3 @@
+const fs=require('fs'),read=p=>fs.readFileSync(p,'utf8')
+let js=require('esbuild').buildSync({entryPoints:['bodymask.js'],bundle:true,minify:true,write:false}).outputFiles[0].text
+fs.writeFileSync('bodymask.html',('<!doctype html><!--'+read('rocket/LICENSE.md')+'-->'+read('template.html').slice(15)).replace('__MOVES__',()=>read('moves.txt')).replace('__JS__',()=>js).replace('__MODEL__',()=>JSON.stringify(Object.fromEntries(['01','07','08'].map(k=>[k,fs.readFileSync('rocket/'+k+'.glb').toString('base64')])))).replace('__CLIPS__',()=>JSON.stringify({...JSON.parse(read('multiclips.txt')),'15':JSON.parse(read('test15.txt'))['15']})))

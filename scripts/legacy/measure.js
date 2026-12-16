@@ -1,0 +1,240 @@
+import {wardrobe} from './wardrobe.js'
+let fit
+import * as T from 'three'
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
+const $=s=>document.getElementById(s), V=(...a)=>new T.Vector3(...a), Q=()=>new T.Quaternion(), stage=$('stage'),track=$('track'), colors=['#e5353b','#0aa45b','#2768fa']
+const decode=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+renderer.setPixelRatio(Math.min(2,devicePixelRatio))
+stage.append(renderer.domElement)
+let scenes=[new T.Scene(),new T.Scene()],cam=new T.PerspectiveCamera(33,1,.01,90)
+const sun=new T.DirectionalLight(0xfffaff,2.1),fill=new T.DirectionalLight(0xdce9ff,1.8)
+sun.position.set(4,7,3);fill.position.set(-4,3,-4)
+for(const s of scenes){
+ s.background=new T.Color(0xf1f5fa);s.fog=new T.Fog(0xf1f5fa,4.7,11)
+ s.add(new T.HemisphereLight(0xffffff,0x939eb8,1.72),sun.clone(),fill.clone())
+ const arr=[]
+ for(let a=-10;a<=10;a+=.25)for(let b=-10;b<10;b+=1)arr.push(a,-.004,b,a,-.004,b+1,b,-.004,a,b+1,-.004,a)
+ const grid=new T.LineSegments(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(arr,3)),new T.LineBasicMaterial({color:0xd5dfec}))
+ s.add(grid)
+}
+const axis=new T.Group(),dirs=[V(0,0,1),V(1,0,0),V(0,1,0)]
+scenes[1].add(axis)
+let tags=[]
+function mesh(group,geo,color){const m=new T.Mesh(geo,new T.MeshBasicMaterial({color}));group.add(m);return m}
+dirs.forEach((v,i)=>{
+ let g=new T.Group();axis.add(g);g.quaternion.setFromUnitVectors(V(0,1,0),v)
+ mesh(g,new T.CylinderGeometry(.026,.026,.64,28),colors[i]).position.y=.32
+ mesh(g,new T.ConeGeometry(.076,.19,32),colors[i]).position.y=.73
+ let tag=document.createElement('span');tag.className='tag';tag.textContent='XYZ'[i];tag.style.color=colors[i];stage.append(tag);tags.push(tag)
+ scenes[1].add(new T.ArrowHelper(v,V(),.28,colors[i],.06,.035))
+})
+mesh(axis,new T.SphereGeometry(.052,24,16),0x293950)
+const line=new T.Line(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x5684c3,transparent:true,opacity:.75}))
+const drop=new T.Line(new T.BufferGeometry(),new T.LineDashedMaterial({color:0x778698,dashSize:.035,gapSize:.025}))
+const ring=mesh(scenes[1],new T.RingGeometry(.084,.098,48),0x6a83ab);ring.rotation.x=-Math.PI/2
+scenes[1].add(line,drop)
+const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=128
+let c=shadowCanvas.getContext('2d'),gr=c.createRadialGradient(64,64,0,64,64,64)
+gr.addColorStop(0,'#1d334e66');gr.addColorStop(1,'#1d334e00');c.fillStyle=gr;c.fillRect(0,0,128,128)
+const shadow=new T.Mesh(new T.PlaneGeometry(1.35,.76),new T.MeshBasicMaterial({map:new T.CanvasTexture(shadowCanvas),transparent:true,depthWrite:false}))
+shadow.rotation.x=-Math.PI/2;scenes[0].add(shadow)
+let B={},data,n,i=0,t=0,playing=false,az=.64,el=.245,dist=4.25,follow=true,points=[],last=0
+let ros=true;let metrics=['X　左右','Y　上下','Z　前后','Pitch　俯仰','Yaw　偏航','Roll　侧倾'].map((name,k)=>{
+ const m=document.createElement('div');m.className='metric';m.innerHTML='<small><i style="background:'+colors[[1,2,0,1,2,0][k]]+'"></i>'+name+'</small><strong></strong>';$('metrics').append(m);return m.lastChild
+})
+const pos=(f,k=0)=>V(data[f*87+k],data[f*87+k+1],-data[f*87+k+2]).multiplyScalar(.105)
+function rot(k){let j=i*87+k;return Q().set(-data[j],-data[j+1],data[j+2],data[j+3]).normalize()}
+function world(b,q){b.quaternion.copy(b.parent.getWorldQuaternion(Q()).invert().multiply(q))}
+function pose(){
+ const root=pos(i,10),hip=V(0,1.04,0).add(root)
+ B.Hips.position.copy(hip).multiplyScalar(100)
+ B.Hips.quaternion.copy(rot(13));world(B.Spine,rot(17));B.Spine2.quaternion.copy(rot(21))
+ B.Neck.quaternion.copy(rot(25));B.Head.quaternion.copy(rot(29))
+ for(let a=0;a<2;a++){
+  let s=a?'Right':'Left',sign=a?-1:1,k=33+a*27,b=x=>B[s+x]
+  b('Shoulder').quaternion.copy(rot(k))
+  const rest=Q().setFromAxisAngle(V(0,0,1),-sign*.62)
+  b('Arm').quaternion.copy(rot(k+4)).multiply(rest)
+  b('ForeArm').quaternion.copy(rest.clone().invert()).multiply(rot(k+8)).multiply(rest)
+  b('Hand').quaternion.copy(rest.clone().invert()).multiply(rot(k+12)).multiply(rest)
+  const thigh=b('UpLeg'),shin=b('Leg'),foot=b('Foot'),h=thigh.getWorldPosition(V()),target=V(sign*.082,.085,-.016).add(pos(i,k+20))
+  const dir=target.clone().sub(h),d=T.MathUtils.clamp(dir.length(),.004,.8888);dir.normalize()
+  const ref=rot(13).multiply(rot(k+16)),out=V(1,0,0).applyQuaternion(ref)
+  const bend=V().crossVectors(dir,out).normalize()
+  const mid=dir.clone().multiplyScalar(d/2).addScaledVector(bend,Math.sqrt(Math.max(0,.4445**2-d*d/4)))
+  function align(b,child,vec){
+   const q=Q().setFromUnitVectors(child.position.clone().normalize().applyQuaternion(ref),vec.normalize()).multiply(ref)
+   world(b,q)
+  }
+  align(thigh,shin,mid.clone());align(shin,foot,dir.multiplyScalar(d).sub(mid));world(foot,rot(k+23))
+ }
+ fit($('wear').value)
+ shadow.position.set(root.x,.003,root.z)
+ axis.position.copy(points[i]);axis.quaternion.copy(rot(3))
+ ring.position.copy(points[i]);ring.position.y=.003
+ drop.geometry.setFromPoints([ring.position,axis.position]);drop.computeLineDistances();drop.frustumCulled=false
+ let start=Math.max(0,i-119);line.geometry.setDrawRange(start,i-start+1)
+}
+function clock(f){return Math.floor(f/1800)+':'+String(Math.floor(f/30)%60).padStart(2,'0')+'.'+String(Math.floor((f%30)*100/30)).padStart(2,'0')}
+function graph(){
+ let w=track.width=track.clientWidth*2,h=track.height=96,ctx=track.getContext('2d'),x=i*w/(n-1)
+ ctx.fillStyle='#f0f4fa';ctx.fillRect(0,8,w,80)
+ ctx.fillStyle='#dbe7ff';ctx.fillRect(0,8,x,80)
+ ctx.beginPath();for(let j=0;j<w;j++)ctx.lineTo(j,(ros?14:82)+(ros?1:-1)*(data[87*Math.round(j*(n-1)/w)+8]-low)*68/range)
+ ctx.lineWidth=2;ctx.strokeStyle='#7192cb';ctx.stroke();ctx.fillStyle='#1752df';ctx.fillRect(x-2,0,4,h);ctx.beginPath();ctx.arc(x,9,9,0,7);ctx.fill()
+ track.setAttribute('aria-valuenow',i)
+}
+function render(){
+ if(!data)return
+ const w=stage.clientWidth/2,h=stage.clientHeight
+ cam.aspect=w/h;cam.updateProjectionMatrix()
+ let center=V(0,.99,0)
+ if(follow){
+  let a=Math.max(0,i-20),z=Math.min(i+20,n-1)
+  for(let j=a;j<=z;j++){center.x+=rawPoints[j].x/(z-a+1);center.z+=rawPoints[j].z/(z-a+1)}
+ }
+ const r=(dist+Math.max(0,rawPoints[i].y-1.08)*2.8)*Math.max(1,.79/cam.aspect)
+ cam.position.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(r).add(center);cam.lookAt(center)
+ renderer.setScissorTest(true)
+ scenes.forEach((s,j)=>{
+  if(j&&norm){
+   const radius=dist*1.52*Math.max(1,1.03/cam.aspect)
+   cam.position.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(radius).add(V(0,1.04,0))
+   cam.lookAt(0,1.04,0)
+  }else{cam.position.add(j?V():offset);cam.lookAt(center.clone().add(j?V():offset))}
+  s.fog.near=(j&&norm?cam.position.distanceTo(V(0,1.04,0)):r)+.4;s.fog.far=s.fog.near+5.6
+  renderer.setViewport(j*w,0,w,h);renderer.setScissor(j*w,0,w,h);renderer.render(s,cam)
+  if(!j)cam.position.sub(offset)
+ })
+ tags.forEach((tag,k)=>{
+   const p=axis.localToWorld(dirs[k].clone().multiplyScalar(.915)).project(cam)
+   tag.style.left=(w*(1.5+p.x/2)-5)+'px';tag.style.top=(h*(.5-p.y/2)-9)+'px';tag.hidden=Math.abs(p.x)>.96||Math.abs(p.y)>.96
+ })
+}
+function show(f){
+ i=Math.min(n-1,Math.max(0,Math.floor(f)));pose()
+ metrics.forEach((m,k)=>{
+ let idx=(ros?[2,0,1,9,7,8]:[0,1,2,7,8,9])[k]
+ let v=(norm&&idx<3?xyz[i*3+idx]:data[i*87+idx])*(ros?[-1,1,1,1,-1,-1][k]:1)
+ m.textContent=v.toFixed(k<3?3:1)+(k<3?'':'°')
+ m.previousSibling.innerHTML='<i style="background:'+colors[(ros?[0,1,2,0,1,2]:[1,2,0,1,2,0])[k]]+'"></i>'+(ros?['X　前后','Y　左右','Z　上下','Roll　侧倾','Pitch　俯仰','Yaw　偏航']:['X　左右','Y　上下','Z　前后','Pitch　俯仰','Yaw　偏航','Roll　侧倾'])[k]
+ })
+ $('time').textContent=clock(i)+' / '+clock(n-1);$('frame').textContent='第 '+(i+1)+' / '+n+' 帧'
+ graph();render()
+}
+let offset,low,range,rawPoints,xyz,norm=true
+function updateUnits(){
+ const mode=$('units').value,clip=MOVES[$('clip').value]
+ norm=mode!=='raw'
+ xyz=norm?new Float32Array(decode(clip[mode])):null
+ points=norm?rawPoints.map((_,f)=>V(xyz[f*3],xyz[f*3+1],-xyz[f*3+2]).multiplyScalar(.64).add(V(0,1.04,0))):rawPoints
+ $('unitnote').textContent=mode==='return'?'XYZ ±1 · '+clip.seconds+' 秒回中 · 片尾 '+clip.fade+' 秒归零':(norm?'XYZ 按各轴峰值归一化至 [−1, 1]':'位移沿用 MMD 单位')
+ line.geometry.dispose();line.geometry=new T.BufferGeometry().setFromPoints(points)
+}
+function load(){
+ data=new Float32Array(decode(CLIPS[$('clip').value]));n=data.length/87
+ track.setAttribute('aria-valuemax',n-1);offset=pos(0,10);offset.y=0
+ rawPoints=Array.from({length:n},(_,f)=>pos(f).add(V(0,1.04+pos(0,10).y,0)))
+ updateUnits()
+ const yaw=points.map((_,j)=>data[j*87+8]);low=Math.min(...yaw);range=Math.max(1,Math.max(...yaw)-low)
+ t=0;show(0)
+}
+const icon=d=>'<svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="'+d+'"/></svg>'
+function play(on){playing=on;last=performance.now();$('play').innerHTML=icon(on?'M4 3H8V17H4ZM12 3H16V17H12Z':'M5 2L18 10L5 18Z')}
+function seek(f){play(false);show(f);t=i}
+function tick(now){
+ if(playing){
+  t+=Math.max(0,now-last)*.03*Number($('speed').value)
+  if(t>=n){if($('loop').classList.contains('on'))t%=n;else{t=n-1;play(false)}}
+  if(Math.floor(t)!==i)show(t)
+ }
+ last=now;requestAnimationFrame(tick)
+}
+new GLTFLoader().parse(decode(MODEL),'',g=>{
+ const model=g.scene
+ model.traverse(o=>{
+  if(o.isBone)B[o.name.replace('mixamorig','').replace(':','')]=o
+  if(o.isMesh){o.frustumCulled=false;o.material=new T.MeshStandardMaterial({color:o.name.includes('Joints')?0x314260:0x5886c6,roughness:.43,metalness:.22})}
+ })
+ model.updateMatrixWorld(true)
+ const skins=[]
+ model.traverse(o=>{
+  if(!o.isSkinnedMesh)return
+  const attr=o.geometry.getAttribute('position'),base=o.material.color.clone(),variants={}
+  for(const mode of ['base','tee','loose','dress']){
+   const colors=[]
+   for(let j=0;j<attr.count;j++){
+    const v=o.localToWorld(o.applyBoneTransform(j,V().fromBufferAttribute(attr,j)))
+    const x=Math.abs(v.x),y=v.y
+    let color=base
+    if(mode!=='base'&&y>.14&&y<1.515&&x<(mode==='loose'?.678:.299)){
+     color=new T.Color(y<(mode==='loose'?.96:mode==='dress'?1.09:1.04)?0x263857:0x108682)
+    }
+    colors.push(color.r,color.g,color.b)
+   }
+   variants[mode]=new T.Float32BufferAttribute(colors,3)
+  }
+  o.material.color.set(0xffffff);o.material.vertexColors=true
+  skins.push(mode=>o.geometry.setAttribute('color',variants[mode]))
+ })
+ const dressModel=wardrobe(scenes[0],B)
+ let prevMode
+ fit=mode=>{if(mode!==prevMode){skins.forEach(fn=>fn(mode));prevMode=mode}dressModel(mode)}
+ $('wear').onchange=()=>{show(i)}
+ scenes[0].add(model);$('error').textContent=''
+ function resize(){renderer.setSize(stage.clientWidth,stage.clientHeight,false);if(data){graph();render()}}
+ renderer.domElement.addEventListener('webglcontextrestored',()=>requestAnimationFrame(render))
+ window.measure=()=>{
+  play(false)
+  const scene=scenes[0]
+  shadow.visible=false;scene.children.find(o=>o.isLineSegments).visible=false
+  scene.overrideMaterial=new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide})
+  scene.background=new T.Color(0)
+  const canvas=document.createElement('canvas'),source=renderer.domElement
+  canvas.width=source.width>>1;canvas.height=source.height
+  const ctx=canvas.getContext('2d',{willReadFrequently:true}),rows=[]
+  for(let id of ['1','3','12']){
+   $('clip').value=id;load()
+   for(let j=0;j<12;j++){
+    const f=Math.round((j+.5)*n/12),row=[id,f]
+    let saved
+    for(let m of ['base','tee','loose','dress']){
+      $('wear').value=m;show(f)
+      const labels=$('metrics').innerText
+      if(saved&&saved!==labels)throw Error('labels')
+      saved=labels
+      ctx.drawImage(source,0,0)
+      let mask=ctx.getImageData(0,0,canvas.width,canvas.height).data,count=0
+      for(let k=0;k<mask.length;k+=4)if(mask[k]>127)count++
+      if(count<1000)throw Error('empty mask')
+      row.push(count)
+    }
+    rows.push(row)
+   }
+  }
+  return rows
+ }
+ resize();load();new ResizeObserver(resize).observe(stage)
+ $('clip').onchange=load
+ $('units').onchange=()=>{updateUnits();show(i)}
+ $('coords').onchange=()=>{ros=$('coords').value==='ROS';show(i)}
+ $('prev').innerHTML=icon('M3 3H5V17H3ZM17 3L6 10L17 17Z')
+ $('next').innerHTML=icon('M15 3H17V17H15ZM3 3L14 10L3 17Z')
+ $('prev').onclick=()=>seek(i-1);$('next').onclick=()=>seek(i+1)
+ $('play').onclick=()=>{if(i===n-1)t=0;play(!playing)}
+ $('loop').onclick=()=>$('loop').classList.toggle('on')
+ $('trail').onclick=()=>{line.visible=$('trail').classList.toggle('on');render()}
+ $('follow').onclick=()=>{follow=$('follow').classList.toggle('on');dist=follow?4.25:7.5;render()}
+ $('reset').onclick=()=>{az=.64;el=.245;dist=follow?4.25:7.5;render()}
+ let x,y
+ stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);x=e.clientX;y=e.clientY}
+ stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId)){az-=(e.clientX-x)*.009;el=T.MathUtils.clamp(el+(e.clientY-y)*.007,-.1,1.45);x=e.clientX;y=e.clientY;render()}}
+ stage.onwheel=e=>{e.preventDefault();dist=T.MathUtils.clamp(dist*Math.exp(e.deltaY*.001),1.6,15);render()}
+ function scrub(e){seek(Math.round((e.clientX-track.getBoundingClientRect().left)/track.clientWidth*(n-1)))}
+ track.onpointerdown=e=>{track.setPointerCapture(e.pointerId);scrub(e)}
+ track.onpointermove=e=>{if(track.hasPointerCapture(e.pointerId))scrub(e)}
+ document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;let a={Space:'play',ArrowLeft:'prev',ArrowRight:'next'}[e.code];if(a){e.preventDefault();$(a).click()}}
+ document.onvisibilitychange=()=>{if(document.hidden)play(false)}
+ play(!matchMedia('(prefers-reduced-motion: reduce)').matches);requestAnimationFrame(tick)
+},err=>{$('error').textContent=String(err)})

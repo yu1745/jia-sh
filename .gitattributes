@@ -3,3 +3,4 @@
 *.npz binary
 *.npy binary
 *.mp4 binary
+*.vmd binary -delta
