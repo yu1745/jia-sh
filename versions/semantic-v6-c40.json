@@ -1,0 +1,31 @@
+{
+  "version": "semantic-v6-c40",
+  "branch": "models/semantic-v6-c40",
+  "entry": "outputs/semantic_v6/train.py",
+  "weights": [
+    {
+      "file": "artifacts/runs/semantic_v6/v6.pt",
+      "sha256": "6ca846b8dc648e2b161228d9ad3b3f60e7233fde8f698a2e81c4ba7d50545988",
+      "bytes": 234999056,
+      "archive": "artifacts/checkpoints/semantic-v6-c40/artifacts/runs/semantic_v6/v6.pt"
+    },
+    {
+      "file": "artifacts/runs/semantic_v6/action_best.pt",
+      "sha256": "416eab1ced6027f284a5ad85c34c360d5836426de87b06bef291b5c5081c1f03",
+      "bytes": 4595844,
+      "archive": "artifacts/checkpoints/semantic-v6-c40/artifacts/runs/semantic_v6/action_best.pt"
+    },
+    {
+      "file": "artifacts/runs/semantic_v6/action_final.pt",
+      "sha256": "2977b407ad530718265a84012f7e5d99e782e5c1e2f3dcfe782b40aa522a6f8d",
+      "bytes": 4595923,
+      "archive": "artifacts/checkpoints/semantic-v6-c40/artifacts/runs/semantic_v6/action_final.pt"
+    },
+    {
+      "file": "artifacts/runs/semantic_v6/c40.pt",
+      "sha256": "ff81e17849adc01d6333444ec035892c3b479a8b61e2ef8a1ec24ee73e58e4a6",
+      "bytes": 234932827,
+      "archive": "artifacts/checkpoints/semantic-v6-c40/artifacts/runs/semantic_v6/c40.pt"
+    }
+  ]
+}

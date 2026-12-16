@@ -1,0 +1,2561 @@
+{
+  "synthetic": {
+    "groups": 65,
+    "samples": 195,
+    "frames": 46800,
+    "heading_mae": {
+      "no6": 9.700298309326172,
+      "v6": 10.872745513916016,
+      "final": 10.929076194763184
+    },
+    "classes": 32,
+    "joint": {
+      "corr": 0.5095632817671722,
+      "macro": 0.27795175115016857,
+      "mae": 0.08798008935582576,
+      "active_mae": 0.42225392312524423,
+      "signed_recall": 0.3279298675165868,
+      "precision": 0.7128720442935365,
+      "quiet_fp": 0.006675690358461553,
+      "hip_twist": 0.09783845278725825,
+      "chest_twist": 0.1489655172413793,
+      "hip_side": 0.2088930936613056,
+      "hip_hike": 0.619284034491769,
+      "level": 0.7133321923669348,
+      "turn": 0.7592517283448557,
+      "macro_signed_ap": 0.37378870587088964,
+      "macro_equal_budget_f1": 0.2959470637214576,
+      "ranking": {
+        "chest_side": {
+          "signed_ap": 0.6507529780937338,
+          "budget": 5935,
+          "expected_hits": 4316.379310344828,
+          "equal_budget_f1": 0.5772103918621059,
+          "proposals": 6266
+        },
+        "side_reach": {
+          "signed_ap": 0.03528656309709054,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_side": {
+          "signed_ap": 0.3132588233592603,
+          "budget": 1012,
+          "expected_hits": 603.9090909090909,
+          "equal_budget_f1": 0.2235044747998116,
+          "proposals": 893
+        },
+        "level": {
+          "signed_ap": 0.7951201793100134,
+          "budget": 9116,
+          "expected_hits": 6248.606060606061,
+          "equal_budget_f1": 0.7132297752090013,
+          "proposals": 9123
+        },
+        "bend": {
+          "signed_ap": 0.7082924956975055,
+          "budget": 1259,
+          "expected_hits": 710.0,
+          "equal_budget_f1": 0.6190061028770706,
+          "proposals": 1300
+        },
+        "arch": {
+          "signed_ap": 0.0013123634147259834,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "chest_front": {
+          "signed_ap": 0.17740393620206052,
+          "budget": 145,
+          "expected_hits": 49.666666666666664,
+          "equal_budget_f1": 0.027981220657276994,
+          "proposals": 4
+        },
+        "chest_twist": {
+          "signed_ap": 0.26375701772219207,
+          "budget": 423,
+          "expected_hits": 236.5,
+          "equal_budget_f1": 0.20265638389031707,
+          "proposals": 264
+        },
+        "jump": {
+          "signed_ap": 0.2508543590313677,
+          "budget": 10,
+          "expected_hits": 9.0,
+          "equal_budget_f1": 0.1487603305785124,
+          "proposals": 6
+        },
+        "jump_side": {
+          "signed_ap": 0.09215942767432397,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "turn": {
+          "signed_ap": 0.8627775823162933,
+          "budget": 2190,
+          "expected_hits": 1890.3333333333333,
+          "equal_budget_f1": 0.7619239553943302,
+          "proposals": 2146
+        },
+        "arm_side": {
+          "signed_ap": 0.20281932686075668,
+          "budget": 129,
+          "expected_hits": 68.33333333333333,
+          "equal_budget_f1": 0.05773834671173074,
+          "proposals": 18
+        },
+        "arm_up": {
+          "signed_ap": 0.6659954945380262,
+          "budget": 4720,
+          "expected_hits": 3667.285714285714,
+          "equal_budget_f1": 0.5848474147652841,
+          "proposals": 4436
+        },
+        "hip_twist": {
+          "signed_ap": 0.15806885124851822,
+          "budget": 475,
+          "expected_hits": 103.5,
+          "equal_budget_f1": 0.11051788574479444,
+          "proposals": 360
+        },
+        "hip_front": {
+          "signed_ap": 0.12579764807931956,
+          "budget": 163,
+          "expected_hits": 24.0,
+          "equal_budget_f1": 0.010978956999085087,
+          "proposals": 10
+        },
+        "hip_hike": {
+          "signed_ap": 0.7286751921905702,
+          "budget": 10387,
+          "expected_hits": 8303.866666666667,
+          "equal_budget_f1": 0.6196221815965874,
+          "proposals": 10373
+        },
+        "hip_circle": {
+          "signed_ap": 0.22783754169735665,
+          "budget": 1214,
+          "expected_hits": 640.7272727272727,
+          "equal_budget_f1": 0.11483596607711673,
+          "proposals": 1096
+        },
+        "hip_hit": {
+          "signed_ap": 0.11427655873739553,
+          "budget": 4,
+          "expected_hits": 2.0,
+          "equal_budget_f1": 0.005305039787798408,
+          "proposals": 0
+        },
+        "drop": {
+          "signed_ap": 0.6843678101257473,
+          "budget": 2113,
+          "expected_hits": 1433.5,
+          "equal_budget_f1": 0.6248910200523103,
+          "proposals": 1974
+        },
+        "rise": {
+          "signed_ap": 0.661587978189077,
+          "budget": 1972,
+          "expected_hits": 1312.8333333333333,
+          "equal_budget_f1": 0.5908340834083408,
+          "proposals": 1840
+        },
+        "bounce": {
+          "signed_ap": 0.6941042481143637,
+          "budget": 10006,
+          "expected_hits": 6691.428571428572,
+          "equal_budget_f1": 0.644988054501766,
+          "proposals": 9342
+        },
+        "shoulder_tilt": {
+          "signed_ap": 0.2160841243509001,
+          "budget": 1990,
+          "expected_hits": 803.8,
+          "equal_budget_f1": 0.20575963138359143,
+          "proposals": 1471
+        },
+        "chest_circle": {
+          "signed_ap": 0.0719077153814767,
+          "budget": 4,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 1
+        },
+        "arm_open": {
+          "signed_ap": 0.30852741053163424,
+          "budget": 338,
+          "expected_hits": 171.0,
+          "equal_budget_f1": 0.23045822102425875,
+          "proposals": 226
+        },
+        "arm_alternate": {
+          "signed_ap": 0.3378352325095057,
+          "budget": 239,
+          "expected_hits": 180.33333333333334,
+          "equal_budget_f1": 0.1654434250764526,
+          "proposals": 68
+        },
+        "knee_lift": {
+          "signed_ap": 0.08065411357681711,
+          "budget": 589,
+          "expected_hits": 117.0,
+          "equal_budget_f1": 0.07440381558028616,
+          "proposals": 238
+        },
+        "kick": {
+          "signed_ap": 0.14375573369102845,
+          "budget": 37,
+          "expected_hits": 18.0,
+          "equal_budget_f1": 0.04190919674039581,
+          "proposals": 19
+        },
+        "step_width": {
+          "signed_ap": 0.5787566300295588,
+          "budget": 5094,
+          "expected_hits": 3578.0,
+          "equal_budget_f1": 0.533990000746213,
+          "proposals": 4665
+        },
+        "travel_side": {
+          "signed_ap": 0.5862216616544526,
+          "budget": 1407,
+          "expected_hits": 1003.6363636363636,
+          "equal_budget_f1": 0.5448623038199585,
+          "proposals": 1329
+        },
+        "travel_front": {
+          "signed_ap": 0.5118028697118522,
+          "budget": 2198,
+          "expected_hits": 1444.0,
+          "equal_budget_f1": 0.4766463112724872,
+          "proposals": 1550
+        },
+        "weight_shift": {
+          "signed_ap": 0.6241233524015264,
+          "budget": 6655,
+          "expected_hits": 4801.324324324324,
+          "equal_budget_f1": 0.5580015485297605,
+          "proposals": 6364
+        },
+        "body_wave": {
+          "signed_ap": 0.08706336833001706,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        }
+      }
+    },
+    "no6": {
+      "corr": 0.5204508693485519,
+      "macro": 0.3031895489347169,
+      "mae": 0.08826448380966274,
+      "active_mae": 0.4131561769644291,
+      "signed_recall": 0.3452730227747641,
+      "precision": 0.7028242438130156,
+      "quiet_fp": 0.007352885781658467,
+      "hip_twist": 0.12813667912439936,
+      "chest_twist": 0.2236503856041131,
+      "hip_side": 0.23464100666173204,
+      "hip_hike": 0.6140357422676566,
+      "level": 0.7181828558383746,
+      "turn": 0.7505038291011689,
+      "macro_signed_ap": 0.385585762963935,
+      "macro_equal_budget_f1": 0.3031895489347169,
+      "ranking": {
+        "chest_side": {
+          "signed_ap": 0.6286367513541644,
+          "budget": 5935,
+          "expected_hits": 4224.0,
+          "equal_budget_f1": 0.5648569136132656,
+          "proposals": 5935
+        },
+        "side_reach": {
+          "signed_ap": 0.035739698416353397,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_side": {
+          "signed_ap": 0.3227874126022867,
+          "budget": 1012,
+          "expected_hits": 634.0,
+          "equal_budget_f1": 0.23464100666173204,
+          "proposals": 1012
+        },
+        "level": {
+          "signed_ap": 0.8038588769670048,
+          "budget": 9116,
+          "expected_hits": 6292.0,
+          "equal_budget_f1": 0.7181828558383746,
+          "proposals": 9116
+        },
+        "bend": {
+          "signed_ap": 0.7077676939767498,
+          "budget": 1259,
+          "expected_hits": 705.0,
+          "equal_budget_f1": 0.6146469049694856,
+          "proposals": 1259
+        },
+        "arch": {
+          "signed_ap": 0.0023393223447233445,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "chest_front": {
+          "signed_ap": 0.19671095368414548,
+          "budget": 145,
+          "expected_hits": 74.0,
+          "equal_budget_f1": 0.041690140845070424,
+          "proposals": 145
+        },
+        "chest_twist": {
+          "signed_ap": 0.2878264822096249,
+          "budget": 423,
+          "expected_hits": 261.0,
+          "equal_budget_f1": 0.2236503856041131,
+          "proposals": 423
+        },
+        "jump": {
+          "signed_ap": 0.24229198681384664,
+          "budget": 10,
+          "expected_hits": 8.0,
+          "equal_budget_f1": 0.1322314049586777,
+          "proposals": 10
+        },
+        "jump_side": {
+          "signed_ap": 0.19901170105131955,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "turn": {
+          "signed_ap": 0.8545473422680256,
+          "budget": 2190,
+          "expected_hits": 1862.0,
+          "equal_budget_f1": 0.7505038291011689,
+          "proposals": 2190
+        },
+        "arm_side": {
+          "signed_ap": 0.221979723844645,
+          "budget": 129,
+          "expected_hits": 79.0,
+          "equal_budget_f1": 0.06675116180819603,
+          "proposals": 129
+        },
+        "arm_up": {
+          "signed_ap": 0.6675343889066889,
+          "budget": 4720,
+          "expected_hits": 3670.0,
+          "equal_budget_f1": 0.5852802806793717,
+          "proposals": 4720
+        },
+        "hip_twist": {
+          "signed_ap": 0.15609823144806825,
+          "budget": 475,
+          "expected_hits": 120.0,
+          "equal_budget_f1": 0.12813667912439936,
+          "proposals": 475
+        },
+        "hip_front": {
+          "signed_ap": 0.12496600232548029,
+          "budget": 163,
+          "expected_hits": 19.0,
+          "equal_budget_f1": 0.00869167429094236,
+          "proposals": 163
+        },
+        "hip_hike": {
+          "signed_ap": 0.7100154746424934,
+          "budget": 10387,
+          "expected_hits": 8229.0,
+          "equal_budget_f1": 0.6140357422676566,
+          "proposals": 10387
+        },
+        "hip_circle": {
+          "signed_ap": 0.22171266148506372,
+          "budget": 1214,
+          "expected_hits": 647.0,
+          "equal_budget_f1": 0.11596021148848464,
+          "proposals": 1214
+        },
+        "hip_hit": {
+          "signed_ap": 0.12577628828873158,
+          "budget": 4,
+          "expected_hits": 2.0,
+          "equal_budget_f1": 0.005305039787798408,
+          "proposals": 4
+        },
+        "drop": {
+          "signed_ap": 0.7023535826972677,
+          "budget": 2113,
+          "expected_hits": 1480.0,
+          "equal_budget_f1": 0.6451612903225806,
+          "proposals": 2113
+        },
+        "rise": {
+          "signed_ap": 0.6846268323490545,
+          "budget": 1972,
+          "expected_hits": 1357.0,
+          "equal_budget_f1": 0.6107110711071108,
+          "proposals": 1972
+        },
+        "bounce": {
+          "signed_ap": 0.7077350632742038,
+          "budget": 10006,
+          "expected_hits": 6786.0,
+          "equal_budget_f1": 0.6541038122319148,
+          "proposals": 10006
+        },
+        "shoulder_tilt": {
+          "signed_ap": 0.23832513486306622,
+          "budget": 1990,
+          "expected_hits": 891.0,
+          "equal_budget_f1": 0.22808140279022143,
+          "proposals": 1990
+        },
+        "chest_circle": {
+          "signed_ap": 0.070684753595246,
+          "budget": 4,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 4
+        },
+        "arm_open": {
+          "signed_ap": 0.3393156292143794,
+          "budget": 338,
+          "expected_hits": 183.0,
+          "equal_budget_f1": 0.24663072776280323,
+          "proposals": 338
+        },
+        "arm_alternate": {
+          "signed_ap": 0.38309576018947994,
+          "budget": 239,
+          "expected_hits": 180.0,
+          "equal_budget_f1": 0.1651376146788991,
+          "proposals": 239
+        },
+        "knee_lift": {
+          "signed_ap": 0.13113126239145748,
+          "budget": 589,
+          "expected_hits": 215.0,
+          "equal_budget_f1": 0.13672496025437203,
+          "proposals": 589
+        },
+        "kick": {
+          "signed_ap": 0.08464782998870114,
+          "budget": 37,
+          "expected_hits": 18.0,
+          "equal_budget_f1": 0.04190919674039581,
+          "proposals": 37
+        },
+        "step_width": {
+          "signed_ap": 0.5864638510320278,
+          "budget": 5094,
+          "expected_hits": 3655.0,
+          "equal_budget_f1": 0.5454816804716066,
+          "proposals": 5094
+        },
+        "travel_side": {
+          "signed_ap": 0.617799328269634,
+          "budget": 1407,
+          "expected_hits": 992.0,
+          "equal_budget_f1": 0.5385450597176982,
+          "proposals": 1407
+        },
+        "travel_front": {
+          "signed_ap": 0.562010802233703,
+          "budget": 2198,
+          "expected_hits": 1546.0,
+          "equal_budget_f1": 0.5103152335368872,
+          "proposals": 2198
+        },
+        "weight_shift": {
+          "signed_ap": 0.6376815342902538,
+          "budget": 6655,
+          "expected_hits": 4945.0,
+          "equal_budget_f1": 0.574699285257714,
+          "proposals": 6655
+        },
+        "body_wave": {
+          "signed_ap": 0.08327205782802949,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        }
+      }
+    },
+    "pure": {
+      "corr": 0.5034688336627458,
+      "macro": 0.3156921841321284,
+      "mae": 0.08703761781647867,
+      "active_mae": 0.4092093774341696,
+      "signed_recall": 0.36558526992703916,
+      "precision": 0.6703088314972007,
+      "quiet_fp": 0.009419629292008508,
+      "hip_twist": 0.09282245008094982,
+      "chest_twist": 0.05901337021668972,
+      "hip_side": 0.2773854789063915,
+      "hip_hike": 0.6327618080980172,
+      "level": 0.6964321709332796,
+      "turn": 0.6004188969048173,
+      "macro_signed_ap": 0.36894417055130246,
+      "macro_equal_budget_f1": 0.29731013693302405,
+      "ranking": {
+        "chest_side": {
+          "signed_ap": 0.637462930239234,
+          "budget": 5935,
+          "expected_hits": 4312.645161290323,
+          "equal_budget_f1": 0.576711040557679,
+          "proposals": 6641
+        },
+        "side_reach": {
+          "signed_ap": 0.010635555773591933,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_side": {
+          "signed_ap": 0.3419964131064642,
+          "budget": 1012,
+          "expected_hits": 724.375,
+          "equal_budget_f1": 0.26808845299777945,
+          "proposals": 1131
+        },
+        "level": {
+          "signed_ap": 0.7626532164227441,
+          "budget": 9116,
+          "expected_hits": 6116.4,
+          "equal_budget_f1": 0.6981394817943157,
+          "proposals": 11438
+        },
+        "bend": {
+          "signed_ap": 0.7211628237947141,
+          "budget": 1259,
+          "expected_hits": 729.0,
+          "equal_budget_f1": 0.6355710549258936,
+          "proposals": 1257
+        },
+        "arch": {
+          "signed_ap": 0.003977982628976626,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "chest_front": {
+          "signed_ap": 0.20328339380000524,
+          "budget": 145,
+          "expected_hits": 90.0,
+          "equal_budget_f1": 0.05070422535211268,
+          "proposals": 851
+        },
+        "chest_twist": {
+          "signed_ap": 0.15845333137400322,
+          "budget": 423,
+          "expected_hits": 136.0,
+          "equal_budget_f1": 0.11653813196229648,
+          "proposals": 258
+        },
+        "jump": {
+          "signed_ap": 0.07655188806132013,
+          "budget": 10,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 10
+        },
+        "jump_side": {
+          "signed_ap": 0.028995879612233714,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "turn": {
+          "signed_ap": 0.6887951636718793,
+          "budget": 2190,
+          "expected_hits": 1594.0,
+          "equal_budget_f1": 0.6424828698105602,
+          "proposals": 1525
+        },
+        "arm_side": {
+          "signed_ap": 0.25567729425418595,
+          "budget": 129,
+          "expected_hits": 84.0,
+          "equal_budget_f1": 0.07097591888466413,
+          "proposals": 593
+        },
+        "arm_up": {
+          "signed_ap": 0.7021353940756244,
+          "budget": 4720,
+          "expected_hits": 3710.842105263158,
+          "equal_budget_f1": 0.5917936536581067,
+          "proposals": 5185
+        },
+        "hip_twist": {
+          "signed_ap": 0.10699477446866687,
+          "budget": 475,
+          "expected_hits": 91.11111111111111,
+          "equal_budget_f1": 0.09728896007593285,
+          "proposals": 455
+        },
+        "hip_front": {
+          "signed_ap": 0.11390832108140819,
+          "budget": 163,
+          "expected_hits": 35.4,
+          "equal_budget_f1": 0.016193961573650502,
+          "proposals": 209
+        },
+        "hip_hike": {
+          "signed_ap": 0.7200456132519233,
+          "budget": 10387,
+          "expected_hits": 8302.675675675675,
+          "equal_budget_f1": 0.6195333116200182,
+          "proposals": 11171
+        },
+        "hip_circle": {
+          "signed_ap": 0.18888511186602266,
+          "budget": 1214,
+          "expected_hits": 583.6666666666666,
+          "equal_budget_f1": 0.10460913462974579,
+          "proposals": 859
+        },
+        "hip_hit": {
+          "signed_ap": 0.11865178296380953,
+          "budget": 4,
+          "expected_hits": 3.0,
+          "equal_budget_f1": 0.007957559681697613,
+          "proposals": 42
+        },
+        "drop": {
+          "signed_ap": 0.7415093966843772,
+          "budget": 2113,
+          "expected_hits": 1524.3125,
+          "equal_budget_f1": 0.6644779860505667,
+          "proposals": 2389
+        },
+        "rise": {
+          "signed_ap": 0.7270598827541097,
+          "budget": 1972,
+          "expected_hits": 1413.0,
+          "equal_budget_f1": 0.6359135913591359,
+          "proposals": 2347
+        },
+        "bounce": {
+          "signed_ap": 0.7152048327754758,
+          "budget": 10006,
+          "expected_hits": 6840.791666666667,
+          "equal_budget_f1": 0.659385191254197,
+          "proposals": 10409
+        },
+        "shoulder_tilt": {
+          "signed_ap": 0.3055346561884194,
+          "budget": 1990,
+          "expected_hits": 1099.5714285714287,
+          "equal_budget_f1": 0.28147227148891046,
+          "proposals": 2814
+        },
+        "chest_circle": {
+          "signed_ap": 0.08921146915690412,
+          "budget": 4,
+          "expected_hits": 4.0,
+          "equal_budget_f1": 0.0011557353366079169,
+          "proposals": 88
+        },
+        "arm_open": {
+          "signed_ap": 0.44184215645336083,
+          "budget": 338,
+          "expected_hits": 250.0,
+          "equal_budget_f1": 0.33692722371967654,
+          "proposals": 542
+        },
+        "arm_alternate": {
+          "signed_ap": 0.4055321544915864,
+          "budget": 239,
+          "expected_hits": 188.0,
+          "equal_budget_f1": 0.1724770642201835,
+          "proposals": 634
+        },
+        "knee_lift": {
+          "signed_ap": 0.1404890204833883,
+          "budget": 589,
+          "expected_hits": 218.25,
+          "equal_budget_f1": 0.13879173290937996,
+          "proposals": 1198
+        },
+        "kick": {
+          "signed_ap": 0.019588694009089917,
+          "budget": 37,
+          "expected_hits": 6.0,
+          "equal_budget_f1": 0.013969732246798603,
+          "proposals": 44
+        },
+        "step_width": {
+          "signed_ap": 0.5790300199707629,
+          "budget": 5094,
+          "expected_hits": 3540.6511627906975,
+          "equal_budget_f1": 0.5284159634043276,
+          "proposals": 4994
+        },
+        "travel_side": {
+          "signed_ap": 0.5656500186669089,
+          "budget": 1407,
+          "expected_hits": 929.8,
+          "equal_budget_f1": 0.5047774158523344,
+          "proposals": 1432
+        },
+        "travel_front": {
+          "signed_ap": 0.5752284527346794,
+          "budget": 2198,
+          "expected_hits": 1565.2857142857142,
+          "equal_budget_f1": 0.5166812062339377,
+          "proposals": 2599
+        },
+        "weight_shift": {
+          "signed_ap": 0.6033562695927598,
+          "budget": 6655,
+          "expected_hits": 4843.4,
+          "equal_budget_f1": 0.5628915102562612,
+          "proposals": 6403
+        },
+        "body_wave": {
+          "signed_ap": 0.056709563233049334,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        }
+      }
+    },
+    "v6": {
+      "corr": 0.509356293322178,
+      "macro": 0.3461454856884282,
+      "mae": 0.10185587270807506,
+      "active_mae": 0.37773365929410585,
+      "signed_recall": 0.4323194799164151,
+      "precision": 0.5780650259652291,
+      "quiet_fp": 0.019498038309673348,
+      "hip_twist": 0.16126205083260298,
+      "chest_twist": 0.3229203229203229,
+      "hip_side": 0.32,
+      "hip_hike": 0.650499104171999,
+      "level": 0.7128354277561324,
+      "turn": 0.733921815889029,
+      "macro_signed_ap": 0.3785326866411659,
+      "macro_equal_budget_f1": 0.29826502534218513,
+      "ranking": {
+        "chest_side": {
+          "signed_ap": 0.6158053988046284,
+          "budget": 5935,
+          "expected_hits": 4149.5,
+          "equal_budget_f1": 0.5548943567798876,
+          "proposals": 9166
+        },
+        "side_reach": {
+          "signed_ap": 0.03599408058931511,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_side": {
+          "signed_ap": 0.3315766184642896,
+          "budget": 1012,
+          "expected_hits": 668.5882352941177,
+          "equal_budget_f1": 0.2474419819741368,
+          "proposals": 1808
+        },
+        "level": {
+          "signed_ap": 0.8021196507853426,
+          "budget": 9116,
+          "expected_hits": 6245.941176470588,
+          "equal_budget_f1": 0.7129255994145176,
+          "proposals": 9817
+        },
+        "bend": {
+          "signed_ap": 0.712627733869399,
+          "budget": 1259,
+          "expected_hits": 709.0,
+          "equal_budget_f1": 0.6181342632955537,
+          "proposals": 1370
+        },
+        "arch": {
+          "signed_ap": 0.0022027593027309205,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 4
+        },
+        "chest_front": {
+          "signed_ap": 0.21999159414779823,
+          "budget": 145,
+          "expected_hits": 112.71428571428571,
+          "equal_budget_f1": 0.0635010060362173,
+          "proposals": 1759
+        },
+        "chest_twist": {
+          "signed_ap": 0.2879727480363781,
+          "budget": 423,
+          "expected_hits": 262.0,
+          "equal_budget_f1": 0.22450728363324765,
+          "proposals": 938
+        },
+        "jump": {
+          "signed_ap": 0.1805587376791836,
+          "budget": 10,
+          "expected_hits": 6.0,
+          "equal_budget_f1": 0.09917355371900827,
+          "proposals": 14
+        },
+        "jump_side": {
+          "signed_ap": 0.16635490554941287,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "turn": {
+          "signed_ap": 0.816403037796872,
+          "budget": 2190,
+          "expected_hits": 1810.4444444444443,
+          "equal_budget_f1": 0.7297236777285144,
+          "proposals": 2779
+        },
+        "arm_side": {
+          "signed_ap": 0.21730549843817293,
+          "budget": 129,
+          "expected_hits": 77.66666666666667,
+          "equal_budget_f1": 0.06562455992113787,
+          "proposals": 688
+        },
+        "arm_up": {
+          "signed_ap": 0.6613083757399618,
+          "budget": 4720,
+          "expected_hits": 3627.5172413793102,
+          "equal_budget_f1": 0.5785052613634176,
+          "proposals": 7469
+        },
+        "hip_twist": {
+          "signed_ap": 0.13143838588610315,
+          "budget": 475,
+          "expected_hits": 103.83333333333333,
+          "equal_budget_f1": 0.11087382096458444,
+          "proposals": 884
+        },
+        "hip_front": {
+          "signed_ap": 0.12280032365905325,
+          "budget": 163,
+          "expected_hits": 54.666666666666664,
+          "equal_budget_f1": 0.025007624275693807,
+          "proposals": 800
+        },
+        "hip_hike": {
+          "signed_ap": 0.6998562889417392,
+          "budget": 10387,
+          "expected_hits": 8043.466666666666,
+          "equal_budget_f1": 0.6001915208496561,
+          "proposals": 14840
+        },
+        "hip_circle": {
+          "signed_ap": 0.21153728761010465,
+          "budget": 1214,
+          "expected_hits": 626.25,
+          "equal_budget_f1": 0.11224124025450309,
+          "proposals": 2603
+        },
+        "hip_hit": {
+          "signed_ap": 0.10953718342482295,
+          "budget": 4,
+          "expected_hits": 1.0,
+          "equal_budget_f1": 0.002652519893899204,
+          "proposals": 41
+        },
+        "drop": {
+          "signed_ap": 0.69993284731552,
+          "budget": 2113,
+          "expected_hits": 1459.0,
+          "equal_budget_f1": 0.6360069747166521,
+          "proposals": 2544
+        },
+        "rise": {
+          "signed_ap": 0.6823410983001098,
+          "budget": 1972,
+          "expected_hits": 1340.0,
+          "equal_budget_f1": 0.603060306030603,
+          "proposals": 2468
+        },
+        "bounce": {
+          "signed_ap": 0.6969216217667248,
+          "budget": 10006,
+          "expected_hits": 6715.0,
+          "equal_budget_f1": 0.6472601089209119,
+          "proposals": 13147
+        },
+        "shoulder_tilt": {
+          "signed_ap": 0.25020463245726415,
+          "budget": 1990,
+          "expected_hits": 928.1176470588235,
+          "equal_budget_f1": 0.23758291234066903,
+          "proposals": 5795
+        },
+        "chest_circle": {
+          "signed_ap": 0.07286698556293095,
+          "budget": 4,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 1051
+        },
+        "arm_open": {
+          "signed_ap": 0.35496229607106244,
+          "budget": 338,
+          "expected_hits": 184.5,
+          "equal_budget_f1": 0.2486522911051213,
+          "proposals": 555
+        },
+        "arm_alternate": {
+          "signed_ap": 0.3742424298553854,
+          "budget": 239,
+          "expected_hits": 181.0,
+          "equal_budget_f1": 0.16605504587155964,
+          "proposals": 420
+        },
+        "knee_lift": {
+          "signed_ap": 0.14625551178394505,
+          "budget": 589,
+          "expected_hits": 208.0,
+          "equal_budget_f1": 0.13227344992050874,
+          "proposals": 2017
+        },
+        "kick": {
+          "signed_ap": 0.0980656953268182,
+          "budget": 37,
+          "expected_hits": 14.0,
+          "equal_budget_f1": 0.03259604190919674,
+          "proposals": 183
+        },
+        "step_width": {
+          "signed_ap": 0.5632074080966533,
+          "budget": 5094,
+          "expected_hits": 3525.913043478261,
+          "equal_budget_f1": 0.526216408249871,
+          "proposals": 8253
+        },
+        "travel_side": {
+          "signed_ap": 0.597430606193939,
+          "budget": 1407,
+          "expected_hits": 965.5,
+          "equal_budget_f1": 0.5241585233441911,
+          "proposals": 1586
+        },
+        "travel_front": {
+          "signed_ap": 0.5531617954997715,
+          "budget": 2198,
+          "expected_hits": 1470.0625,
+          "equal_budget_f1": 0.4852492160422512,
+          "proposals": 3860
+        },
+        "weight_shift": {
+          "signed_ap": 0.6221070226639854,
+          "budget": 6655,
+          "expected_hits": 4818.272727272727,
+          "equal_budget_f1": 0.5599712623944131,
+          "proposals": 9435
+        },
+        "body_wave": {
+          "signed_ap": 0.07595541289789053,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 2
+        }
+      }
+    },
+    "final": {
+      "corr": 0.5096938814706415,
+      "macro": 0.3462227571155214,
+      "mae": 0.1018769335056689,
+      "active_mae": 0.3777589283320631,
+      "signed_recall": 0.4327134826322196,
+      "precision": 0.5768444352735935,
+      "quiet_fp": 0.01961020664923872,
+      "hip_twist": 0.16038562664329536,
+      "chest_twist": 0.3134223471539002,
+      "hip_side": 0.3246608140462889,
+      "hip_hike": 0.6502598106410787,
+      "level": 0.7112649397003948,
+      "turn": 0.7379348024039337,
+      "macro_signed_ap": 0.37929673144173104,
+      "macro_equal_budget_f1": 0.2976208727169817,
+      "ranking": {
+        "chest_side": {
+          "signed_ap": 0.6137673403675965,
+          "budget": 5935,
+          "expected_hits": 4147.931034482759,
+          "equal_budget_f1": 0.5546845459324363,
+          "proposals": 9117
+        },
+        "side_reach": {
+          "signed_ap": 0.0362086088006582,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_side": {
+          "signed_ap": 0.33364230729851685,
+          "budget": 1012,
+          "expected_hits": 672.2666666666667,
+          "equal_budget_f1": 0.24880335553910682,
+          "proposals": 1873
+        },
+        "level": {
+          "signed_ap": 0.8007816383656791,
+          "budget": 9116,
+          "expected_hits": 6239.608695652174,
+          "equal_budget_f1": 0.7122027959881491,
+          "proposals": 10085
+        },
+        "bend": {
+          "signed_ap": 0.7095664327237124,
+          "budget": 1259,
+          "expected_hits": 706.0,
+          "equal_budget_f1": 0.6155187445510026,
+          "proposals": 1374
+        },
+        "arch": {
+          "signed_ap": 0.0024503820552914967,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 10
+        },
+        "chest_front": {
+          "signed_ap": 0.21626574614200147,
+          "budget": 145,
+          "expected_hits": 108.0,
+          "equal_budget_f1": 0.06084507042253521,
+          "proposals": 1670
+        },
+        "chest_twist": {
+          "signed_ap": 0.2796199264081332,
+          "budget": 423,
+          "expected_hits": 261.0,
+          "equal_budget_f1": 0.2236503856041131,
+          "proposals": 935
+        },
+        "jump": {
+          "signed_ap": 0.18791320262269504,
+          "budget": 10,
+          "expected_hits": 6.0,
+          "equal_budget_f1": 0.09917355371900827,
+          "proposals": 13
+        },
+        "jump_side": {
+          "signed_ap": 0.19684584090059065,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "turn": {
+          "signed_ap": 0.8164660276145792,
+          "budget": 2190,
+          "expected_hits": 1822.0,
+          "equal_budget_f1": 0.7343812978637646,
+          "proposals": 2719
+        },
+        "arm_side": {
+          "signed_ap": 0.21806407598533456,
+          "budget": 129,
+          "expected_hits": 79.0,
+          "equal_budget_f1": 0.06675116180819603,
+          "proposals": 695
+        },
+        "arm_up": {
+          "signed_ap": 0.6620212374159146,
+          "budget": 4720,
+          "expected_hits": 3634.3809523809523,
+          "equal_budget_f1": 0.5795998648243286,
+          "proposals": 7450
+        },
+        "hip_twist": {
+          "signed_ap": 0.13087317766828294,
+          "budget": 475,
+          "expected_hits": 101.0,
+          "equal_budget_f1": 0.10784837159636947,
+          "proposals": 884
+        },
+        "hip_front": {
+          "signed_ap": 0.12378196804309025,
+          "budget": 163,
+          "expected_hits": 53.5,
+          "equal_budget_f1": 0.024473924977127172,
+          "proposals": 805
+        },
+        "hip_hike": {
+          "signed_ap": 0.6979200761284039,
+          "budget": 10387,
+          "expected_hits": 8024.459016393443,
+          "equal_budget_f1": 0.5987731982534376,
+          "proposals": 14953
+        },
+        "hip_circle": {
+          "signed_ap": 0.2105395590096247,
+          "budget": 1214,
+          "expected_hits": 614.3333333333334,
+          "equal_budget_f1": 0.11010544552976671,
+          "proposals": 2598
+        },
+        "hip_hit": {
+          "signed_ap": 0.10709920155526917,
+          "budget": 4,
+          "expected_hits": 1.0,
+          "equal_budget_f1": 0.002652519893899204,
+          "proposals": 43
+        },
+        "drop": {
+          "signed_ap": 0.7019856699104637,
+          "budget": 2113,
+          "expected_hits": 1463.5,
+          "equal_budget_f1": 0.6379686137750654,
+          "proposals": 2560
+        },
+        "rise": {
+          "signed_ap": 0.6818041569162554,
+          "budget": 1972,
+          "expected_hits": 1343.090909090909,
+          "equal_budget_f1": 0.6044513542263317,
+          "proposals": 2527
+        },
+        "bounce": {
+          "signed_ap": 0.6972016571355605,
+          "budget": 10006,
+          "expected_hits": 6719.95744680851,
+          "equal_budget_f1": 0.6477379581482009,
+          "proposals": 13123
+        },
+        "shoulder_tilt": {
+          "signed_ap": 0.2540101399288016,
+          "budget": 1990,
+          "expected_hits": 925.0,
+          "equal_budget_f1": 0.23678484576987072,
+          "proposals": 5817
+        },
+        "chest_circle": {
+          "signed_ap": 0.07313011139408884,
+          "budget": 4,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 1062
+        },
+        "arm_open": {
+          "signed_ap": 0.3516262468266624,
+          "budget": 338,
+          "expected_hits": 183.0,
+          "equal_budget_f1": 0.24663072776280323,
+          "proposals": 535
+        },
+        "arm_alternate": {
+          "signed_ap": 0.37999598973372517,
+          "budget": 239,
+          "expected_hits": 183.0,
+          "equal_budget_f1": 0.16788990825688074,
+          "proposals": 427
+        },
+        "knee_lift": {
+          "signed_ap": 0.14682172541393568,
+          "budget": 589,
+          "expected_hits": 197.0,
+          "equal_budget_f1": 0.12527821939586645,
+          "proposals": 2061
+        },
+        "kick": {
+          "signed_ap": 0.10135676373069545,
+          "budget": 37,
+          "expected_hits": 14.0,
+          "equal_budget_f1": 0.03259604190919674,
+          "proposals": 218
+        },
+        "step_width": {
+          "signed_ap": 0.5635116975245514,
+          "budget": 5094,
+          "expected_hits": 3526.6363636363635,
+          "equal_budget_f1": 0.5263243584264403,
+          "proposals": 8120
+        },
+        "travel_side": {
+          "signed_ap": 0.5959407184450868,
+          "budget": 1407,
+          "expected_hits": 960.6666666666666,
+          "equal_budget_f1": 0.5215345638798408,
+          "proposals": 1623
+        },
+        "travel_front": {
+          "signed_ap": 0.5467727702532478,
+          "budget": 2198,
+          "expected_hits": 1446.2,
+          "equal_budget_f1": 0.4773725037134841,
+          "proposals": 3775
+        },
+        "weight_shift": {
+          "signed_ap": 0.622349061104586,
+          "budget": 6655,
+          "expected_hits": 4817.096774193548,
+          "equal_budget_f1": 0.5598345951761925,
+          "proposals": 9544
+        },
+        "body_wave": {
+          "signed_ap": 0.07716194871235961,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 2
+        }
+      }
+    },
+    "v6-joint": {
+      "macro": [
+        0.06819373453825961,
+        0.05506901066778809,
+        0.07952735140643838
+      ],
+      "mae": [
+        0.013875783352249302,
+        0.012652224653507411,
+        0.015184368397204126
+      ],
+      "active_mae": [
+        -0.044520263831138385,
+        -0.04938270207895389,
+        -0.03959291055224191
+      ],
+      "signed_recall": [
+        0.1043896123998283,
+        0.09523750622003076,
+        0.11374193144674478
+      ],
+      "precision": [
+        -0.13480701832830733,
+        -0.1515371590927126,
+        -0.11823374547886693
+      ],
+      "quiet_fp": [
+        0.012822347951211795,
+        0.01084883324456792,
+        0.014945580109655347
+      ],
+      "hip_twist": [
+        0.06342359804534473,
+        0.009006919739218213,
+        0.12084347001554037
+      ],
+      "chest_twist": [
+        0.1739548056789436,
+        0.11763300287366882,
+        0.2218109238222097
+      ],
+      "hip_side": [
+        0.11110690633869441,
+        0.07164447160549244,
+        0.148740635646811
+      ],
+      "hip_hike": [
+        0.031215069680229912,
+        0.010977022368246875,
+        0.05304747453424915
+      ],
+      "level": [
+        -0.0004967646108023915,
+        -0.013686242570716411,
+        0.01468536942971214
+      ],
+      "turn": [
+        -0.02532991245582661,
+        -0.06175995758899343,
+        0.007926147753418761
+      ]
+    },
+    "v6-no6": {
+      "macro": [
+        0.04295593675371129,
+        0.02899616294363273,
+        0.05307862265393066
+      ],
+      "mae": [
+        0.013591388898412313,
+        0.012597608252466447,
+        0.014668991054881763
+      ],
+      "active_mae": [
+        -0.03542251767032323,
+        -0.03947482462925083,
+        -0.0313547932730781
+      ],
+      "signed_recall": [
+        0.08704645714165099,
+        0.07843490760016952,
+        0.09626028368621024
+      ],
+      "precision": [
+        -0.12475921784778643,
+        -0.13872422312295593,
+        -0.1113469130800784
+      ],
+      "quiet_fp": [
+        0.012145152528014881,
+        0.01023526551385128,
+        0.01414033036627092
+      ],
+      "hip_twist": [
+        0.03312537170820362,
+        0.0018443000662371008,
+        0.07213083773603832
+      ],
+      "chest_twist": [
+        0.09926993731620981,
+        0.06124587664362587,
+        0.1311458583208652
+      ],
+      "hip_side": [
+        0.08535899333826796,
+        0.05357363623671021,
+        0.11537314798225312
+      ],
+      "hip_hike": [
+        0.036463361904342406,
+        0.016838970267845303,
+        0.0571100157471572
+      ],
+      "level": [
+        -0.0053474280822422005,
+        -0.016370156485910305,
+        0.006132029459670708
+      ],
+      "turn": [
+        -0.016582013212139812,
+        -0.04964034805193559,
+        0.011432668647551958
+      ]
+    },
+    "v6-pure": {
+      "macro": [
+        0.030453301556299772,
+        0.015434638639854349,
+        0.04262432044531651
+      ],
+      "mae": [
+        0.014818254891596383,
+        0.013461147217095955,
+        0.016307433425865332
+      ],
+      "active_mae": [
+        -0.031475718140063724,
+        -0.03878740753447074,
+        -0.023902763549448983
+      ],
+      "signed_recall": [
+        0.06673420998937596,
+        0.055937920671746084,
+        0.07789735165668837
+      ],
+      "precision": [
+        -0.09224380553197153,
+        -0.10771233989013568,
+        -0.07792651001624802
+      ],
+      "quiet_fp": [
+        0.01007840901766484,
+        0.008324160914647293,
+        0.012015489893259387
+      ],
+      "hip_twist": [
+        0.06843960075165316,
+        -0.012473605424457086,
+        0.15013859581521766
+      ],
+      "chest_twist": [
+        0.2639069527036332,
+        0.18749469096854973,
+        0.3326595435848468
+      ],
+      "hip_side": [
+        0.042614521093608526,
+        0.000546958973230806,
+        0.09034119110708143
+      ],
+      "hip_hike": [
+        0.01773729607398178,
+        -0.004404385119457388,
+        0.04143266658847415
+      ],
+      "level": [
+        0.01640325682285282,
+        -0.01456133808275617,
+        0.04934485765169658
+      ],
+      "turn": [
+        0.13350291898421174,
+        0.062027340180633855,
+        0.21761073917687165
+      ]
+    }
+  },
+  "paired": {
+    "groups": 9,
+    "samples": 63,
+    "frames": 14283,
+    "heading_mae": {
+      "no6": 24.053684024545927,
+      "v6": 25.984138404473835,
+      "final": 26.002743733061447
+    },
+    "classes": 25,
+    "joint": {
+      "corr": 0.31671503277509255,
+      "macro": 0.11468762155363806,
+      "mae": 0.041651953360544,
+      "active_mae": 0.5704178451390881,
+      "signed_recall": 0.13848870712891534,
+      "precision": 0.32525649421523684,
+      "quiet_fp": 0.004266717071247952,
+      "chest_twist": 0.0,
+      "hip_side": 0.002205071664829107,
+      "hip_hike": 0.2079646017699115,
+      "level": 0.5718518518518518,
+      "turn": 0.0,
+      "macro_signed_ap": 0.22834420885813533,
+      "macro_equal_budget_f1": 0.137683106708169,
+      "ranking": {
+        "chest_side": {
+          "signed_ap": 0.15214453965292532,
+          "budget": 728,
+          "expected_hits": 234.28571428571428,
+          "equal_budget_f1": 0.283467288911935,
+          "proposals": 1069
+        },
+        "side_reach": {
+          "signed_ap": 0.001183696540786567,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_side": {
+          "signed_ap": 0.32493845837157503,
+          "budget": 15,
+          "expected_hits": 3.0,
+          "equal_budget_f1": 0.006578947368421052,
+          "proposals": 10
+        },
+        "level": {
+          "signed_ap": 0.6419089369840999,
+          "budget": 964,
+          "expected_hits": 386.0,
+          "equal_budget_f1": 0.5655677655677656,
+          "proposals": 949
+        },
+        "bend": {
+          "signed_ap": 0.592280286843989,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 2
+        },
+        "chest_front": {
+          "signed_ap": 0.32632594110527413,
+          "budget": 115,
+          "expected_hits": 40.0,
+          "equal_budget_f1": 0.43010752688172044,
+          "proposals": 0
+        },
+        "chest_twist": {
+          "signed_ap": 0.00952734187477463,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "turn": {
+          "signed_ap": 0.06508874260147043,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_side": {
+          "signed_ap": 0.019217218349283752,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_up": {
+          "signed_ap": 0.4784158142489528,
+          "budget": 74,
+          "expected_hits": 64.0,
+          "equal_budget_f1": 0.14253897550111358,
+          "proposals": 54
+        },
+        "hip_front": {
+          "signed_ap": 0.02028134934714678,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_hike": {
+          "signed_ap": 0.08936637596296013,
+          "budget": 1343,
+          "expected_hits": 216.0,
+          "equal_budget_f1": 0.22131147540983606,
+          "proposals": 1651
+        },
+        "hip_circle": {
+          "signed_ap": 0.09672844445065665,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_hit": {
+          "signed_ap": 0.005097443554823263,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "drop": {
+          "signed_ap": 0.5384705062540586,
+          "budget": 63,
+          "expected_hits": 49.0,
+          "equal_budget_f1": 0.3643122676579926,
+          "proposals": 57
+        },
+        "rise": {
+          "signed_ap": 0.6362105490626235,
+          "budget": 310,
+          "expected_hits": 168.0,
+          "equal_budget_f1": 0.597864768683274,
+          "proposals": 297
+        },
+        "bounce": {
+          "signed_ap": 0.4045532438280027,
+          "budget": 45,
+          "expected_hits": 25.0,
+          "equal_budget_f1": 0.36231884057971014,
+          "proposals": 62
+        },
+        "shoulder_tilt": {
+          "signed_ap": 0.20118970275373482,
+          "budget": 776,
+          "expected_hits": 318.4,
+          "equal_budget_f1": 0.2506099960645415,
+          "proposals": 115
+        },
+        "chest_circle": {
+          "signed_ap": 0.03426153213271023,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_open": {
+          "signed_ap": 0.07819182532513977,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_alternate": {
+          "signed_ap": 0.057731450398888585,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "step_width": {
+          "signed_ap": 0.1706902412459609,
+          "budget": 12,
+          "expected_hits": 8.0,
+          "equal_budget_f1": 0.06837606837606838,
+          "proposals": 17
+        },
+        "travel_side": {
+          "signed_ap": 0.3093680134174585,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "weight_shift": {
+          "signed_ap": 0.45541611206097904,
+          "budget": 185,
+          "expected_hits": 141.2,
+          "equal_budget_f1": 0.14902374670184695,
+          "proposals": 298
+        },
+        "body_wave": {
+          "signed_ap": 1.7455085107711478e-05,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        }
+      }
+    },
+    "no6": {
+      "corr": 0.32194521661242625,
+      "macro": 0.13302277490729267,
+      "mae": 0.04213036428899011,
+      "active_mae": 0.55950891312879,
+      "signed_recall": 0.1472255785853704,
+      "precision": 0.34211663066954645,
+      "quiet_fp": 0.004559463191209318,
+      "chest_twist": 0.0,
+      "hip_side": 0.008771929824561403,
+      "hip_hike": 0.2192622950819672,
+      "level": 0.5567765567765568,
+      "turn": 0.0,
+      "macro_signed_ap": 0.23078508015843052,
+      "macro_equal_budget_f1": 0.13302277490729264,
+      "ranking": {
+        "chest_side": {
+          "signed_ap": 0.22213684159632963,
+          "budget": 728,
+          "expected_hits": 250.0,
+          "equal_budget_f1": 0.3024803387779794,
+          "proposals": 728
+        },
+        "side_reach": {
+          "signed_ap": 0.0018543199092238263,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_side": {
+          "signed_ap": 0.29671085865724534,
+          "budget": 15,
+          "expected_hits": 4.0,
+          "equal_budget_f1": 0.008771929824561403,
+          "proposals": 15
+        },
+        "level": {
+          "signed_ap": 0.5518262364437244,
+          "budget": 964,
+          "expected_hits": 380.0,
+          "equal_budget_f1": 0.5567765567765568,
+          "proposals": 964
+        },
+        "bend": {
+          "signed_ap": 0.710123724283589,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "chest_front": {
+          "signed_ap": 0.2912344982663829,
+          "budget": 115,
+          "expected_hits": 39.0,
+          "equal_budget_f1": 0.41935483870967744,
+          "proposals": 115
+        },
+        "chest_twist": {
+          "signed_ap": 0.008770117110722671,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "turn": {
+          "signed_ap": 0.03253139538856031,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_side": {
+          "signed_ap": 0.003833026134346919,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_up": {
+          "signed_ap": 0.5151631732194805,
+          "budget": 74,
+          "expected_hits": 66.0,
+          "equal_budget_f1": 0.14699331848552338,
+          "proposals": 74
+        },
+        "hip_front": {
+          "signed_ap": 0.018206340212840268,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_hike": {
+          "signed_ap": 0.11859838578711364,
+          "budget": 1343,
+          "expected_hits": 214.0,
+          "equal_budget_f1": 0.2192622950819672,
+          "proposals": 1343
+        },
+        "hip_circle": {
+          "signed_ap": 0.10905005490198903,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_hit": {
+          "signed_ap": 0.00625,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "drop": {
+          "signed_ap": 0.5126776650665685,
+          "budget": 63,
+          "expected_hits": 44.0,
+          "equal_budget_f1": 0.3271375464684015,
+          "proposals": 63
+        },
+        "rise": {
+          "signed_ap": 0.6206918856533358,
+          "budget": 310,
+          "expected_hits": 163.0,
+          "equal_budget_f1": 0.5800711743772242,
+          "proposals": 310
+        },
+        "bounce": {
+          "signed_ap": 0.3846632944137318,
+          "budget": 45,
+          "expected_hits": 24.0,
+          "equal_budget_f1": 0.34782608695652173,
+          "proposals": 45
+        },
+        "shoulder_tilt": {
+          "signed_ap": 0.15661074366059233,
+          "budget": 776,
+          "expected_hits": 243.0,
+          "equal_budget_f1": 0.1912632821723731,
+          "proposals": 776
+        },
+        "chest_circle": {
+          "signed_ap": 0.06337690746516107,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_open": {
+          "signed_ap": 0.09382968314630986,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_alternate": {
+          "signed_ap": 0.04622871130735562,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "step_width": {
+          "signed_ap": 0.15495646878950756,
+          "budget": 12,
+          "expected_hits": 8.0,
+          "equal_budget_f1": 0.06837606837606838,
+          "proposals": 12
+        },
+        "travel_side": {
+          "signed_ap": 0.41016798855011305,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "weight_shift": {
+          "signed_ap": 0.4401094362683528,
+          "budget": 185,
+          "expected_hits": 149.0,
+          "equal_budget_f1": 0.15725593667546175,
+          "proposals": 185
+        },
+        "body_wave": {
+          "signed_ap": 2.524772818666655e-05,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        }
+      }
+    },
+    "pure": {
+      "corr": 0.3978448559152304,
+      "macro": 0.22193111699172857,
+      "mae": 0.03551307173455445,
+      "active_mae": 0.49426314570019925,
+      "signed_recall": 0.2532763267961706,
+      "precision": 0.5361007279165847,
+      "quiet_fp": 0.0029320713747311693,
+      "chest_twist": 0.0,
+      "hip_side": 0.05177993527508091,
+      "hip_hike": 0.23615635179153094,
+      "level": 0.8543478260869565,
+      "turn": 0.0,
+      "macro_signed_ap": 0.31238886213205347,
+      "macro_equal_budget_f1": 0.1464266575067148,
+      "ranking": {
+        "chest_side": {
+          "signed_ap": 0.2885554874875801,
+          "budget": 728,
+          "expected_hits": 284.0,
+          "equal_budget_f1": 0.34361766485178463,
+          "proposals": 397
+        },
+        "side_reach": {
+          "signed_ap": 0.02116085945035984,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_side": {
+          "signed_ap": 0.5934833421729122,
+          "budget": 15,
+          "expected_hits": 14.0,
+          "equal_budget_f1": 0.03070175438596491,
+          "proposals": 30
+        },
+        "level": {
+          "signed_ap": 0.9666892351716404,
+          "budget": 964,
+          "expected_hits": 401.0,
+          "equal_budget_f1": 0.5875457875457876,
+          "proposals": 519
+        },
+        "bend": {
+          "signed_ap": 0.8126729567184632,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 503
+        },
+        "chest_front": {
+          "signed_ap": 0.04844026497593999,
+          "budget": 115,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 134
+        },
+        "chest_twist": {
+          "signed_ap": 0.03600634933185267,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "turn": {
+          "signed_ap": 0.04514209346614258,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_side": {
+          "signed_ap": 0.03241337025083556,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_up": {
+          "signed_ap": 0.5947703413754679,
+          "budget": 74,
+          "expected_hits": 72.66666666666667,
+          "equal_budget_f1": 0.16184112843355605,
+          "proposals": 270
+        },
+        "hip_front": {
+          "signed_ap": 0.02339174481711869,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 82
+        },
+        "hip_hike": {
+          "signed_ap": 0.13348841469447087,
+          "budget": 1343,
+          "expected_hits": 205.0,
+          "equal_budget_f1": 0.21004098360655737,
+          "proposals": 619
+        },
+        "hip_circle": {
+          "signed_ap": 0.07844367466574459,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_hit": {
+          "signed_ap": 0.040099557522123894,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "drop": {
+          "signed_ap": 0.8818105034465622,
+          "budget": 63,
+          "expected_hits": 62.0,
+          "equal_budget_f1": 0.46096654275092935,
+          "proposals": 208
+        },
+        "rise": {
+          "signed_ap": 0.8580111179751054,
+          "budget": 310,
+          "expected_hits": 207.0,
+          "equal_budget_f1": 0.7366548042704626,
+          "proposals": 218
+        },
+        "bounce": {
+          "signed_ap": 0.5755694487610065,
+          "budget": 45,
+          "expected_hits": 37.0,
+          "equal_budget_f1": 0.5362318840579711,
+          "proposals": 97
+        },
+        "shoulder_tilt": {
+          "signed_ap": 0.41959235030355235,
+          "budget": 776,
+          "expected_hits": 516.8333333333334,
+          "equal_budget_f1": 0.4067952249770432,
+          "proposals": 1479
+        },
+        "chest_circle": {
+          "signed_ap": 0.05220822974162866,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_open": {
+          "signed_ap": 0.08597537138826662,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 3
+        },
+        "arm_alternate": {
+          "signed_ap": 0.016326842575516438,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "step_width": {
+          "signed_ap": 0.2974627749006842,
+          "budget": 12,
+          "expected_hits": 5.0,
+          "equal_budget_f1": 0.042735042735042736,
+          "proposals": 60
+        },
+        "travel_side": {
+          "signed_ap": 0.39428841215114263,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "weight_shift": {
+          "signed_ap": 0.5137008820721599,
+          "budget": 185,
+          "expected_hits": 136.0,
+          "equal_budget_f1": 0.14353562005277046,
+          "proposals": 356
+        },
+        "body_wave": {
+          "signed_ap": 1.7927885059117147e-05,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        }
+      }
+    },
+    "v6": {
+      "corr": 0.3023375884109107,
+      "macro": 0.14060906493163253,
+      "mae": 0.05335141538441194,
+      "active_mae": 0.545443932055274,
+      "signed_recall": 0.22186076772934288,
+      "precision": 0.26262515128176916,
+      "quiet_fp": 0.010810860650541812,
+      "chest_twist": 0.0,
+      "hip_side": 0.01948051948051948,
+      "hip_hike": 0.18261914297156587,
+      "level": 0.5245901639344263,
+      "turn": 0.0,
+      "macro_signed_ap": 0.22039944715330076,
+      "macro_equal_budget_f1": 0.12838287618985106,
+      "ranking": {
+        "chest_side": {
+          "signed_ap": 0.17692960242518746,
+          "budget": 728,
+          "expected_hits": 234.5,
+          "equal_budget_f1": 0.2837265577737447,
+          "proposals": 1279
+        },
+        "side_reach": {
+          "signed_ap": 0.0027655474106443568,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_side": {
+          "signed_ap": 0.2701560466984892,
+          "budget": 15,
+          "expected_hits": 4.0,
+          "equal_budget_f1": 0.008771929824561403,
+          "proposals": 27
+        },
+        "level": {
+          "signed_ap": 0.5164295469029463,
+          "budget": 964,
+          "expected_hits": 379.25,
+          "equal_budget_f1": 0.5556776556776557,
+          "proposals": 1063
+        },
+        "bend": {
+          "signed_ap": 0.7182573281706991,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 4
+        },
+        "chest_front": {
+          "signed_ap": 0.3163992041999901,
+          "budget": 115,
+          "expected_hits": 35.333333333333336,
+          "equal_budget_f1": 0.3799283154121864,
+          "proposals": 404
+        },
+        "chest_twist": {
+          "signed_ap": 0.007787207223952999,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "turn": {
+          "signed_ap": 0.011281335407353252,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_side": {
+          "signed_ap": 0.004779265070385625,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_up": {
+          "signed_ap": 0.5178979468916115,
+          "budget": 74,
+          "expected_hits": 66.0,
+          "equal_budget_f1": 0.14699331848552338,
+          "proposals": 161
+        },
+        "hip_front": {
+          "signed_ap": 0.024357600077636012,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 2
+        },
+        "hip_hike": {
+          "signed_ap": 0.11105685019144935,
+          "budget": 1343,
+          "expected_hits": 213.0,
+          "equal_budget_f1": 0.2182377049180328,
+          "proposals": 1888
+        },
+        "hip_circle": {
+          "signed_ap": 0.052263976001713425,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_hit": {
+          "signed_ap": 0.002562218302959044,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "drop": {
+          "signed_ap": 0.4812685739350703,
+          "budget": 63,
+          "expected_hits": 40.0,
+          "equal_budget_f1": 0.29739776951672864,
+          "proposals": 80
+        },
+        "rise": {
+          "signed_ap": 0.5804507198992181,
+          "budget": 310,
+          "expected_hits": 156.2,
+          "equal_budget_f1": 0.5558718861209964,
+          "proposals": 357
+        },
+        "bounce": {
+          "signed_ap": 0.4115979998685238,
+          "budget": 45,
+          "expected_hits": 24.0,
+          "equal_budget_f1": 0.34782608695652173,
+          "proposals": 126
+        },
+        "shoulder_tilt": {
+          "signed_ap": 0.17266338710343335,
+          "budget": 776,
+          "expected_hits": 271.875,
+          "equal_budget_f1": 0.2139905548996458,
+          "proposals": 3183
+        },
+        "chest_circle": {
+          "signed_ap": 0.062352586938976634,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_open": {
+          "signed_ap": 0.07447901191075787,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_alternate": {
+          "signed_ap": 0.02820128493334143,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "step_width": {
+          "signed_ap": 0.16951025603296135,
+          "budget": 12,
+          "expected_hits": 6.0,
+          "equal_budget_f1": 0.05128205128205128,
+          "proposals": 30
+        },
+        "travel_side": {
+          "signed_ap": 0.39372556327767905,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 4
+        },
+        "weight_shift": {
+          "signed_ap": 0.40281217934676367,
+          "budget": 185,
+          "expected_hits": 142.0,
+          "equal_budget_f1": 0.14986807387862797,
+          "proposals": 481
+        },
+        "body_wave": {
+          "signed_ap": 9.406107762014187e-07,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        }
+      }
+    },
+    "final": {
+      "corr": 0.2995274901815288,
+      "macro": 0.14010407475724487,
+      "mae": 0.05378791030635289,
+      "active_mae": 0.5468052438148181,
+      "signed_recall": 0.2229761130216563,
+      "precision": 0.2632503017667069,
+      "quiet_fp": 0.010824691175894316,
+      "chest_twist": 0.0,
+      "hip_side": 0.01948051948051948,
+      "hip_hike": 0.18804123711340207,
+      "level": 0.5182186234817814,
+      "turn": 0.0,
+      "macro_signed_ap": 0.2207040366934154,
+      "macro_equal_budget_f1": 0.13038601854824688,
+      "ranking": {
+        "chest_side": {
+          "signed_ap": 0.18312899682933775,
+          "budget": 728,
+          "expected_hits": 239.0,
+          "equal_budget_f1": 0.28917120387174833,
+          "proposals": 1200
+        },
+        "side_reach": {
+          "signed_ap": 0.0027303170413755587,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_side": {
+          "signed_ap": 0.265538216500498,
+          "budget": 15,
+          "expected_hits": 4.0,
+          "equal_budget_f1": 0.008771929824561403,
+          "proposals": 27
+        },
+        "level": {
+          "signed_ap": 0.5578192213159329,
+          "budget": 964,
+          "expected_hits": 381.0,
+          "equal_budget_f1": 0.5582417582417583,
+          "proposals": 1081
+        },
+        "bend": {
+          "signed_ap": 0.7193568435515283,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 3
+        },
+        "chest_front": {
+          "signed_ap": 0.30545720858545644,
+          "budget": 115,
+          "expected_hits": 37.0,
+          "equal_budget_f1": 0.3978494623655914,
+          "proposals": 410
+        },
+        "chest_twist": {
+          "signed_ap": 0.007635739729725942,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "turn": {
+          "signed_ap": 0.010354998441443957,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_side": {
+          "signed_ap": 0.004149298352618718,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_up": {
+          "signed_ap": 0.5182331970220859,
+          "budget": 74,
+          "expected_hits": 66.0,
+          "equal_budget_f1": 0.14699331848552338,
+          "proposals": 154
+        },
+        "hip_front": {
+          "signed_ap": 0.019731187616243793,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 3
+        },
+        "hip_hike": {
+          "signed_ap": 0.11379633343383769,
+          "budget": 1343,
+          "expected_hits": 220.0,
+          "equal_budget_f1": 0.22540983606557377,
+          "proposals": 1816
+        },
+        "hip_circle": {
+          "signed_ap": 0.04752573436221694,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "hip_hit": {
+          "signed_ap": 0.0019546424416070707,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "drop": {
+          "signed_ap": 0.48516207601697264,
+          "budget": 63,
+          "expected_hits": 40.0,
+          "equal_budget_f1": 0.29739776951672864,
+          "proposals": 78
+        },
+        "rise": {
+          "signed_ap": 0.5826950345698826,
+          "budget": 310,
+          "expected_hits": 157.75,
+          "equal_budget_f1": 0.5613879003558719,
+          "proposals": 349
+        },
+        "bounce": {
+          "signed_ap": 0.40285308980711027,
+          "budget": 45,
+          "expected_hits": 24.0,
+          "equal_budget_f1": 0.34782608695652173,
+          "proposals": 112
+        },
+        "shoulder_tilt": {
+          "signed_ap": 0.17587935550564504,
+          "budget": 776,
+          "expected_hits": 284.42424242424244,
+          "equal_budget_f1": 0.2238679594051495,
+          "proposals": 3315
+        },
+        "chest_circle": {
+          "signed_ap": 0.058130355033648766,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_open": {
+          "signed_ap": 0.07444645663184968,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "arm_alternate": {
+          "signed_ap": 0.027121198311142132,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        },
+        "step_width": {
+          "signed_ap": 0.1669881467944517,
+          "budget": 12,
+          "expected_hits": 6.0,
+          "equal_budget_f1": 0.05128205128205128,
+          "proposals": 29
+        },
+        "travel_side": {
+          "signed_ap": 0.39625957502138454,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 4
+        },
+        "weight_shift": {
+          "signed_ap": 0.3906527406841325,
+          "budget": 185,
+          "expected_hits": 143.5,
+          "equal_budget_f1": 0.15145118733509236,
+          "proposals": 532
+        },
+        "body_wave": {
+          "signed_ap": 9.537352564451044e-07,
+          "budget": 0,
+          "expected_hits": 0.0,
+          "equal_budget_f1": 0.0,
+          "proposals": 0
+        }
+      }
+    },
+    "v6-joint": {
+      "macro": [
+        0.02592144337799447,
+        0.00035114115020478537,
+        0.04422306290218896
+      ],
+      "mae": [
+        0.011699462023867936,
+        0.010105693710862633,
+        0.01382681233915062
+      ],
+      "active_mae": [
+        -0.024973913083814137,
+        -0.07313090788905982,
+        0.013720528687383826
+      ],
+      "signed_recall": [
+        0.08337206060042754,
+        0.046139057994232624,
+        0.2872344800814974
+      ],
+      "precision": [
+        -0.06263134293346767,
+        -0.1530204539418466,
+        0.05378711671079867
+      ],
+      "quiet_fp": [
+        0.00654414357929386,
+        0.0020570370537629553,
+        0.0128159322222426
+      ],
+      "chest_twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hip_side": [
+        0.017275447815690372,
+        0.0,
+        0.02398124941984591
+      ],
+      "hip_hike": [
+        -0.025345458798345627,
+        -0.05668383340797131,
+        0.011649780943999155
+      ],
+      "level": [
+        -0.04726168791742558,
+        -0.05222695186324994,
+        0.0
+      ],
+      "turn": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "v6-no6": {
+      "macro": [
+        0.007586290024339859,
+        0.0024035050969164343,
+        0.03530371708597403
+      ],
+      "mae": [
+        0.011221051095421826,
+        0.00967511807402008,
+        0.013057758746285397
+      ],
+      "active_mae": [
+        -0.014064981073516059,
+        -0.055010819425555586,
+        0.005441758807391955
+      ],
+      "signed_recall": [
+        0.07463518914397249,
+        0.048849815527731245,
+        0.20773550161617219
+      ],
+      "precision": [
+        -0.07949147938777729,
+        -0.12164388892803611,
+        -0.009772227268820608
+      ],
+      "quiet_fp": [
+        0.006251397459332494,
+        0.002243657797233954,
+        0.011186849893435878
+      ],
+      "chest_twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hip_side": [
+        0.010708589655958077,
+        0.0,
+        0.01481652062775622
+      ],
+      "hip_hike": [
+        -0.03664315211040134,
+        -0.0711260567715307,
+        0.0015975216393614988
+      ],
+      "level": [
+        -0.03218639284213054,
+        -0.03218639284213054,
+        0.0
+      ],
+      "turn": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "v6-pure": {
+      "macro": [
+        -0.08132205206009605,
+        -0.0922092664561206,
+        -0.023660008185211575
+      ],
+      "mae": [
+        0.017838343649857487,
+        0.014416944863116243,
+        0.021838786110109046
+      ],
+      "active_mae": [
+        0.051180786355074726,
+        0.023767787143178953,
+        0.1434636996124568
+      ],
+      "signed_recall": [
+        -0.03141555906682775,
+        -0.08373063170441003,
+        -0.008712032022604177
+      ],
+      "precision": [
+        -0.27347557663481553,
+        -0.37156603424717627,
+        -0.1834595390457162
+      ],
+      "quiet_fp": [
+        0.007878789275810642,
+        0.0019246550784447682,
+        0.015130485565900955
+      ],
+      "chest_twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hip_side": [
+        -0.03229941579456143,
+        -0.05533596837944664,
+        0.0
+      ],
+      "hip_hike": [
+        -0.05353720881996507,
+        -0.08891142896437904,
+        0.0
+      ],
+      "level": [
+        -0.3297576621525302,
+        -0.545666154061233,
+        -0.0476251370113262
+      ],
+      "turn": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

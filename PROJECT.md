@@ -1,5 +1,7 @@
 # 舞蹈动作项目工程入口
 
+[V6 C40 动作与独立朝向头](outputs/semantic_v6/README.md)包含留出评估、五段真人回放、推理命令和阈值分析。实验分支为 `models/semantic-v6-c40`。
+
 当前集成分支是 `project/development`。这里管理源数据、生成程序、评分器、训练代码、实验配方和评估报告。模型实验见[四组消融报告](outputs/factorial_v5/README.md)，原始冻结版见[V2 复现文档](README.md)。保留原版推理入口和网页默认模型。
 
 ## 数据和代码在哪里

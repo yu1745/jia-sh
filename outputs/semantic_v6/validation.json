@@ -1,0 +1,27 @@
+{
+  "hip": {
+    "frames": 1020,
+    "windows": 12,
+    "repeat_max": 0.0
+  },
+  "occlusion": {
+    "frames": 8880,
+    "windows": 121,
+    "repeat_max": 0.0
+  },
+  "first": {
+    "frames": 2700,
+    "windows": 36,
+    "repeat_max": 0.0
+  },
+  "second": {
+    "frames": 2550,
+    "windows": 34,
+    "repeat_max": 0.0
+  },
+  "wide": {
+    "frames": 3727,
+    "windows": 50,
+    "repeat_max": 0.0
+  }
+}

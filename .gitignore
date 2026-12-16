@@ -113,3 +113,6 @@
 !/outputs/temporal_v5/
 /outputs/temporal_v5/*/pre.json
 /outputs/temporal_v5/*/joint.json
+
+!/outputs/semantic_v6/
+/outputs/motion_review/c40.html

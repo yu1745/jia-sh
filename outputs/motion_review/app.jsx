@@ -2,10 +2,23 @@ import {useState as state,useEffect as effect,useLayoutEffect,useRef as ref,useM
 import {createRoot} from 'react-dom/client'
 import {Waveform,FilmStrip,SlidersHorizontal,Eye,EyeSlash,Play,Pause,SkipBack,SkipForward,ArrowsOut,ArrowsIn,Repeat,SpeakerHigh,SpeakerSlash,Check,ArrowCounterClockwise,Keyboard,DotsSixVertical,MagnifyingGlass,X,CaretDown,PushPin,Clock,Plus,Minus,Stack,ArrowsLeftRight} from '@phosphor-icons/react'
 const {clips,schema}=window.catalog, fps=30
+const candidate='V6 C40',control='C40 去六轴',pure='C40 纯动作'
+const hasHeading=src=>src===candidate||src===control
+const isC40=s=>window.c40?.tracks.includes(s)
+const c40Page=document.documentElement.dataset.model==='c40'||new URLSearchParams(location.search).has('v6')
+if(window.c40){
+ schema.push({key:'hip_heading_deg',label:'骨盆朝向',min:-1})
+ clips.filter(c=>window.c40.keys.includes(c.id)).forEach(c=>{
+   c.tracks.push(...window.c40.tracks)
+   if(c.id==='hip')c.regions.splice(1,0,['放手后',11,16.5])
+ })
+}
+const supports=(src,i)=>isC40(src)?i<32||(hasHeading(src)&&i===39):i<39
 const groups=[['胯部',[13,2,15,14,16,17]],['胸肩与躯干',[7,0,6,22,21,31,4,5,1]],['高度与律动',[3,18,19,20,8,9]],['腿部与重心',[25,26,27,30]],['手臂',[11,12,23,24]],['整体运动',[10,28,29]],['六轴输出',[32,33,34,35,36,37]]]
 const local='V4＋局部', comparison=[38,2,13,15]
 groups[0][1].splice(2,0,38)
 const basics=[13,7,2,15], presets=[['胸胯',basics],['局部',comparison],['律动',[3,18,19,20,8]],['手臂',[11,12,23,24]],['六轴',groups.at(-1)[1]]]
+if(window.c40)groups.find(([name])=>name==='整体运动')[1].push(39)
 const colors=['#73ebc2','#f6bd73','#93ccff','#ec9fc0','#d3db8b','#e2bbf6']
 const verticalByDefault=new Set([3,8,12,15,18,19,20,21,24,25,34])
 const downward=new Set([3,18])
@@ -24,25 +37,26 @@ function Library({clip,pick,close}){
  <div className="scroll grow">{Array.from(new Set(clips.map(c=>c.group))).map(g=><section key={g}><h3>{g}</h3>{clips.filter(c=>c.group===g).map(c=><button key={c.id} onClick={()=>pick(c)} aria-current={c.id===clip.id} className="clip">
  <img src={'assets/'+c.id+'.jpg'} alt="" loading="lazy"/><div><strong>{c.title}</strong><small>{fmt(c.n/fps)} <span>·</span> {c.n} 帧</small></div>{c.id===clip.id&&<Waveform size={17} weight="bold"/>}</button>)}</section>)}</div></aside>
 }
-function Picker({chosen,set,close,zoom,setZoom,reset,visible,show,mode,setMode,custom}){
+function Picker({src,chosen,set,close,zoom,setZoom,reset,visible,show,mode,setMode,custom}){
  const [search,query]=state(''),[only,filter]=state(false)
  const toggle=i=>{set(chosen.includes(i)?chosen.filter(k=>i!==k):[...chosen,i]);show(true)}
- const found=groups.map(([g,ids])=>[g,ids.filter(i=>(!only||chosen.includes(i))&&(g+schema[i].label+schema[i].key).toLowerCase().includes(search.trim().toLowerCase()))]).filter(g=>g[1].length)
+ const found=groups.map(([g,ids])=>[g,ids.filter(i=>supports(src,i)&&(!only||chosen.includes(i))&&(g+schema[i].label+schema[i].key).toLowerCase().includes(search.trim().toLowerCase()))]).filter(g=>g[1].length)
+ const options=isC40(src)?[presets[0],['转身',hasHeading(src)?[10,39,13,7]:[10,13,7]],presets[2],presets[3],['扭胯',[13,2,16,3]]]:presets
  return <aside className="picker"><div className="section-title"><SlidersHorizontal size={19}/>画面叠加 <small>{chosen.length}</small><Btn title="收起动作列表" onClick={close}><X/></Btn></div>
  <div className="picktop"><div className="search"><MagnifyingGlass size={17}/><input aria-label="搜索动作" placeholder="搜索动作或轴" value={search} onChange={e=>query(e.target.value)}/>{search&&<Btn title="清除搜索" onClick={()=>query('')}><X/></Btn>}</div>
- <div className="presets">{presets.map(([p,ids])=><button key={p} className={String(ids)===String(chosen)?'selected':''} title={'切换为'+p+'组合'} onClick={()=>{set(ids);show(true);query('');filter(false)}}>{p}</button>)}</div>
+ <div className="presets">{options.map(([p,ids])=><button key={p} className={String(ids)===String(chosen)?'selected':''} title={'切换为'+p+'组合'} onClick={()=>{set(ids);show(true);query('');filter(false)}}>{p}</button>)}</div>
  <div className="filter"><button onClick={()=>filter(!only)} aria-pressed={only}>{only?'查看全部':'只看已选'} · {chosen.length}</button><button onClick={()=>set([])}>清空</button></div></div>
  <div className="scroll grow">{found.map(([g,ids])=><section key={g}><h3>{g}</h3><div className="choices">{ids.map(i=>{let j=chosen.indexOf(i);return <button key={i} role="checkbox" aria-checked={j>=0} onClick={()=>toggle(i)} style={{'--c':colors[j%colors.length]}} title={schema[i].key}><span>{j>=0&&<Check size={12} weight="bold"/>}</span>{schema[i].label}</button>})}</div></section>)}{!found.length&&<p className="empty">{search?'没有匹配的动作':'尚未选择动作'}</p>}</div>
  <div className="modes"><span>条形方向</span>{barModes.map(([key,label])=><button key={key} aria-pressed={!custom&&key===mode} onClick={()=>setMode(key)}>{label}</button>)}</div>
  <div className="overlay-tools"><Btn title="缩小字级" onClick={()=>setZoom(Math.max(.75,zoom-.125))}><Minus/></Btn><span>{Math.round(zoom*100)}%</span><Btn title="放大字级" onClick={()=>setZoom(Math.min(1.75,zoom+.125))}><Plus/></Btn><Btn title="重置叠加位置与大小" onClick={reset}><ArrowCounterClockwise/></Btn><Btn title="切换叠加显示" active={visible} onClick={()=>show(!visible)}>{visible?<Eye/>:<EyeSlash/>}</Btn></div></aside>
 }
 function normalized(v,i){
- if(i===37)return (((v+180)%360+360)%360-180)/180
+ if(i===37||i===39)return (((v+180)%360+360)%360-180)/180
  return clamp(v/(i===35?48:i===36?85:1),-1,1)
 }
 function number(v,i){
  if(!Number.isFinite(v))return '—'
- const angular=i>=35&&i<=37
+ const angular=i>=35&&i<=37||i===39
  return (v>=0?'+':'')+v.toFixed(angular?1:2)+(angular?'°':'')
 }
 function Overlay({chosen,frame,data,source,other,pos,setPos,zoom,ratio,stage,vertical,flip}){
@@ -62,6 +76,7 @@ function Overlay({chosen,frame,data,source,other,pos,setPos,zoom,ratio,stage,ver
    setPos([clamp((e.clientX-s.left-drag.current[0])/Math.max(1,s.width-b.offsetWidth),0,1),clamp((e.clientY-s.top-drag.current[1])/Math.max(1,s.height-b.offsetHeight),0,1)])
  }
  function bar(i,v,ghost=false){
+   if(!Number.isFinite(v))return <span className="track" style={{visibility:'hidden'}}/>
    const signed=schema[i].min<0,down=downward.has(i)&&vertical(i)
    const a=Number.isFinite(v)?normalized(v,i):0
    return <span className={'track '+(signed?'signed ':'')+(down?'down ':'')+(ghost?'ghost':'')}><i style={{transform:(vertical(i)?'scaleY(':'scaleX(')+a+')'}}/></span>
@@ -94,7 +109,7 @@ function Scope({data,source,other,chosen,clip,frame,seek,region}){
       const a=data[src];if(!Number.isFinite(a[0][i]))return
       for(let f=0;f<a.length;f++){
        const x=f/(a.length-1)*w,y=h/2-normalized(a[f][i],i)*(h/2-3)
-       if(!f||(i===37&&Math.abs(normalized(a[f-1][i],i)-normalized(a[f][i],i))>1))ctx.moveTo(x,y);else ctx.lineTo(x,y)
+       if(!f||((i===37||i===39)&&Math.abs(normalized(a[f-1][i],i)-normalized(a[f][i],i))>1))ctx.moveTo(x,y);else ctx.lineTo(x,y)
       }ctx.stroke()
      })
     }
@@ -110,7 +125,8 @@ function App(){
  const main5=new URLSearchParams(location.search).has('v5')&&clip.tracks.includes('V5 预测')
  const four=new URLSearchParams(location.search).has('four')&&clip.tracks.includes('V5 四机位')
  const azimuth=new URLSearchParams(location.search).has('azimuth')&&clip.tracks.includes('V5 随机视角')
- const [chosen,setChosen]=saved(azimuth?'azimuthChosen':inspect?'localChosen':main5?'v5Chosen':'chosen',azimuth?[10,37,13,7]:inspect?comparison:basics),[zoom,setZoom]=saved('zoom',1),[pos,setPos]=saved('position',null)
+ const v6=c40Page&&clip.tracks.includes(candidate)
+ const [stored,setChosen]=saved(c40Page?'c40Chosen':azimuth?'azimuthChosen':inspect?'localChosen':main5?'v5Chosen':'chosen',azimuth?[10,37,13,7]:inspect?comparison:basics),[zoom,setZoom]=saved('zoom',1),[pos,setPos]=saved('position',null)
  function set(ids){
    if(ids===comparison&&clip.tracks.includes(local)){source(local);compare('V4 预测')}
    else if(ids.includes(38)&&!chosen.includes(38)&&!second&&!['V4 标签',local].includes(src)&&clip.tracks.includes(local))compare(local)
@@ -124,9 +140,10 @@ function App(){
   override(next)
  }
  const [lib,library]=state(innerWidth>=1100),[pan,picker]=state(innerWidth>=810)
- const initialSource=azimuth?'V5 随机视角':four?'V5 四机位':main5?'V5 预测':inspect||chosen.includes(38)&&clip.tracks.includes(local)?local:clip.tracks[0]
- const initialComparison=azimuth?'V5 四机位':four?'V5 预测':inspect||main5?'V4 预测':''
+ const initialSource=v6?candidate:azimuth?'V5 随机视角':four?'V5 四机位':main5?'V5 预测':inspect||stored.includes(38)&&clip.tracks.includes(local)?local:clip.tracks[0]
+ const initialComparison=v6?control:azimuth?'V5 四机位':four?'V5 预测':inspect||main5?'V4 预测':''
  const [src,source]=state(initialSource),[second,compare]=state(initialComparison),[vis,show]=state(true)
+ const chosen=useMemo(()=>stored.filter(i=>supports(src,i)),[stored,src])
  const [data,load]=state(null),[err,error]=state(''),[ready,setup]=state(false)
  const [play,playing]=state(false),[rate,speed]=state(1),[muted,mute]=state(true)
  const [loop,repeat]=state(true),[region,range]=state(null),[frame,update]=state(0),[full,fs]=state(false),[help,tips]=state(false)
@@ -146,7 +163,8 @@ function App(){
    if(innerWidth<1100)library(false)
    if(clip.id===c.id)return
    video.current.pause();playing(false);update(0);next.current=0;range(null);error('');setup(false);load(null)
-   source(c.tracks.includes(src)?src:c.tracks[0]);compare(c.tracks.includes(second)&&c.tracks.includes(src)?second:'')
+   const backToC40=c40Page&&!clip.tracks.includes(candidate)&&c.tracks.includes(candidate)
+   source(backToC40?candidate:c.tracks.includes(src)?src:c.tracks[0]);compare(backToC40?control:c.tracks.includes(second)&&c.tracks.includes(src)?second:'')
    select(c);try{history.replaceState(null,'','#'+c.id)}catch{}
  }
  effect(()=>{
@@ -158,11 +176,17 @@ function App(){
    function accept(){
     if(!active)return
     const a=window.signals[clip.id]
+    if(a&&window.c40?.data[clip.id])Object.assign(a,window.c40.data[clip.id])
     if(!a||clip.tracks.some(k=>a[k]?.length!==clip.n))return error('激活数据与视频帧数不符')
     load(a)
    }
-   if(window.signals[clip.id])accept()
-   else {const js=document.createElement('script');js.src='assets/'+clip.id+'.js';js.onload=accept;js.onerror=()=>active&&error('找不到对应的激活数据');document.head.append(js)}
+   function getScript(url){
+     return new Promise((ok,fail)=>{const js=document.createElement('script');js.src=url;js.onload=ok;js.onerror=fail;document.head.append(js)})
+   }
+   const pending=[]
+   if(!window.signals[clip.id])pending.push(getScript('assets/'+clip.id+'.js'))
+   if(clip.tracks.includes(candidate)&&!window.c40.data[clip.id])pending.push(getScript('assets/c40/'+clip.id+'.js'))
+   Promise.all(pending).then(accept).catch(()=>active&&error('找不到对应的激活数据'))
    const v=video.current
    let id
    const cb=v.requestVideoFrameCallback?.bind(v)
@@ -199,7 +223,7 @@ function App(){
  return <><header className="flex items-center">
  <div className="brand"><Waveform weight="bold" size={27}/>动作回放</div>
  <Btn title="视频库" active={lib} onClick={()=>{library(!lib);if(innerWidth<810)picker(false)}}><FilmStrip/></Btn>
- <div className="heading"><b>{clip.title}</b><span>{chosen.includes(38)?'胯相对肩横摆 · 画面向右为正 · — 表示无此信号':clip.detail}</span></div>
+ <div className="heading"><b>{clip.title}</b><span>{isC40(src)?'连续 40 帧 · '+(src===candidate?'动作优先 · 独立朝向头':src===control?'动作、朝向与掩码恢复':src===pure?'仅动作监督':'动作与六轴联合训练')+' · — 表示无此信号':chosen.includes(38)?'胯相对肩横摆 · 画面向右为正 · — 表示无此信号':clip.detail}</span></div>
  <Btn title="键盘快捷键" cls="desktop" onClick={()=>tips(true)}><Keyboard/></Btn>
  <Btn title="选择动作" active={pan} onClick={()=>{picker(!pan);if(innerWidth<1100)library(false)}}><SlidersHorizontal/></Btn></header>
  <main>{blocked&&<div className="scrim" onClick={()=>{library(false);if(innerWidth<810)picker(false)}}/>}
@@ -237,11 +261,12 @@ function App(){
  <Btn title="全屏 F" onClick={fullscreen}>{full?<ArrowsIn/>:<ArrowsOut/>}</Btn></div>
  </div></footer>
  </div>
- {pan&&<Picker chosen={chosen} set={set} close={()=>picker(false)} zoom={zoom} setZoom={setZoom} reset={()=>{setZoom(1);setPos(null)}} visible={vis} show={show} mode={mode} custom={chosen.some(i=>i in overrides)} setMode={v=>{orient(v);override({})}}/>}
+ {pan&&<Picker src={src} chosen={chosen} set={set} close={()=>picker(false)} zoom={zoom} setZoom={setZoom} reset={()=>{setZoom(1);setPos(null)}} visible={vis} show={show} mode={mode} custom={chosen.some(i=>i in overrides)} setMode={v=>{orient(v);override({})}}/>}
  </main>
  {help&&<div className="help" onClick={()=>tips(false)}><div role="dialog" aria-label="操作说明" onClick={e=>e.stopPropagation()}><div className="section-title">操作说明<Btn title="关闭" onClick={()=>tips(false)}><X/></Btn></div>
  <p>勾选多个动作，拖动浮层标题调整位置。点击浮层里的单项可切换横竖条。低位与下沉向下增长，起身向上增长。彩色为主数据，灰白色和时间轴虚线表示对照。</p>
  <p>动作值保留方向，绝对值表示强度。平移为归一化幅度，旋转单位为度。点击正面、转身、背面可循环该片段。</p>
+ {window.c40&&<p>V6 C40 主学 32 种动作，独立辅助头估计骨盆朝向。C40 去六轴用旧预测头联合估计动作和朝向。C40 联合保留六轴监督，C40 纯动作只学动作。骨盆朝向是相机坐标下的辅助估计，与六轴的语义偏航不同。</p>}
  {['空格|播放或暂停','←  →|逐帧查看','Shift + ← / →|跳转一秒','H|显示或隐藏浮层','F|全屏','M|静音'].map(s=><div className="key" key={s}><b>{s.split('|')[0]}</b>{s.split('|')[1]}</div>)}</div></div>}
  </>
 }
