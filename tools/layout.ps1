@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $groups = [ordered]@{
   'cache/features' = 'jepa resnext_probe dino dino_ab dino_ab_cuda rtm_layers pose_compare'
-  'cache/render' = 'frames fullrgb rgb extra_rgb rocket_rgb multiviewframes fixedframes referenceframes overlayframes retrainedframes rtmposeframes depthframes visual_depthframes fastscene pure spatial26 spatial26b portrait_gpu'
+  'cache/render' = 'checkview deepview finalview fixedfov freshview held test15 variations vis1 visview blindrgb fovtrain multi stress frames fullrgb rgb extra_rgb rocket_rgb multiviewframes fixedframes referenceframes overlayframes retrainedframes rtmposeframes depthframes visual_depthframes fastscene pure spatial26 spatial26b portrait_gpu'
   'cache/runs' = 'factorial_v5 semantic_proto semantic_v3 semantic_v4 semantic_v5 v4_data_audit local_torso ablation attributes_v1 axes32 body_pretrain dense distill lexicon motion pretrain recombine scale scale10k sixh token_scale token_timing torso verbs'
   'data/local' = 'readywear rocket validation BV1FyHX6zEUN BV1rRhGekE4N motion_bridge manual_audit'
 }
@@ -60,3 +60,17 @@ foreach ($category in $groups.Keys) {
   }
 }
 Write-Output "Verified or created $count junctions"
+
+# Node resolves script junctions before looking for dependencies.
+$modules = Get-ProjectPath 'work/node_modules'
+$shared = Get-ProjectPath 'cache/node_modules'
+if (Test-Path -LiteralPath $modules) {
+  Test-ParentDirectories $shared
+  if (Test-Path -LiteralPath $shared) {
+    $entry = Get-Item -LiteralPath $shared
+    if ($entry.LinkType -ne 'Junction' -or $entry.Target -ne $modules) {throw "Unexpected $shared"}
+  } elseif ($Check) {throw "Missing $shared"}
+  elseif ($PSCmdlet.ShouldProcess($shared, 'Reuse workspace Node dependencies')) {
+    $null = New-Item -ItemType Junction -Path $shared -Target $modules
+  }
+}

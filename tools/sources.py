@@ -9,7 +9,7 @@ PLANS={'v4_jobs':'work/semantic_proto/jobs.json','pure':'outputs/pure/plan.json'
        'axes32':'outputs/axes32/extra.json','distill':'outputs/distill/full.json'}
 EXT={'.py','.js','.cjs','.mjs','.tpl','.ts','.ps1','.jsx','.css','.sh'}
 def allowed(p):
-    return p.suffix in EXT or p.name in {'package.json','package-lock.json'}
+    return p.suffix in EXT or p.name in {'package.json','package-lock.json','template.html','original.html','compare.html','variants.html'}
 def audit(p):
     if re.search(rb'(?i)SESSDATA|Bearer [\w.-]{15}|hf_[a-zA-Z0-9]{20}|ghp_|api_key\s*=|access_token\s*=|password\s*=',p.read_bytes()):
         raise RuntimeError(f'Review credentials before staging {p}')
@@ -39,6 +39,8 @@ def restore():
     restore_vmd()
     for p in SOURCE.rglob('*'):
         if p.is_file() and allowed(p):link(p,ROOT/'work'/p.relative_to(SOURCE))
+    for sub in ('cache/render','cache/runs'):
+        if (ROOT/sub).is_dir():link(SOURCE/'stressgarment.js',ROOT/sub/'stressgarment.js')
     for key,path in PLANS.items():
         dst=ROOT/path
         raw=(MAN/(key+'.json')).read_bytes()

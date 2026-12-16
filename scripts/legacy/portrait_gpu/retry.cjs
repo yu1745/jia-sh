@@ -15,7 +15,7 @@ let start=Date.now()
 for(const [i,c] of jobs.entries()){
   if(mode==='shift'&&!c.shift)continue
  if(mode!=='shift')delete c.shift
- if(mode==='far')Object.assign(c,JSON.parse(fs.readFileSync(path.join(__dirname,'../vision_scale/manifest.json')))[i])
+ if(mode==='far')Object.assign(c,JSON.parse(fs.readFileSync(path.resolve(path.dirname(process.argv[1]),'../../outputs/vision_scale/manifest.json')))[i])
  const f='portrait_gpu/'+c.seed
  
  const png=await p.evaluate(async ([c,bg])=>{

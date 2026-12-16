@@ -1,5 +1,5 @@
 const http=require('node:http'),path=require('node:path'),fs=require('node:fs');
-const root=path.resolve(__dirname,'../../outputs/motion_bridge');
+const root=path.resolve(path.dirname(process.argv[1]),'../../outputs/motion_bridge');
 http.createServer((r,s)=>{
  const url=r.url.slice(1);
  if(!/^(review\.html|review_data\.js|assets\/videos\/(first|second|wide|occlusion)-30fps\.mp4)$/.test(url))return s.writeHead(204).end();
