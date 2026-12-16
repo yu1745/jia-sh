@@ -1,0 +1,31 @@
+{
+  "version": "c40-pure-scale",
+  "branch": "experiments/c40-pure-scale",
+  "entry": "outputs/semantic_v6/scale/sweep.py",
+  "weights": [
+    {
+      "file": "artifacts/runs/c40_scale/M/pre.pt",
+      "sha256": "d5ac5fd088d97ccf3258f591337b614a3527efabdfeca7b2204ae8499de81e6c",
+      "bytes": 23837312,
+      "archive": "artifacts/checkpoints/c40-pure-scale/artifacts/runs/c40_scale/M/pre.pt"
+    },
+    {
+      "file": "artifacts/runs/c40_scale/M/final.pt",
+      "sha256": "f9582713e37483b867e6ebd168192b9c08f005ae6804ae75ec0c41c8b14cb3e7",
+      "bytes": 23837510,
+      "archive": "artifacts/checkpoints/c40-pure-scale/artifacts/runs/c40_scale/M/final.pt"
+    },
+    {
+      "file": "artifacts/runs/c40_scale/L/pre.pt",
+      "sha256": "213d99f05940df62b18a9ec09bfade54af1c1e5bf123aa4967fa5138ef4a484f",
+      "bytes": 79993001,
+      "archive": "artifacts/checkpoints/c40-pure-scale/artifacts/runs/c40_scale/L/pre.pt"
+    },
+    {
+      "file": "artifacts/runs/c40_scale/L/final.pt",
+      "sha256": "ec11da88ece79275ffa456c1bf329929bab19f392550f94ec19342d840a4a655",
+      "bytes": 79993247,
+      "archive": "artifacts/checkpoints/c40-pure-scale/artifacts/runs/c40_scale/L/final.pt"
+    }
+  ]
+}

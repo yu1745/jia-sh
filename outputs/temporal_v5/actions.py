@@ -50,8 +50,9 @@ def build(k,mode,second):
     assert not hasattr(model,'six')
     return model
 
-def train_phase(k,mode,second,x):
-    folder=location(k,mode);folder.mkdir(exist_ok=True)
+def train_phase(k,mode,second,x,*,factory=None,folder=None,logs=CACHE):
+    if folder is None:folder=location(k,mode)
+    folder.mkdir(exist_ok=True,parents=True)
     label='final' if second else 'pre'
     if (folder/(label+'.pt')).exists():return
     idx=np.r_[0:D,L:n]
@@ -60,7 +61,7 @@ def train_phase(k,mode,second,x):
     goal=torch.from_numpy((y-MEAN)/STD).cuda()
     w=torch.from_numpy(data['quality'][idx]).cuda()
     if mode=='no6':heading=torch.from_numpy(data['physical'][idx,:,5:]).cuda()
-    model=build(k,mode,second)
+    model=build(k,mode,second) if factory is None else factory(second)
     if not second:
         z=x[:N:5,::6,::4].float()
         std,mu=torch.std_mean(z,dim=(0,1,2))
@@ -117,7 +118,7 @@ def train_phase(k,mode,second,x):
             assert np.isfinite(row['loss']+[error]).all()
             history.append(row);stat.zero_()
             print(k,mode,label,i+1,round(row['loss'][1],4),round(error,4),round(row['seconds'],1),flush=True)
-            (CACHE/f'{k}_{mode}_{label}.json').write_text(json.dumps(history))
+            (logs/f'{k}_{mode}_{label}.json').write_text(json.dumps(history))
     write(ema,folder/(label+'.pt'))
     torch.cuda.synchronize()
 
