@@ -1,3 +1,5 @@
+[工程目录、数据和各版分支](PROJECT.md) · [V5 四组对照结果](outputs/factorial_v5/README.md)
+
 # 语义舞蹈六轴 · 首个实用候选 v2
 
 2026-12-16 冻结，Git 标签 `semantic-v2`。模型和原始推理代码的首次提交为 `f4f06a6c1302b30d34eeaab6290e6c0e3a41fadb`。先读本页，原始[实验记录](outputs/semantic_proto/README.md)中保留了当时的工作区命令。**请用下面的隔离入口做复现**，直接运行原始训练程序会覆盖 best.pt。
