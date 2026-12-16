@@ -8,9 +8,12 @@ SRC=H.parents[1]/'cache/runs/semantic_v6'
 TARGET=A/'c40'
 TRACKS=['V6 C40','C40 去六轴','C40 联合','C40 纯动作']
 SCALED=SRC.parent/'c40_scale'
+INDOOR=SRC.parent/'c40_pure_indoor01'
 def export():
     enabled=all((SCALED/f'{key}_scaled.npz').exists() for key in ('hip','first','second','occlusion','wide'))
+    indoor=all((INDOOR/f'{key}_indoor.npz').exists() for key in ('hip','first','second','occlusion','wide'))
     tracks=TRACKS+(['纯动作 M','纯动作 L'] if enabled else [])
+    if indoor:tracks.append('室内纯动作')
     TARGET.mkdir(exist_ok=True)
     raw=(A/'catalog.js').read_text(encoding='utf8')
     base=json.loads(raw.removeprefix('window.catalog=').removesuffix(';window.signals={};'))
@@ -33,6 +36,11 @@ def export():
                 assert scaled['names'].tolist()==names
                 np.testing.assert_allclose(scaled['S'],other['pure'],atol=.001,rtol=0)
                 arrays.extend([scaled['M'],scaled['L']])
+        if indoor:
+            with np.load(INDOOR/f'{key}_indoor.npz') as run:
+                assert run['names'].tolist()==names
+                np.testing.assert_allclose(run['curtain'],other['pure'],atol=.001,rtol=0)
+                arrays.append(run['indoor'])
         for i,q in enumerate(arrays):
             assert q.shape==(clip['n'],32) and np.isfinite(q).all()
             values=q.astype(float).round(5).tolist()

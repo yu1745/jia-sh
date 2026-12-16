@@ -1,5 +1,7 @@
 # 动作回放
 
+[随机室内与旧窗帘对照](indoor.html)使用同一份 C40 Pure 结构、相同训练步数与真人视频。新训练数据同时更换了场景、脚底校正和投影。运行 `outputs/temporal_v5/indoor/run.py` 后，在本目录依次运行 `python -B export_c40.py`、`node build.cjs` 与 `node check_scale.cjs --indoor`。
+
 本机 [scale.html](scale.html) 默认对照纯动作 L 和 C40 纯动作（S），主数据也可切换纯动作 M。[三档实验及更新命令](../semantic_v6/scale/README.md)。
 
 打开本机 [c40.html](c40.html) 可对照 V6 C40 和 C40 去六轴。五段真人素材还可选 C40 联合、C40 纯动作。选择“转身”可以同时查看骨盆朝向与动作，缺失信号显示为 —。韩舞提供 11 秒“放手后”定位。C40 网页只显示动作及可用的骨盆朝向，六轴和其他旧信号可切回旧模型查看。[实验与更新命令](../semantic_v6/README.md)。

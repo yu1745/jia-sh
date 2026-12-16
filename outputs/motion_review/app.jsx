@@ -7,8 +7,9 @@ const hasHeading=src=>src===candidate||src===control
 const isC40=s=>window.c40?.tracks.includes(s)
 const medium='纯动作 M',large='纯动作 L'
 const scalePage=document.documentElement.dataset.model==='scale'&&window.c40?.tracks.includes(large)
-const startTrack=scalePage?large:candidate,startRef=scalePage?pure:control
-const c40Page=scalePage||document.documentElement.dataset.model==='c40'||new URLSearchParams(location.search).has('v6')
+const indoor='室内纯动作',indoorPage=document.documentElement.dataset.model==='indoor'&&isC40(indoor)
+const startTrack=indoorPage?indoor:scalePage?large:candidate,startRef=indoorPage||scalePage?pure:control
+const c40Page=indoorPage||scalePage||document.documentElement.dataset.model==='c40'||new URLSearchParams(location.search).has('v6')
 if(window.c40){
  schema.push({key:'hip_heading_deg',label:'骨盆朝向',min:-1})
  clips.filter(c=>window.c40.keys.includes(c.id)).forEach(c=>{
@@ -129,7 +130,7 @@ function App(){
  const four=new URLSearchParams(location.search).has('four')&&clip.tracks.includes('V5 四机位')
  const azimuth=new URLSearchParams(location.search).has('azimuth')&&clip.tracks.includes('V5 随机视角')
  const v6=c40Page&&clip.tracks.includes(candidate)
- const [stored,setChosen]=saved(scalePage?'scaleChosen':c40Page?'c40Chosen':azimuth?'azimuthChosen':inspect?'localChosen':main5?'v5Chosen':'chosen',azimuth?[10,37,13,7]:inspect?comparison:basics),[zoom,setZoom]=saved('zoom',1),[pos,setPos]=saved('position',null)
+ const [stored,setChosen]=saved(indoorPage?'indoorChosen':scalePage?'scaleChosen':c40Page?'c40Chosen':azimuth?'azimuthChosen':inspect?'localChosen':main5?'v5Chosen':'chosen',azimuth?[10,37,13,7]:inspect?comparison:basics),[zoom,setZoom]=saved('zoom',1),[pos,setPos]=saved('position',null)
  function set(ids){
    if(ids===comparison&&clip.tracks.includes(local)){source(local);compare('V4 预测')}
    else if(ids.includes(38)&&!chosen.includes(38)&&!second&&!['V4 标签',local].includes(src)&&clip.tracks.includes(local))compare(local)
@@ -226,7 +227,7 @@ function App(){
  return <><header className="flex items-center">
  <div className="brand"><Waveform weight="bold" size={27}/>动作回放</div>
  <Btn title="视频库" active={lib} onClick={()=>{library(!lib);if(innerWidth<810)picker(false)}}><FilmStrip/></Btn>
- <div className="heading"><b>{clip.title}</b><span>{isC40(src)?'连续 40 帧 · '+(src===candidate?'动作优先 · 独立朝向头':src===control?'动作、朝向与掩码恢复':src===large?'纯动作 L · 1,999 万参数':src===medium?'纯动作 M · 595 万参数':src===pure?'纯动作 S · 112 万参数':'动作与六轴联合训练')+' · — 表示无此信号':chosen.includes(38)?'胯相对肩横摆 · 画面向右为正 · — 表示无此信号':clip.detail}</span></div>
+ <div className="heading"><b>{clip.title}</b><span>{isC40(src)?'连续 40 帧 · '+(src===indoor?'纯动作 S · 随机室内与落地校正':src===candidate?'动作优先 · 独立朝向头':src===control?'动作、朝向与掩码恢复':src===large?'纯动作 L · 1,999 万参数':src===medium?'纯动作 M · 595 万参数':src===pure?'纯动作 S · 112 万参数':'动作与六轴联合训练')+' · — 表示无此信号':chosen.includes(38)?'胯相对肩横摆 · 画面向右为正 · — 表示无此信号':clip.detail}</span></div>
  <Btn title="键盘快捷键" cls="desktop" onClick={()=>tips(true)}><Keyboard/></Btn>
  <Btn title="选择动作" active={pan} onClick={()=>{picker(!pan);if(innerWidth<1100)library(false)}}><SlidersHorizontal/></Btn></header>
  <main>{blocked&&<div className="scrim" onClick={()=>{library(false);if(innerWidth<810)picker(false)}}/>}
@@ -269,6 +270,7 @@ function App(){
  {help&&<div className="help" onClick={()=>tips(false)}><div role="dialog" aria-label="操作说明" onClick={e=>e.stopPropagation()}><div className="section-title">操作说明<Btn title="关闭" onClick={()=>tips(false)}><X/></Btn></div>
  <p>勾选多个动作，拖动浮层标题调整位置。点击浮层里的单项可切换横竖条。低位与下沉向下增长，起身向上增长。彩色为主数据，灰白色和时间轴虚线表示对照。</p>
  <p>动作值保留方向，绝对值表示强度。平移为归一化幅度，旋转单位为度。点击正面、转身、背面可循环该片段。</p>
+ {window.c40?.tracks.includes(indoor)&&<p>室内纯动作与 C40 纯动作都使用 S 模型和同一份冻结的 ViT-B。室内版训练样本更换了房间，并加入落地校正和动态投影。</p>}
  {window.c40?.tracks.includes(large)&&<p>C40 纯动作是小型基线。纯动作 M 和 L 只扩大动作网络。三者使用相同的冻结视频编码器和 32 项动作监督。</p>}
  {window.c40&&<p>V6 C40 主学 32 种动作，独立辅助头估计骨盆朝向。C40 去六轴用旧预测头联合估计动作和朝向。C40 联合保留六轴监督，C40 纯动作只学动作。骨盆朝向是相机坐标下的辅助估计，与六轴的语义偏航不同。</p>}
  {['空格|播放或暂停','←  →|逐帧查看','Shift + ← / →|跳转一秒','H|显示或隐藏浮层','F|全屏','M|静音'].map(s=><div className="key" key={s}><b>{s.split('|')[0]}</b>{s.split('|')[1]}</div>)}</div></div>}
