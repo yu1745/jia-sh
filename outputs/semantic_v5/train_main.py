@@ -6,7 +6,8 @@ V4=ROOT.parent/'semantic_v4'
 sys.path.insert(0,str(V4))
 from isolation import cfg,K
 from network import Model, torch, np, read, J, math, time, copy, json, names, mix, decode, quality, objective, target
-from rigs import P,W
+W=ROOT.parents[1]/'work'
+P=W/'semantic_v4'
 from network import actions
 def measure(p,y):
     with torch.no_grad():
@@ -35,7 +36,7 @@ def main():
     assert N==1196 and D-N==42 and len(data['idx'])-D==195
     assert not set(data['ids'][:N])&set(data['ids'][N:])
     assert np.array_equal(np.float32([r['mix'] for r in cfg['rules'].values()]),mix)
-    assert np.array_equal(data['source_rows'][:N],np.load(P/'all.npz')['keep'])
+    assert np.array_equal(data['source_rows'][:N],np.load(P/('v4_keep.npz' if (P/'v4_keep.npz').exists() else 'all.npz'))['keep'])
     print('V4 train/dev/test',N,D-N,len(data['idx'])-D,torch.cuda.get_device_name(),flush=True)
     y=torch.from_numpy(data['labels'][:D]).cuda()
     assert (decode(y[...,:K+2],torch.tensor(mix,device='cuda'))-target(y)).abs().max()<.0001

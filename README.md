@@ -1,4 +1,4 @@
-[工程目录、数据和各版分支](PROJECT.md) · [V5 四组对照结果](outputs/factorial_v5/README.md)
+[V5 多视角训练资源与缓存重建](tools/V5_TRAINING.md) · [工程目录、数据和各版分支](PROJECT.md) · [V5 四组对照结果](outputs/factorial_v5/README.md)
 
 # 语义舞蹈六轴 · 首个实用候选 v2
 
