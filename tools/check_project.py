@@ -15,7 +15,12 @@ def check(deep=False,local=False):
         if not record:continue
         info,p=record.split(b'\t',1)
         index[p.decode()]=info.split()[1].decode()
+    assets=json.loads((ROOT/'data/v5/sha256.json').read_text())
+    for name,sha in assets.items():
+        path='data/v5/'+name
+        ensure(Path(name).name==name and path in index and digest(ROOT/path)==sha,path)
     for path in index:
+        if path.startswith('data/v5/') and path[8:] in assets:continue
         if path=='outputs/semantic_proto/best.pt':continue
         ensure(not path.startswith(('work/','artifacts/','cache/','data/local/','archives/')) and
                '/node_modules/' not in path and Path(path).suffix.lower() not in
