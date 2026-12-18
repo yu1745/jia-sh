@@ -143,3 +143,13 @@
 !/data/v5/v4_keep.npz
 !/data/v5/weights.npz
 !/data/v5/sha256.json
+
+# Waist experiments: keep only source, review template and fixed input manifests.
+!/outputs/v4_waist/
+/outputs/v4_waist/*
+!/outputs/v4_waist/*.py
+!/outputs/v4_waist/restart_ui_test.cjs
+!/outputs/v4_waist/restart_view.html
+!/outputs/v4_waist/README.md
+!/outputs/v4_waist/kpop_plan.json
+!/outputs/v4_waist/quarantine.csv

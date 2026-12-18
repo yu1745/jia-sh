@@ -17,7 +17,7 @@ def pack(t,n):
         base=v.mul(base,r)
     cols=[np.zeros((n,10)),pos,v.mul(base,q(v.LOW)),v.mul(base,q(v.HIGH)),q(v.CHEST),q('首'),q('頭')]
     for s in '左右':
-        cols.extend([q(s+'肩'),v.mul(q(s+'腕'),q(s+'腕捩')),v.mul(q(s+'ひじ'),q(s+'手捩')),q(s+'手首'),q(s+'足'),*get(s+'足IK')])
+        cols.extend([q(s+'肩'),v.mul(q(s+'腕'),q(s+'腕捩')),v.mul(q(s+'ひじ'),q(s+'手捩')),q(s+'手首'),q(s+'足'),*v.world_foot_ik(get,s)])
     return np.column_stack(cols).astype('<f4')
 
 def main():

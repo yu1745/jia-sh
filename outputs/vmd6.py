@@ -5,7 +5,7 @@ import numpy as np
 
 ROOT = ('全ての親','センター','グルーブ','腰')
 LOW, HIGH, CHEST = '下半身','上半身','上半身2'
-NAMES = ROOT + (LOW,HIGH,CHEST)
+NAMES = ROOT + (LOW,HIGH,CHEST,'左足IK親','右足IK親')
 KEY = struct.Struct('<15sI7f64s')
 
 def read(data):
@@ -188,3 +188,19 @@ if __name__=='__main__':
             print('ERROR',path,exc)
             errors+=1
     raise SystemExit(int(errors>0))
+
+
+def world_foot_ik(get, side, bind=None):
+    '''Foot IK is a sibling of the centre chain under the global parent.
+    Input and result in VMD units. Bind is the ankle pivot in VMD coordinates.
+    Legacy packed clips have no rig ID, so use the canonical Rocketbox pivot.
+    '''
+    if bind is None:
+        bind = np.array([.118 if side=='左' else -.118, .10, .063])/.105
+    t, q = get(ROOT[0])
+    offset, parent = get(side+'足IK親')
+    p, r = get(side+'足IK')
+    # The optional IK parent pivots on the floor under its ankle.
+    arm = np.array([0., bind[1], 0.])
+    local = offset + rotate(parent, p+arm) - arm
+    return t + rotate(q, local+bind) - bind, mul(q, mul(parent, r))

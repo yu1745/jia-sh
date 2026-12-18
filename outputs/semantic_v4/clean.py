@@ -7,6 +7,16 @@ from isolation import score,cfg,names,K,mix,s
 def longest(v):
     edge=np.flatnonzero(np.diff(np.r_[False,v,False].astype(int)))
     return int(np.max(edge[1::2]-edge[::2],initial=0))
+def support_distance(j):
+ hip=j[:,11:13].mean(1);feet=j[:,15:17]
+ # Proxy for support, not a simulator. 3D horizontal distance to ankle segment.
+ mass=.50*hip+.30*j[:,5:7].mean(1)+.10*j[:,0]+.10*j[:,13:15].mean(1)
+ d=(feet[:,1]-feet[:,0])[:,[0,2]]
+ vec=(mass-feet[:,0])[:,[0,2]]
+ proj=(vec*d).sum(1)/(d*d).sum(1).clip(.0001)
+ dist=np.linalg.norm(vec-d*proj.clip(0,1)[:,None],axis=1)
+ return dist
+
 def checks(j,c):
     # All lengths below refer to the current Rocketbox world scale. Feet are ankle joints.
     f=j[:,15:,1].min(1);k=j[:,13:15,1]
@@ -32,7 +42,11 @@ def checks(j,c):
     if ((u<4)|(u>220)|(v<0)|(v>384)|(d<=0)).any():flags.append('outside')
     if move[:,13:15].max()>.42 or move.max()>.58:flags.append('jump_cut')
     if idle>=90 or (move.max(1)<.005).mean()>.78:flags.append('idle')
-    return dict(flags=flags,ground=ground,seated=seated,airborne=off,unsupported=unsupported,projected=round(projected,4),
+    # Reject repeated large excursions. Borderline clips need visual review
+    # because momentum can carry a dancer beyond the support base.
+    gap=support_distance(j)
+    if not np.isfinite(gap).all() or (gap>.35).sum()>=10:flags.append('support_gap')
+    return dict(flags=flags,support_peak=float(gap.max()),review_support=bool(gap.max()>.30),ground=ground,seated=seated,airborne=off,unsupported=unsupported,projected=round(projected,4),
                 max_knee_step=round(float(move[:,13:15].max()),4),idle=idle)
 def row(i):
     c=jobs[i]

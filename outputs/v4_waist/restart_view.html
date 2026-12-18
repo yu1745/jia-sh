@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>扭胯 · 逐帧复核</title>
+<style>
+*{box-sizing:border-box}body{background:#101718;color:#eaf4f1;font:15px system-ui,"Microsoft YaHei";margin:0}main{max-width:980px;margin:auto;padding:20px}header,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font-size:23px;margin:0}header{padding-bottom:18px;border-bottom:1px solid #354442}.meta,.number{font:13px Consolas,monospace;letter-spacing:1px;color:#90b8af}button,select{background:#223130;color:#eaf4f1;border-radius:6px;border:1px solid #425451;padding:9px 13px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:#5bd7b5}button.active,#play{background:#8ee4cb;color:#102220;border-color:transparent}.work{display:grid;grid-template-columns:min(41%,40vh) 1fr;gap:28px;padding-top:22px}.stage{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:7/12;align-self:start}video{display:block;width:100%;height:100%;cursor:pointer}.hud{background:linear-gradient(transparent,#051111ed 40%);position:absolute;bottom:0;padding:24px 12px 12px;width:100%;font-size:13px;pointer-events:none}.meter{display:flex;align-items:center;gap:8px;margin-top:5px}.well{flex:1;background:#ffffff25;height:6px;position:relative}.well i{position:absolute;height:100%}.meter b{font:14px Consolas}.tag{width:3em}.col{min-width:0}#list{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 16px}#list button{font:14px Consolas;padding:9px 2px}.heading{font-weight:600;letter-spacing:.5px}.row{margin:12px 0}#model{max-width:100%;width:100%}canvas{width:100%;height:184px;display:block;touch-action:none;cursor:crosshair;background:#182322;border-radius:8px}.controls{justify-content:flex-start}.controls select{margin-left:auto}input{width:100%;accent-color:#8ee4cb;margin:14px 0;cursor:pointer}p{color:#abc2bd;line-height:1.75;font-size:13px}.ref{color:#74f1cb}.pred{color:#ffb573}small{color:#94b1ac;font-size:12px}#current{font:14px Consolas;color:#b8d2cc}button:disabled{opacity:.4;cursor:default}
+@media(max-width:700px){.work{display:block;padding-top:12px}.stage{max-height:52vh;margin:0 auto 15px}.meta{display:none}main{padding:14px}h1{font-size:20px}canvas{height:150px}.controls{gap:4px}button,select{font-size:13px;padding:8px}#list{margin-bottom:10px}.col{display:flex;flex-direction:column}.transport{order:-2}#current{display:block}}
+</style>
+<main><header><h1>扭胯 · 逐帧复核</h1><span class="meta">V-JEPA 2.1 / ViT-B · 30 FPS · TEST</span><div><button id="amp" class="active">持续幅度</button> <button id="sgn">瞬时方向</button></div></header>
+<div class="work"><div class="stage"><video id="vid" muted loop playsinline preload="auto"></video><div class="hud">
+<div class="meter ref"><span class="tag">标签</span><div class="well"><i id="refbar"></i></div><b id="a"></b></div>
+<div class="meter pred"><span class="tag">预测</span><div class="well"><i id="pbar"></i></div><b id="b"></b></div>
+</div></div><section class="col"><div class="row"><span class="heading">未参与训练的动作</span><small>VMD 编号</small></div><div id="list"></div>
+<div class="row"><label for="look">同一动作切换外观</label><select id="look"><option value="0">混合服装</option><option value="1">人体 02</option><option value="2">人体 04</option></select></div>
+<div class="row"><label for="model">预测模型</label><select id="model"></select></div>
+<div class="row"><span><span class="ref">━ 标签</span>　<span class="pred">━ 预测</span></span><span id="current"></span></div>
+<canvas id="chart" aria-label="点击或拖拽曲线定位帧"></canvas>
+<div class="transport"><input id="seek" type="range" min="0" max="239" step="1" value="0" aria-label="定位到帧"><div class="controls"><button id="play">播放</button><button id="prev">上一帧</button><button id="next">下一帧</button><select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select></div></div>
+<p id="note"></p><small>每段 8 秒。前三段按强帧数选取，随后随机抽三段有强帧和两段无强帧的动作。标签由三维骨骼规则生成。空格播放，左右键逐帧查看。</small></section></div></main>
+<script>
+const data=/*DATA*/null,$=id=>document.getElementById(id),v=$('vid'),m=$('model'),c=$('chart'),ctx=c.getContext('2d'),names=Object.keys(data[0].pred);
+let clip=data[0],signed=false,last=-1,old='';
+for(let key of names)m.add(new Option(key,key));m.value=names.find(x=>x.includes('选中'))||names[0];
+let slot=0;
+const count=data.length/3;
+function select(i,f=0){v.pause();slot=i;clip=data[i+count*Number($('look').value)];v.src='data:video/mp4;base64,'+clip.v;v.currentTime=(f+.1)/30;v.playbackRate=Number($('speed').value);[...$('list').children].forEach((el,k)=>el.classList.toggle('active',i===k));last=-1;draw(f)}
+$('look').onchange=()=>select(slot,last);
+data.slice(0,count).forEach((s,i)=>{let b=document.createElement('button');b.textContent=s.id;b.onclick=()=>select(i);$('list').appendChild(b)});
+function mode(s){if(s===signed)return;signed=s;if(s){old=m.value;m.add(new Option('方向读出','phase'));m.value='phase'}else{m.remove(m.length-1);m.value=old}m.disabled=s;$('amp').classList.toggle('active',!s);$('sgn').classList.toggle('active',s);update(true)}
+$('sgn').disabled=!clip.dir;$('amp').onclick=()=>mode(false);$('sgn').onclick=()=>mode(true);
+function meter(id,b,z,color){$(id).textContent=(signed&&z>=0?'+':'')+z.toFixed(2);let bar=$(b);bar.style.background=color;bar.style.left=(signed?50+50*Math.min(z,0):0)+'%';bar.style.width=(Math.abs(z)*(signed?50:100))+'%'}
+function draw(f){last=f;const ref=signed?clip.sign:clip.goal,p=signed?clip.dir:clip.pred[m.value];$('current').textContent=(f/30).toFixed(2)+' s  /  '+f+' f';$('seek').value=f;
+meter('a','refbar',ref[f],'#74f1cb');meter('b','pbar',p[f],'#ffb573');
+const w=c.clientWidth,h=c.clientHeight;c.width=w*2;c.height=h*2;ctx.scale(2,2);
+const X=i=>36+(w-49)*i/239,Y=z=>12+(h-38)*(1-z)/(signed?2:1);
+ctx.font='11px Consolas';ctx.fillStyle='#b9cec9';for(const z of signed?[-1,0,1]:[0,.35,1]){ctx.fillText(z,5,Y(z)+4);ctx.strokeStyle=z==.35?'#8a8067':'#3b4c49';ctx.beginPath();ctx.moveTo(X(0),Y(z));ctx.lineTo(X(239),Y(z));ctx.stroke()}
+for(let i=0;i<5;i++)ctx.fillText(i*2+'s',X(i*59.75)-6,h-6);
+const show=clip.compareLooks&&!signed;
+if(show){
+ const scores=[0,1,2].map(j=>data[slot+j*count].pred[m.value]);
+ const mean=arr=>arr.reduce((s,n)=>s+n,0)/arr.length;
+ const means=scores.map(mean);
+ ctx.save();ctx.setLineDash([4,3]);ctx.lineWidth=1.5;
+ scores.forEach((a,j)=>{if(j===Number($('look').value))return;ctx.beginPath();a.forEach((z,i)=>ctx.lineTo(X(i),Y(z)));ctx.strokeStyle='#c1cdeeaa';ctx.stroke()});ctx.restore();
+ $('note').textContent='虚线为另两种外观。整段均值　标签 '+mean(ref).toFixed(3)+'　'+means.map((x,j)=>['混合','02','04'][j]+' '+x.toFixed(3)).join('　')+'　极差 '+(Math.max(...means)-Math.min(...means)).toFixed(3);
+}
+for(const [y,col] of [[ref,'#74f1cb'],[p,'#ffb573']]){ctx.beginPath();y.forEach((z,i)=>ctx.lineTo(X(i),Y(z)));ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(X(f),Y(y[f]),4,0,Math.PI*2);ctx.fillStyle=col;ctx.fill()}
+ctx.strokeStyle='#e7efed99';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(f),6);ctx.lineTo(X(f),h-22);ctx.stroke();
+if(!show)$('note').textContent=signed?'显示双输出模型的瞬时有符号偏转，正负表示相反方向，零为局部中位。':'青线为往返幅度，橙线为三个种子的平均预测。横线 0.35 为强帧阈值。'}
+function frame(){return Math.max(0,Math.min(239,Math.floor(v.currentTime*30+.0001)))}function update(force){const f=frame();if(force||f!==last)draw(f)}
+function jump(i){v.pause();i=Math.max(0,Math.min(239,Math.round(i)));v.currentTime=(i+.1)/30;draw(i)}
+function toggle(){v.paused?v.play():v.pause()}$('play').onclick=v.onclick=toggle;v.onplay=()=>$('play').textContent='暂停';v.onpause=()=>$('play').textContent='播放';v.onloadedmetadata=()=>{v.playbackRate=Number($('speed').value);update(true)};$('speed').onchange=e=>v.playbackRate=Number(e.target.value);$('next').onclick=()=>jump(frame()+1);$('prev').onclick=()=>jump(frame()-1);$('seek').oninput=e=>jump(+e.target.value);m.onchange=()=>update(true);
+function at(e){jump((e.clientX-c.getBoundingClientRect().left-36)*239/(c.clientWidth-49))}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);at(e)};c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))at(e)};
+window.onkeydown=e=>{if(['BUTTON','SELECT','INPUT'].includes(e.target.tagName))return;if(['ArrowRight','ArrowLeft',' '].includes(e.key)){e.preventDefault();e.key===' '?toggle():jump(frame()+(e.key==='ArrowRight'?1:-1))}};
+window.onresize=()=>update(true);function tick(){if(!v.paused)update(false);requestAnimationFrame(tick)}select(0);tick()
+</script></html>
