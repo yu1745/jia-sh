@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>骨盆侧倾 · 数据规模实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#12273a;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:#f6f8fa}main{max-width:1070px;margin:auto;padding:28px 18px 64px}header{padding:10px 0 18px}h1{font-size:clamp(23px,4vw,36px);line-height:1.3;margin:10px 0}h2{font-size:20px;margin:0 0 12px}p{margin:9px 0;color:#536578}section{border:1px solid #dfe6ea;background:white;border-radius:13px;padding:clamp(12px,2.4vw,24px);margin-bottom:20px}a{color:#006e65;text-underline-offset:3px}nav, .tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{gap:20px}small{font-size:13px;color:#567}strong{color:#006d59}select,button{color:#163a52;background:white;padding:7px 10px;border:1px solid #c9d6e0;border-radius:7px;font:inherit;cursor:pointer}button:hover{background:#edf4fa}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:10px;text-align:right;border-bottom:1px solid #e6ecf1}th,td:first-child{text-align:left}th:not(:first-child){text-align:right}th{font-size:13px;color:#63788a}tr:last-child td{border-bottom:0}td.win{color:#00725b;font-weight:700;background:#e8f7f1}img,svg{display:block;width:100%;height:auto}.movie{background:#10141a;color:#fff}.movie select,.movie button{color:#fff;background:#202936;border-color:#404c60}.movie p,.movie a{color:#d2dde9}video{display:block;width:100%;height:min(78vh,810px);margin:14px auto;object-fit:contain;background:#0c1015}.legend{display:flex;gap:16px;flex-wrap:wrap;margin:15px 0 4px;font-weight:600}.legend label{cursor:pointer}input{accent-color:currentColor}#times{gap:7px}#times button{padding:4px 10px}.note{font-size:13px}#dif{background:#f1f7f8;padding:12px;border-radius:7px}details{margin-top:12px}summary{cursor:pointer;font-weight:600}li{margin:5px 0}.title{font-weight:600;font-size:13px;color:#04715f;letter-spacing:1px}
+</style>
+<main>
+<header><div class="title">GRIDROLL　/　8 秒全注意力　/　V-JEPA ViT-B 冻结</div><h1>动作组合增加后，侧倾识别改善了多少？</h1>
+<nav><a href="#transfer">基元生成</a><a href="#scores">测试误差</a><a href="#trace">逐帧对照</a><a href="#films">真人复核</a><a href="#training">训练过程</a><a href="#audit">抽样自审</a></nav></header>
+<section id="transfer"><h2>从固定组合到持续生成</h2>
+<p>脚步、左臂、右臂和 9 条身体控制轨道分别编排。每段先求逆运动学，再根据触地、平衡和穿模等检查决定是否接受。视频是固定机位渲染。</p>
+<nav><a href="../primitives/examples/2635_0.mp4">连续 24 秒 ①</a><a href="../primitives/examples/2635_1.mp4">连续 24 秒 ②</a><a href="../primitives/audit.mp4">随机 10 组</a><a href="../primitives/train_audit.jpg">追加训练抽审</a><a href="../primitives/examples/2635_0.json">动作谱示例</a></nav>
+<div class="scroll"><table id="adapt"></table></div><p id="transferNote"></p>
+<p class="note">扩展实验以十倍数据的模型为起点，再训练 450 步。对照组继续抽原数据，实验组每批替换 40% 为新基元组合。移除一组完全中立的重复配对后，新增 191 对。独立测试含 64 对，使用不同种子和未见人体。两组模型在同一步数评估。</p></section>
+<section id="scores"><div class="tools"><h2>测试结果</h2><select id="group" aria-label="测试分组"><option value="unseen">新增组合 · 未见人体</option><option value="seen">新增组合 · 已见人体</option><option value="legacy">原测试集 · 未见人体</option></select></div>
+<p id="scope"></p><div class="scroll"><table id="main"></table></div>
+<p class="note">角度误差越低越好。方向只统计真实侧倾绝对值 ≥ 5° 的帧。幅度为预测对真值的过原点拟合斜率，100% 表示没有整体缩放。中立误报指真实绝对值 ≤ 1° 时预测绝对值 ≥ 5°。</p>
+<p id="dif"></p>
+<details open><summary>按动作和取景查看绝对误差</summary><div class="scroll"><table id="detail"></table></div>
+<small>正面为绝对朝向小于 60°，侧面为 60° 到 120°，背面为 120° 及以上。大角度为真实侧倾绝对值 ≥ 12°。</small></details>
+<details><summary>实验对比及区间</summary><div class="scroll"><table id="ci"></table></div><p class="note">正数表示后者误差更低。按基础动作对进行 10,000 次配对自助抽样，区间只反映当前测试动作样本的不确定性。每个种子按原验证集最低 MAE 选权重，报表展示三个种子输出平均后的误差。</p></details></section>
+<section id="trace"><h2>逐帧侧倾角</h2>
+<p><label><input id="cross" type="checkbox"> 查看新基元系统的 64 组留出动作与追加训练结果</label></p>
+<div class="tools"><select id="seq" aria-label="选择动作"></select><button id="next">下一组</button><button id="reverse">切换相反方向</button><a href="#scores" id="current"></a></div>
+<div class="legend" id="legend"></div>
+<svg id="plot" viewBox="0 0 920 288" role="img" aria-label="八秒真值和预测曲线"></svg>
+<p id="err"></p>
+<p class="note">正值表示舞者自身左髋更高。曲线覆盖 240 帧。切换反向样本时人物、机位、服装、背景保持一致。可在上方切换整个测试分组。</p></section>
+<section id="films" class="movie"><h2>真人视频复核</h2>
+<p class="tools"><select id="version" aria-label="比较模型"><option value="real_dance">最新舞蹈版 vs 上一版 F</option><option value="real_mix">混入基元 vs 同步数续训</option><option value="real">十倍数据 vs 原版</option></select><a id="all" href="../knee/real_review.html">查看全部动作</a></p>
+<div class="tools"><select id="clip" aria-label="视频"><option value="korean">韩舞 · 正背面</option><option value="black">黑裙 · 腿部遮挡</option><option value="real">视觉</option><option value="portrait">RED · 中心竖裁</option><option value="full1">全身 ①</option><option value="full2">全身 ②</option></select>
+<select id="speed" aria-label="倍速"><option value="1">1 ×</option><option value=".5">0.5 ×</option><option value=".25">0.25 ×</option></select><a id="open">直接打开 MP4</a></div>
+<video id="video" controls playsinline preload="metadata"></video>
+<div class="tools" id="times"></div>
+<p><span id="what"></span>线条表示人体局部角度，背面观察左右相反。真人没有逐帧角度真值，仅供目视复核。</p></section>
+<section id="training"><h2>训练过程</h2><img src="curves.png" alt="侧倾验证误差和训练样本误差曲线"><div class="scroll"><table id="steps"></table></div>
+<p class="note">训练曲线为三个种子各自误差的均值。相同预算指相同优化步数上限，按每 75 步验证一次选取检查点。原版 A 使用保留权重。训练共用 8 秒窗口、4 抽 1、30 个时序位置和相同训练目标。10 倍两行来自同一轮训练的不同截止点。</p></section>
+<section id="audit"><h2>生成与抽样复核</h2>
+<p>保留原来的 112 对，新增 1,008 对训练样本。同一组动作生成相反角度的两段。每组为 8 秒，2,240 个训练窗口共 4 小时 58 分 40 秒。另有 48 组独立测试，分别使用训练见过和没见过的人体各渲染一次。</p>
+<nav><a href="steps/samples.jpg">步伐与转身</a><a href="squat/audit.jpg">深浅蹲与弹动</a><a href="arms/sample.jpg">肩胯分离与手部遮挡</a><a href="audit.jpg">相反方向配对</a><a href="metrics.json">原始指标</a></nav>
+<p class="note">动作族来自相同生成器，测试更换了动作参数和随机种子，不能据此推断真人误差。新增窗口更改了动作分布，数据量与组合多样性的效应尚未分离。</p></section>
+</main>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), tags=Object.keys(data.names);
+const colors={y:'#12273a',A:'#647487',B:'#7854b9',C:'#1777c1',D:'#008568',E:'#95542b',F:'#c13163'},labels={y:'骨骼真值',A:'原版',B:'延长',C:'5 倍',D:'10 倍',E:'续训对照',F:'混入基元'};
+const tag=t=>data.names[t].split(' · ')[0]+' / '+data.budgets[t]+' 步';
+const table=(id,head,rows)=>$(id).innerHTML='<thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td'+(String(v).startsWith('*')?' class="win"':'')+'>'+String(v).replace(/^\*/,'')+'</td>').join('')+'</tr>').join('')+'</tbody>';
+let sign=0;
+function view(){
+ const key=$('group').value, base=key==='legacy', scores=data.metrics[key], ci=data.ci[key];
+ $('scope').textContent=base?'16 组原始配对动作 · 32 个窗口 · 两个未见人体':'三类动作各 16 组 · 96 个窗口 · 与另一人体分组共享动作、机位和裁切';
+ function score(t,k){
+  let a=scores[t][k],best=Math.min(...tags.map(z=>scores[z][k]));
+  return (a===best?'*':'')+a.toFixed(2)+'°'
+ }
+ table('main',['模型 / 预算','训练窗口','平均误差','方向正确率','幅度恢复','中立误报'],tags.map(t=>[tag(t),data.names[t].split(' · ')[1],score(t,'mae'),scores[t].direction.toFixed(1)+'%',(scores[t].gain*100).toFixed(1)+'%',scores[t].neutral_fp.toFixed(1)+'%']));
+ const diff=100*(1-scores.D.mae/scores.A.mae);
+ $('dif').textContent='10 倍数据、6,000 步相对原版的平均误差'+(diff>0?'降低':'增加')+Math.abs(diff).toFixed(1)+'%。';
+ const fields={...base?{}:{steps:'步伐',squat:'蹲起',arms:'手臂'},front:'正面',side:'侧面',back:'背面',crop:'裁腿',full:'全身',strong:'大角度'};
+ table('detail',['模型 / 预算',...Object.values(fields)],tags.map(t=>[tag(t),...Object.keys(fields).map(k=>score(t,k))]));
+ table('ci',['对比','误差减少','95% 区间'],['A-B','B-C','C-D_best3000','D_best3000-D','A-D'].map(k=>[k.split('-').map(tag).join(' → '),ci[k][0].toFixed(2)+'°',ci[k].slice(1).map(a=>a.toFixed(2)+'°').join(' 至 ')]));
+ const prior=Number($('seq').value)||0,cross=$('cross').checked;
+ const count=cross?64:base?16:48;
+ for (const k of 'EF')$('line'+k).parentNode.hidden=!cross;
+ $('seq').replaceChildren(...Array.from({length:count},(_,i)=>new Option(cross?'基元组合 '+i:base?'原动作 '+(i+1):['步伐','蹲起','手臂'][i%3]+' · '+(336+Math.floor(i/3)),i)));
+ $('seq').value=Math.min(prior,count-1); draw();
+}
+function draw(){
+ const key=$('cross').checked?'stream':$('group').value,i=2*Number($('seq').value)+sign,s=data.series[key];
+ $('current').textContent=(key==='stream'?'基元 · 未见人体':$('group').selectedOptions[0].text)+' · '+(sign?'反向':'原向');
+ let html='';
+ for(let t=0;t<=8;t++)html+='<text x="'+(52+t*106)+'" y="278" text-anchor="middle">'+t+' s</text>';
+ for(let a=-20;a<=20;a+=10)html+='<text x="42" y="'+(137-a*5)+'" text-anchor="end">'+a+'°</text><path d="M52 '+(132-a*5)+'h848" stroke="'+(a?'#e1e9ee':'#a7bac8')+'"/>';
+ const models=Object.keys(s).filter(k=>k!=='y');
+ for(const k of [...models,'y']){
+  if(!$('line'+k).checked)continue;
+  const pts=s[k][i].map((a,t)=>(52+848*t/240).toFixed(2)+','+(132-a*5).toFixed(2)).join(' ');
+  html+='<polyline fill="none" stroke="'+colors[k]+'" stroke-width="'+(k==='D'?3:2)+'" '+(k==='y'?'stroke-dasharray="6 3"':'')+' points="'+pts+'"/>';
+ }
+ $('plot').innerHTML=html;
+ $('err').textContent='本段平均误差　'+models.map(k=>labels[k]+' '+(s[k][i].reduce((r,a,j)=>r+Math.abs(a-s.y[i][j]),0)/240).toFixed(2)+'°').join('　');
+}
+for(const k in labels){
+ const span=document.createElement('label');span.style.color=colors[k];span.innerHTML='<input id="line'+k+'" type="checkbox" '+('yAD'.includes(k)?'checked':'')+'>'+labels[k];$('legend').append(span);$('line'+k).onchange=draw;
+}
+$('lineF').checked=true;$('cross').disabled=!data.transfer;$('cross').onchange=view;
+$('group').onchange=()=>{$('cross').checked=false;view()};$('seq').onchange=draw;$('reverse').onclick=()=>{sign=1-sign;draw()};$('next').onclick=()=>{const el=$('seq');el.selectedIndex=(el.selectedIndex+1)%el.options.length;draw()};
+table('steps',['模型 / 预算','种子 11 最佳步','种子 23 最佳步','种子 37 最佳步'],tags.map(t=>[tag(t),...data.chosen[t]]));
+if(data.transfer){
+ const t=data.transfer;
+ table('adapt',['方案','原测试 MAE','组合 MAE','基元 MAE','基元方向','基元幅度','中立误报'],Object.entries({A:'原版',C:'5 倍',D:'10 倍',E:'10 倍续训',F:'10 倍混入基元'}).map(([k,label])=>{
+  const m=t.stream.metrics[k];
+  return [label,...['legacy','combinations','stream'].map(g=>t[g].metrics[k].mae.toFixed(2)+'°'),m.direction.toFixed(1)+'%',(m.gain*100).toFixed(1)+'%',m.neutral_fp.toFixed(1)+'%'];
+ }));
+ const [d,l,h]=t.stream['E-F'];
+ $('transferNote').textContent='同样追加 450 步，混入新基元后的基元测试误差'+(d>0?'降低':'增加')+Math.abs(d).toFixed(2)+'°。误差减少量的 95% 配对区间为 '+l.toFixed(2)+'° 至 '+h.toFixed(2)+'°。';
+}
+view();
+const video=$('video'), stops={korean:[0,6,11,13,16,20,25,30],black:[0,45,90,135,180,225,270],real:[0,2,12.8,17.57,40,90,150],portrait:[0,26,29.3,32,55,90],full1:[0,15,30,45,60,75],full2:[0,15,20,21,30,45,60,75]};
+function load(t=0,resume=false){
+ const k=$('clip').value,v=$('version').value;
+ $('what').textContent=v==='real_dance'?'黄实线为加入 4,096 个舞蹈窗口后训练 1,024 步的预测，白虚线为上一版 F。':v==='real_mix'?'黄实线为混入基元，白虚线为同样追加 450 步的续训对照。':'黄实线为 10 倍训练集的 6,000 步实验，白虚线为原版 600 步。';
+ $('all').href='../knee/real_review.html?clip='+k;
+ video.ontimeupdate=()=>$('all').href='../knee/real_review.html?clip='+k+'&t='+video.currentTime.toFixed(3);
+ video.src=v+'/'+k+'.mp4';$('open').href=video.src;video.onloadedmetadata=()=>{video.playbackRate=Number($('speed').value);if(t)video.currentTime=t;if(resume)video.play().catch(()=>{})};
+ $('times').replaceChildren(...stops[k].map(t=>{const b=document.createElement('button');b.textContent=t+' s';b.onclick=()=>{video.pause();video.currentTime=t};return b}));
+}
+$('clip').onchange=()=>load();$('version').onchange=()=>load(video.currentTime,!video.paused);$('speed').onchange=()=>video.playbackRate=Number($('speed').value);load();
+</script></html>

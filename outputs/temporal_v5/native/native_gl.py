@@ -84,7 +84,9 @@ class Renderer:
         self.cache[key]=rig,items
         return rig,items
 
-    def render(self,c,*,data=None):
+    def render(self,c,*,data=None,stride=1):
+        if not isinstance(stride,int) or stride<=0 or 240%stride:raise ValueError('Stride must divide 240')
+        count=240//stride
         if c.get('cut') is not None or c.get('shift') is not None:raise ValueError('Only full-frame recipes are supported')
         t=clock()
         key=c['wear'];rig,items=self.load(key)
@@ -93,7 +95,7 @@ class Renderer:
         if self.indoor:data,_=align_targets(rig,data)
         mat=rig.matrices(data)
         if self.indoor:
-            self.indoor.setup(c,rig,mat,data)
+            self.indoor.setup(c,rig,mat,data,stride=stride)
         else:
             im=cv2.imread(str(WORK/f"rgb/portrait{int(c['bgseed'])}_bg.png"))
             if im is None:raise FileNotFoundError(c['bgseed'])
@@ -105,7 +107,7 @@ class Renderer:
             self.bg.write(im);self.bg.build_mipmaps()
         t1=clock()
         g=self.g;p=self.program
-        self.bones.write(mat)
+        self.bones.write(np.ascontiguousarray(mat[::stride]))
         self.bones.bind_to_storage_buffer(0)
         eye,vp=camera(c)
         p['vp'].write(vp);p['eye'].value=eye
@@ -118,7 +120,7 @@ class Renderer:
         p['keyDir'].value=tuple(unit(np.array([x,6,z])))
         p['fillDir'].value=tuple(unit(np.array([-x,2,-z])))
         if self.indoor:
-            self.indoor.draw(self.ms,p,items)
+            self.indoor.draw(self.ms,p,items,count=count)
         else:
             self.ms.use();self.ms.depth_mask=True;self.ms.clear()
             g.enable_only(0);self.bg.use(0);self.bgvao.render(vertices=3)
@@ -129,18 +131,18 @@ class Renderer:
             if alpha:
                 g.enable(gl.BLEND);g.enable(gl.CULL_FACE);self.ms.depth_mask=False
                 for side in ('front','back'):
-                    g.cull_face=side;vao.render(instances=240)
+                    g.cull_face=side;vao.render(instances=count)
                 self.ms.depth_mask=True;g.enable_only(gl.DEPTH_TEST)
-            else:vao.render(instances=240)
+            else:vao.render(instances=count)
         g.copy_framebuffer(self.fb,self.ms)
         self.atlas.use(0)
         self.pixels.bind_to_storage_buffer(1)
-        self.pack.run(7,48,240)
+        self.pack.run(7,48,count)
         g.memory_barrier()
         t2=clock()
-        out=np.empty((240,384,224,3),dtype='u1')
-        g.copy_buffer(self.staging,self.pixels)
-        self.staging.read_into(out)
+        out=np.empty((count,384,224,3),dtype='u1')
+        g.copy_buffer(self.staging,self.pixels,size=out.nbytes)
+        self.staging.read_into(out,size=out.nbytes)
         self.times=np.array([t1-t,t2-t1,clock()-t2])*1000
         return out
 

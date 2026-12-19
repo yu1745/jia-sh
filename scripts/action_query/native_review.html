@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真人回放 · 五项独立预测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e131c;color:#dae3ee;font:14px system-ui;text-align:center}
+nav,footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:10px auto}
+select,button,a{color:inherit;background:#233146;border:1px solid #35445a;border-radius:7px;padding:6px 10px;font:inherit;cursor:pointer;text-decoration:none}
+button:hover,a:hover{background:#334763}
+body{min-height:100vh;font-variant-numeric:tabular-nums}
+nav,footer{max-width:1020px;padding:0 10px}
+video{display:block;max-width:100%;width:auto;height:max(320px,calc(100dvh - 176px));margin:auto;object-fit:contain;background:#080b11}
+.legend{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;margin:6px auto 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span:before{content:'';width:23px;border-top:3px solid #ffe36a}
+.legend span+span:before{border-top:2px dashed #fff}
+#hip79{background:#113842;color:#7be7fa;border-color:#228597}
+#peak{color:#ffe36a;background:#342e20;border-color:#706036}
+footer{gap:5px}footer button{padding:5px 8px}
+#info{padding-inline:10px}#links a{background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:0 6px}
+@media(max-width:720px){#info{font-size:12px}nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}nav>*{min-width:0;width:100%;padding:6px 5px}video{height:min(162vw,calc(100dvh - 240px));min-height:270px}.legend{gap:10px}footer button{font-size:13px}}
+video.wide:not(:fullscreen){width:min(100%,max(480px,calc((100dvh - 186px) * 1.775)));aspect-ratio:852 / 480;height:auto;min-height:0}
+video:fullscreen{height:100%;width:100%}p{color:#acbdcf;margin:6px 0;font-size:13px}b{color:#58f1cd}
+</style>
+<nav>
+<select id="src" aria-label="视频">
+<option value="korean">韩舞 · 正背面</option><option value="black">黑裙 · 腿部遮挡</option><option value="real">视觉</option>
+<option value="full1">全身 ① · 03:30–05:00</option><option value="full2">全身 ② · 07:35–09:00</option>
+<option value="portrait">RED · 中心竖裁</option>
+</select>
+<select id="mode" aria-label="显示内容">
+<option value="native_grid5">新版 · 五项独立预测</option>
+<option value="native_focus" hidden disabled>黑裙实验 · 固定竖裁</option>
+<option value="native_dance">上一版 · 全部动作</option>
+<option value="real_dance">舞蹈版 · 仅看侧倾</option>
+<option value="native_roll8">旧版 · 8 秒模型</option>
+</select>
+<select id="rate" aria-label="倍速"><option value="1">1 ×</option><option value=".5">0.5 ×</option><option value=".25">0.25 ×</option></select>
+<a id="file">打开 MP4</a>
+</nav>
+<div class="legend"><span id="current">新版 · 8 秒全注意力</span><span id="baseline">上一版</span></div>
+<video controls playsinline preload="auto" aria-label="真人动作回放"></video>
+<footer></footer>
+<p id="info"></p>
+<p id="links"><a href="../grid5/report.html">五项测试结果</a><a href="../roll_scale/report.html#films">侧倾实验</a><a href="../dance/index.html">舞蹈动作库</a><a id="originalBlack" hidden href="native/black.mp4">黑裙早期回放</a></p>
+<script>
+const v=document.querySelector('video'),s=document.querySelector('#src'),speed=document.querySelector('#rate'),jump=document.querySelector('footer');
+const mode=document.querySelector('#mode'), archive=/*PEAKS*/{},gridPeaks=/*GRIDPEAKS*/{};
+function peakSet(){return gridPeaks[mode.value]||archive}
+const stops={korean:[0,6.13,11,13,16,20,22,25,30],real:[0,2,12.8,13,17.57,40.4,90,150],full1:[0,15,30,45,60,75],full2:[0,15,19.98,20.32,21,30,45,60,75],black:[0,45,76,78,79,80,81,90,135,180,225,270]};
+function load(t=0,resume=false){
+ const k=s.value,legacy=mode.value==='native_roll8',only=mode.value==='real_dance';
+ const zoom=mode.querySelector('[value=native_focus]');
+ zoom.hidden=zoom.disabled=k!=='black';
+ if(zoom.disabled&&mode.value==='native_focus')mode.value='native_grid5';
+ const focus=mode.value==='native_focus',latest=mode.value==='native_grid5'||focus,peaks=peakSet();
+ v.classList.toggle('wide',k==='black');
+ document.querySelector('#originalBlack').hidden=k!=='black';
+ document.querySelector('#baseline').textContent=focus?'灰字 · 新模型原取景':latest?'灰字 · 上一版':'上一版 F';
+ document.querySelector('#current').textContent=focus?'彩色 · 固定竖裁输入':latest?'彩色 · 五项独立预测':legacy?'原版 8 秒侧倾':'舞蹈版 · 4,096 个新窗口';
+ document.querySelector('#baseline').hidden=legacy;
+ document.querySelector('#baseline').style.display=legacy?'none':'inline-flex';
+ document.querySelector('#info').textContent=latest?
+  (focus?'仅改变模型输入取景，回放保留原画面。偏航在约 79 秒处有误判。':'8 秒全注意力 · 每 4 帧取 1 帧。')+
+  '俯仰正值表示骨盆前倾，负值表示后倾。黄线表示侧倾，白虚线供对照。真人无角度真值。':legacy?'灰字对照 20 帧旧版。偏航、俯仰沿用 V4。':
+  '正值表示舞者左髋较高。'+(only?'两条线均为预测。真人视频没有角度真值。':'本轮只更新侧倾。下蹲、摆臂、偏航和俯仰沿用之前的结果。');
+ v.onloadedmetadata=()=>{if(t)v.currentTime=Math.min(t,v.duration);v.playbackRate=Number(speed.value);if(resume)v.play().catch(()=>{})};
+ v.src=(only?'../roll_scale/real_dance':mode.value)+'/'+k+'.mp4';document.querySelector('#file').href=v.src;
+ jump.replaceChildren();
+ function add(name,fn){const b=document.createElement('button');b.textContent=name;b.onclick=fn;jump.append(b);return b}
+ if(!legacy&&peaks[k]){
+  const [time,delta]=peaks[k];
+  const b=add('侧倾差最大 '+time.toFixed(2)+' s · '+delta.toFixed(1)+'°',()=>{v.pause();v.currentTime=time+.001});
+  b.id='peak';b.title='跳到两版侧倾预测相差最大的画面';
+ }
+ for(const time of stops[k]||[0,23,25.65,26,29.03,29.32,32,34,35,60,90,120]){
+  const hot=k==='black'&&time===79;
+  const btn=add(hot?'1:19 · 绕胯':time+' s',()=>{v.pause();v.currentTime=time});
+  if(hot)btn.id='hip79';
+ }
+}
+s.onchange=()=>load();speed.onchange=()=>v.playbackRate=Number(speed.value);
+mode.onchange=()=>load(v.currentTime,!v.paused);
+const q=new URLSearchParams(location.search);
+if([...s.options].some(o=>o.value===q.get('clip')))s.value=q.get('clip');
+if(q.get('view')==='roll')mode.value='real_dance';
+if(q.get('view')==='previous')mode.value='native_dance';
+if(q.get('view')==='focus'&&s.value==='black')mode.value='native_focus';
+const peaks=peakSet();
+if(location.hash==='#squat'){s.value='portrait';load(25.65)}else if(location.hash==='#portrait'){s.value='portrait';load(29.32)}
+else load(q.get('t')==='peak'&&peaks[s.value]?peaks[s.value][0]+.001:Math.max(0,Number(q.get('t'))||0));
+</script></html>

@@ -194,14 +194,20 @@ class Indoor:
         self.reflect=g.texture(self.shadow.size,1)
         self.reflect.repeat_x=self.reflect.repeat_y=False
         self.mirror=g.framebuffer([self.reflect])
-        self.feet=g.buffer(reserve=240*4*16,dynamic=True)
+        self.feet=g.buffer(reserve=240*8*16,dynamic=True)
         self.blocks=g.buffer(reserve=2048*40,dynamic=True)
         self.vao=g.vertex_array(self.prog,[(g.buffer(CUBE.tobytes()),'3f 3f','pos','n'),
                                   (self.blocks,'3f 3f 3f 1f /i','center','size','color','material')])
-    def setup(self,c,rig,mat,data):
+    def setup(self,c,rig,mat,data,*,stride=1):
         if abs(c['aim']-c['height'])>1e-5:raise ValueError('Indoor requires level cameras')
-        centers,self.contact=ground(rig,mat,data)
-        self.feet.write(centers);self.feet.bind_to_storage_buffer(2)
+        extra=c.get('support_shadows')
+        centers,self.contact=ground(rig,mat,data,preserve=extra is not None)
+        if extra is not None:
+            if extra.shape!=(len(mat),4,4) or not np.isfinite(extra).all():
+                raise ValueError('Invalid knee/hand shadow points')
+            centers=np.concatenate([centers,extra.astype('f')],axis=1)
+        self.bg['supportCount'].value=centers.shape[1]
+        self.feet.write(np.ascontiguousarray(centers[::stride]));self.feet.bind_to_storage_buffer(2)
         style,boxes,params=scene(c)
         self.style=style
         self.blocks.write(boxes)
@@ -225,7 +231,7 @@ class Indoor:
         self.bg['gloss'].value=(.065,.16,.085,.20,.10,.135,.17,.14)[STYLES.index(style)]
         self.bg['strength'].value=.22+.055*c['key']
 
-    def draw(self,target,surface,items):
+    def draw(self,target,surface,items,*,count=240):
         self.g.enable_only(0)
         self.mask.use();self.mask.clear()
         surface['projectShadow'].value=True
@@ -233,13 +239,13 @@ class Indoor:
         for body,alpha,tex,vao in items:
             if alpha:continue
             surface['body'].value=body
-            vao.render(instances=240)
+            vao.render(instances=count)
         self.mirror.use();self.mirror.clear()
         surface['mirror'].value=True
         for body,alpha,tex,vao in items:
             if alpha:continue
             surface['body'].value=body
-            vao.render(instances=240)
+            vao.render(instances=count)
         surface['mirror'].value=False
         surface['projectShadow'].value=False
         target.use();target.depth_mask=True;target.clear()

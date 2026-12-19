@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>舞蹈动作库 · 编舞与覆盖复核</title>
+<style>
+:root{--ink:#172821;--muted:#586860;--line:#d5ded8;--accent:#116451;--wash:#e1eee8;--bg:#f7f8f5}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.58 "Geist","Segoe UI","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums;min-height:100dvh}
+button,select,input{font:inherit;color:inherit;min-width:0;accent-color:var(--accent)}
+button,select,a{touch-action:manipulation;cursor:pointer}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+button,select,input[type=text]{border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:white}
+button{transition:background .14s,transform .15s}
+button:hover{background:#edf3ee}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid #45a08a;outline-offset:3px}
+button[aria-pressed=true],.solid{background:var(--accent);color:white;border-color:var(--accent)}
+.solid:hover{background:#184e43}
+[hidden]{display:none!important}
+small,.small,.muted{color:var(--muted);font-size:14px}
+b,strong,h1,h2{font-weight:650}
+p{margin:8px 0;max-width:65ch}
+h1,h2{margin:0;line-height:1.22;letter-spacing:-.04em}
+h1{font-size:clamp(23px,2.25vw,32px)}
+h2{font-size:25px}
+.shell{max-width:1250px;margin:auto;padding:0 40px}
+header,.row,.foot,.spread{display:flex;align-items:center;gap:14px}
+header,.spread,.foot{justify-content:space-between}
+header{padding:25px 0 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand>i{background:var(--accent);display:flex;gap:3px;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;transform:rotate(-5deg)}
+.brand>i i{width:3px;border-radius:3px;background:#fff;height:14px}
+.brand>i i:nth-child(2){height:24px}.brand>i i:nth-child(3){height:18px}.brand>i i:nth-child(4){height:9px}
+section{padding:22px 0 12px}
+nav{display:flex;gap:4px}
+nav .real{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border-radius:8px;background:var(--accent);color:white;text-decoration:none;font-size:15px;white-space:nowrap}
+@media(max-width:600px){nav .real{font-size:13px;padding:7px 6px}nav button[data-go]{font-size:13px;white-space:nowrap}}
+nav button{background:transparent;border-color:transparent;font-size:15px}
+.tabs{display:flex;gap:22px;align-items:center;margin-bottom:18px}
+.tabs button{background:none;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;padding:2px 0 8px;font-size:17px}
+.tabs button[aria-pressed=true]{color:var(--accent);border-bottom-color:var(--accent);background:none;font-weight:bold}
+.tabs button:hover{color:var(--accent)}
+.split{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(335px,1fr);gap:clamp(22px,3vw,48px);align-items:start}
+.stage{display:grid;place-items:center;position:relative;overflow:hidden;border-radius:15px;background:#202923}
+video{display:block;width:100%;max-height:73dvh;aspect-ratio:7/6;object-fit:contain}
+.bad{background:var(--wash);padding:16px;margin-top:8px;border-radius:8px}
+.foot{flex-wrap:wrap;font-size:14px;color:var(--muted);gap:10px;margin-top:13px}
+aside,article,figure{min-width:0;margin:0}
+.kicker{font:600 12px/1.5 "Segoe UI",sans-serif;letter-spacing:.13em;color:var(--accent);text-transform:uppercase}
+.detail{margin:9px 0 17px;font-size:15px;color:var(--muted)}
+#sections{display:grid;border-top:1px solid var(--line)}
+#sections button{display:grid;grid-template-columns:30px minmax(0,1fr) 46px;gap:6px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px;font-size:15px}
+#sections button[aria-current=true]{background:var(--wash);color:var(--accent);font-weight:bold;box-shadow:inset 3px 0 var(--accent)}
+#sections button:hover{background:#e8efea}
+#sections span{font-size:13px;color:var(--muted)}
+#sections time{text-align:right;font-size:13px;font-family:Consolas,monospace}
+#use{margin-top:16px;font-size:14px}
+.meta{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);white-space:nowrap}
+#deck .intro,#stats .intro{padding:8px 0 17px}
+.intro h2{margin-bottom:6px}
+.intro p{color:var(--muted);max-width:90ch;text-wrap:pretty}
+select{display:block;width:100%;margin-top:5px;padding:10px 12px}
+label{display:block;color:var(--muted);font-size:14px}
+label select{font-size:16px;color:var(--ink)}
+#lanes{display:grid;gap:12px}
+#ctl{margin-top:20px;align-items:stretch}
+#ctl button{font-size:14px;padding:8px;flex:1}
+#diagram{display:block;width:100%;height:auto}
+#views{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--wash);position:relative;aspect-ratio:1.76}
+#loading{position:absolute;inset:0;display:grid;place-content:center;background:var(--wash);padding:20px}
+.transport{display:flex;gap:14px;align-items:center;margin-top:12px}
+.transport input{min-width:30px;flex:1;width:100%}
+.transport select{margin:0;width:85px;font-size:14px;min-width:80px;padding:8px 4px}
+#selection{margin-top:14px;padding:12px 0;border-top:1px solid var(--line)}
+#params{font-size:14px;margin:6px 0;color:var(--muted)}
+#cmd{min-width:0;font:14px Consolas,monospace;flex:1}
+#script{background:#eef1ed;padding:18px 22px 12px;border-radius:12px;margin:18px 0}
+#script .row{margin:8px 0}
+.highlights{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:16px 0 23px}
+.highlights article{border-top:1px solid var(--line);padding-top:15px}
+.large{font-size:clamp(26px,3vw,40px);margin:2px 0;letter-spacing:-.035em;font-weight:600;color:var(--accent)}
+#stats select{max-width:280px;margin:0}
+table{border-collapse:collapse;width:100%;text-align:right;margin:14px 0}
+th,td{border-bottom:1px solid var(--line);padding:14px 8px}
+th{font-size:14px;font-weight:500;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+tbody tr:first-child{background:var(--wash);font-weight:bold}
+.bar{width:28%;padding-right:22px}
+.bar i{display:block;background:var(--accent);height:7px;border-radius:0 4px 4px 0}
+.bar i:first-child{background:#98a69f;margin-bottom:4px}
+#stats p{max-width:90ch}
+details{border-top:1px solid var(--line);padding:14px 0;color:var(--muted)}
+summary{cursor:pointer;color:var(--ink)}
+footer{color:var(--muted);border-top:1px solid var(--line);margin:20px 0;padding-top:16px;font-size:13px}
+footer a{margin-right:20px}
+@media(max-width:890px){
+.shell{padding:0 20px}.split{grid-template-columns:minmax(0,1fr);gap:22px}.tabs{gap:20px}
+video{max-height:64dvh}.tabs button{font-size:16px}#lanes{grid-template-columns:1fr 1fr 1fr}
+#sections{grid-template-columns:1fr 1fr}#sections button{padding:10px 7px;font-size:14px}
+}
+@media(max-width:660px){
+.shell{padding:0 14px}header{flex-direction:column;align-items:stretch;gap:15px;padding:16px 0 11px}
+nav button{flex:1;padding:8px 4px}nav{background:#eaf0eb;border-radius:10px;padding:3px}
+.brand>i{height:32px;width:32px}.tabs{gap:0;justify-content:space-between;margin-bottom:12px}
+.tabs button{font-size:15px}section{padding:12px 0}#sections{grid-template-columns:1fr}
+h2{font-size:22px}.transport{gap:8px}.transport button{padding:8px 10px}
+#lanes{grid-template-columns:1fr;gap:8px}
+#views{margin:0 -4px}#script{padding:14px 10px 8px}#script .row{gap:6px}
+.highlights{gap:14px}.highlights p{font-size:14px}.bar{display:none}td,th{font-size:13px;padding:12px 4px}
+#stats .spread{align-items:flex-start;flex-direction:column}
+footer a{display:inline-block}small,.small{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+<div class="brand"><i aria-hidden="true"><i></i><i></i><i></i><i></i></i><h1>舞蹈动作库</h1></div>
+<nav aria-label="页面">
+<button data-go="reels" aria-pressed="true">编舞回放</button>
+<button data-go="deck">动作组合</button>
+<button data-go="stats">覆盖评估</button>
+<a class="real" href="../knee/real_review.html">真人回放</a>
+</nav>
+</header>
+<main>
+<section id="reels">
+<div class="tabs" id="clips" role="group" aria-label="编舞视频"></div>
+<div class="split">
+<figure>
+<div class="stage"><video id="film" playsinline controls preload="metadata" aria-label="双画面编舞回放"></video></div>
+<div class="bad" id="mediaerr" role="alert" hidden>无法播放。请检查同一文件夹内的 MP4 文件，或用下方链接在本机播放器中打开。</div>
+<figcaption class="foot"><span id="angle"></span><a id="open" target="_blank" rel="noopener">打开视频</a><a id="still" target="_blank" rel="noopener">分解图</a></figcaption>
+</figure>
+<aside>
+<div class="spread"><h2 id="cliptitle"></h2><span class="meta" id="timing"></span></div>
+<p class="detail" id="desc"></p>
+<div id="sections" aria-label="跳转到相应八拍"></div>
+<button id="use">用当前八拍的动作重新组合</button>
+</aside>
+</div>
+</section>
+<section id="deck" hidden>
+<div class="intro"><h2>组合一个八拍</h2><p id="count"></p></div>
+<div class="split">
+<figure>
+<div id="views"><canvas id="diagram" aria-label="动作正视和侧视示意图" width="1152" height="654"></canvas><div id="loading" role="status">正在读取关节轨迹</div></div>
+<div class="transport">
+<button id="play" class="solid">播放</button>
+<input id="time" type="range" min="0" max="3999" step="1" value="0" aria-label="动作回放进度">
+<output id="sec">0.00 s</output>
+<select aria-label="骨架播放速度" id="speed"><option value=".25">0.25 倍</option><option value=".5">0.5 倍</option><option value="1" selected>1 倍</option><option value="1.5">1.5 倍</option></select>
+</div>
+<figcaption class="foot">固定 120 BPM · 左右两侧同步显示生成后的关节轨迹。浅色一侧为舞者右肢。</figcaption>
+</figure>
+<aside>
+<div id="lanes"></div>
+<div class="row" id="ctl"><button id="random">随机组合</button><button id="chosen">看入选样本</button><button id="retry">看重采样</button></div>
+<div id="selection" aria-live="polite"><b id="cell"></b><p id="params"></p></div>
+</aside>
+</div>
+<div id="script">
+<label for="cmd">用完整人体回放所选组合 · 在项目根目录执行</label>
+<div class="row"><input type="text" id="cmd" readonly><button id="copy" class="solid">复制命令</button></div>
+<small id="copied" aria-live="polite">骨架预览每秒取 15 帧。命令按原始 30 帧渲染，输出到 artifacts/action_query/dance/examples。</small>
+</div>
+</section>
+<section id="stats" hidden>
+<div class="intro"><h2>生成动作和已有舞谱有多接近？</h2><p>用同等数量的生成片段匹配本地 VMD。下表距离越小，代表能找到运动范围、速度和幅度更接近的片段。</p></div>
+<div class="spread"><b id="reference"></b>
+<select id="refs" aria-label="选择参照组"><option value="kpop_dev">韩舞 · 留出验证</option><option value="odottemita">宅舞 · 训练参考</option><option value="kpop">韩舞 · 训练参考</option></select></div>
+<table><thead><tr><th>运动特征</th><th>V2</th><th>分风格</th><th class="bar">V2 与分风格</th><th>变化</th><th>混合</th></tr></thead><tbody id="metrics"></tbody></table>
+<p id="interpret" aria-live="polite"></p>
+<h2 style="margin-top:30px">保留相同数量，怎样挑选更有效？</h2>
+<p id="bankMethod" class="detail"></p>
+<table><thead><tr><th>运动特征</th><th>随机</th><th>按缺口挑选</th><th class="bar">随机与筛选</th><th>变化</th><th>更接近</th></tr></thead><tbody id="bankMetrics"></tbody></table>
+<p id="bankVerdict" aria-live="polite"></p>
+<div id="repeat" class="bad"></div>
+<div class="foot"><button id="toBank">回放入选的八拍</button><a href="bank_review.jpg" target="_blank" rel="noopener">换人体后的随机抽样图</a><a href="cover_bank.json">编号清单</a></div>
+<div class="highlights"><article><div class="kicker">基础组合逐一检查</div><div class="large" id="passed"></div><p id="failure"></p></article>
+<article><div class="kicker">手势替换检查</div><div class="large" id="pair"></div><p id="pairnote"></p></article></div>
+<details open><summary>生成质量与边界</summary><p id="warn"></p><p>检查覆盖脚底落点、支撑、关节突变和部分穿插。数值通过的舞步仍可能显得生硬，建议复核转身、蹲起和快速连拍。</p><a href="random.jpg" target="_blank" rel="noopener">查看随机抽检图</a></details>
+<details><summary>评估口径</summary><p id="method"></p><p>参考风格按 VMD 目录分组。训练参考组用来改进生成器，韩舞验证组单独留出。这些距离衡量动作统计的接近程度，不能判断舞感、编舞质量或真人识别准确率。</p></details>
+</section>
+</main>
+<footer><a href="matrix.json">组合检查</a><a href="audit.json">随机抽检</a><a href="coverage.json">覆盖数据</a><span>动作生成器 V3 · 本地复核</span></footer>
+</div>
+<script>
+'use strict';
+const data=__REPORT__;
+const $=id=>document.getElementById(id), write=(id,t)=>$(id).textContent=t;
+const fmt=n=>n.toLocaleString('zh-CN'), dec=(n,d=3)=>n.toFixed(d);
+const film=$('film'), panels=['reels','deck','stats'];
+let active='reels', clip, section=-1;
+function page(name){
+  active=name;
+  for(const id of panels) $(id).hidden=name!==id;
+  for(const b of document.querySelectorAll('nav button')) b.setAttribute('aria-pressed', b.dataset.go===name);
+  if(name!=='reels') film.pause();
+  if(name!=='deck') pause();
+  else if(!joints) load(); else render();
+}
+for(const b of document.querySelectorAll('nav button')) b.onclick=()=>page(b.dataset.go);
+function chapter(){
+  const target=clip.sections.findLastIndex(([t])=>t<=film.currentTime*30+.01);
+  const i=Math.max(target,0);
+  if(i===section)return;
+  section=i;
+  [...$('sections').children].forEach((b,j)=>b.setAttribute('aria-current',i===j));
+  $('use').hidden=!clip.sections[section][2];
+}
+function loadFilm(n){
+  const wasPlaying=!film.paused;
+  clip=data.reels[n];section=-1;
+  $('mediaerr').hidden=true;
+  const {name,title,frames,description,bpm,sections}=clip;
+  [...$('clips').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+  film.poster='assets/images/'+name+'.jpg';
+  film.src=name+'.mp4';
+  $('open').href=film.src;$('still').href=name+'.jpg';
+  write('cliptitle',title);
+  write('timing',bpm+' BPM · '+sections.length+' 个八拍');
+  write('desc',description);
+  write('angle',(name==='swap'?'同机位 · 仅更换手势':'正面与斜侧机位')+' · '+dec(frames/30,1)+' 秒');
+  $('sections').replaceChildren();
+  sections.forEach(([t,label],j)=>{
+    const b=document.createElement('button');
+    b.innerHTML='<span>'+String(j+1).padStart(2,'0')+'</span><b>'+label+'</b><time>'+dec(t/30,1)+'s</time>';
+    b.onclick=()=>{film.currentTime=t/30;chapter();film.play().catch(()=>{});};
+    $('sections').append(b);
+  });
+  chapter();
+  if(wasPlaying)film.play().catch(()=>{});
+}
+data.reels.forEach((v,n)=>{
+  const b=document.createElement('button');b.textContent=v.title;b.onclick=()=>loadFilm(n);$('clips').append(b);
+});
+film.onpause=chapter;film.ontimeupdate=chapter;film.onseeked=chapter;
+film.onerror=()=>{$('mediaerr').hidden=false};
+$('use').onclick=()=>pick(clip.sections[section][2]);
+loadFilm(0);
+
+// Preview data is loaded one footwork pattern at a time, even over file://.
+const {matrix,labels,cells,audit}=data, canvas=$('diagram'), ctx=canvas.getContext('2d');
+const cache=new Map(),pending=new Set(), retryIDs=[];
+const width=labels[1].length*labels[2].length, last=labels[2].length;
+const selects=labels.map((options,i)=>{
+  const lab=document.createElement('label');
+  lab.textContent=['脚步','躯干','手臂'][i]+' · '+options.length+' 种';
+  const sel=document.createElement('select');
+  options.forEach((v,j)=>sel.add(new Option(v,j)));
+  sel.onchange=()=>{joints=null;load()};
+  lab.append(sel);$('lanes').append(lab);
+  return sel;
+});
+cells.forEach(([a],i)=>{if(a>0)retryIDs.push(i)});
+$('retry').disabled=!retryIDs.length;
+let retryIndex=0, joints=null, playing=false, elapsed=0, req=0, prev=0, bounds, auto=false;
+let chosenIndex=0;
+const addr=()=>selects.map(s=>+s.value);
+function pick(ids){
+  selects.forEach((s,i)=>s.value=ids[i]);joints=null;page('deck');
+}
+function byID(n){pick([Math.floor(n/width),Math.floor((n%width)/last),n%last])}
+$('random').onclick=()=>byID(Math.floor(Math.random()*cells.length));
+$('retry').onclick=()=>byID(retryIDs[(retryIndex++)%retryIDs.length]);
+$('chosen').onclick=$('toBank').onclick=()=>{
+  byID(data.bank.selected[(chosenIndex++)%data.bank.count]);
+  $('deck').scrollIntoView({block:'nearest'});
+};
+write('count',labels.map(l=>l.length).join(' × ')+' = '+fmt(cells.length)+' 种基本组合。每组展示一次实际生成的结果，切换组合时人体和节奏细节也可能改变。');
+function pause(){
+  cancelAnimationFrame(req);playing=false;auto=false;write('play','播放');
+}
+function advance(t){
+  if(!playing)return;
+  elapsed=(elapsed+Math.min(120,t-prev)*Number($('speed').value))%4000;
+  prev=t;render();req=requestAnimationFrame(advance);
+}
+function play(){
+  if(!joints||playing)return;
+  playing=true;write('play','暂停');prev=performance.now();req=requestAnimationFrame(advance);
+}
+$('play').onclick=()=>playing?pause():play();
+$('time').oninput=()=>{pause();elapsed=+$('time').value;render()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+$('copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('cmd').value);
+    write('copied','已复制命令。可在项目根目录执行。');
+  }catch{
+    $('cmd').select();
+    write('copied',document.execCommand('copy')?'命令已复制。':'已选中命令，请按 Ctrl+C。');
+  }
+};
+const copyTip=$('copied').textContent;
+function load(){
+  const reqPlay=playing||auto;pause();auto=reqPlay;
+  const [a,b,c]=addr(), n=a*width+b*last+c;
+  const [attempt,body,peak,speed]=cells[n];
+  const rank=data.bank.selected.indexOf(n);
+  write('cell','组合 #'+n+' · 人体 '+body+(rank<0?'':' · 入选 '+(rank+1)+' / '+data.bank.count));
+  write('params',attempt==null?'未通过检查':(attempt?'重采样 '+attempt+' 次后通过':'首次通过')+' · 骨盆侧倾峰值 '+dec(peak,1)+'° · 最大关节变化 '+dec(speed,1)+'°/帧');
+  $('cmd').value=attempt==null?'':'python scripts/action_query/primitive_bank.py --cell '+n+' --video';
+  write('copied',copyTip);
+  $('copy').disabled=attempt==null;
+  $('loading').hidden=false;
+  $('time').disabled=$('play').disabled=true;
+  if(attempt==null){write('loading','此组合没有通过检查的回放');return}
+  if(cache.has(a)){loadPose(cache.get(a)[b*last+c]);return}
+  write('loading','正在读取关节轨迹');
+  if(pending.has(a))return;
+  pending.add(a);
+  const el=document.createElement('script');
+  el.src='traces/step'+a+'.js';
+  el.onerror=()=>{
+    pending.delete(a);el.remove();
+    if(addr()[0]===a)write('loading','未找到本地轨迹。请检查 traces 文件夹并重新选择。');
+  };
+  el.onload=()=>el.remove();
+  document.head.append(el);
+}
+window.loadTraces=(a,block)=>{
+  pending.delete(a);cache.set(a,block);
+  while(cache.size>3)cache.delete(cache.keys().next().value);
+  if(addr()[0]===a&&active==='deck')load();
+};
+function loadPose(row){
+  if(!row){write('loading','未找到关节轨迹');return}
+  const [lo,step,blob]=row, values=atob(blob);
+  if(values.length!==60*16*3){write('loading','轨迹长度异常，请重新生成');return}
+  joints=Array.from(values,(v,i)=>lo[i%3]+v.charCodeAt(0)*step[i%3]);
+  const top=lo.map((x,j)=>x+step[j]*255);
+  bounds={x:(lo[0]+top[0])/2,z:(lo[2]+top[2])/2,
+          unit:Math.min(465/(top[1]+.12),477/Math.max(top[0]-lo[0],top[2]-lo[2]))};
+  $('loading').hidden=true;$('play').disabled=$('time').disabled=false;
+  if(!auto)elapsed=930;
+  render();if(auto)play();
+}
+function line(x,y,u,v,color,w){
+  ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
+}
+function dot(x,y,r,color){
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+}
+const edges=[[0,1],[1,2],[2,3],[2,4],[4,5],[5,6],[2,7],[7,8],[8,9],[0,10],[10,11],[11,12],[0,13],[13,14],[14,15]];
+function render(){
+  if(!joints)return;
+  const t=elapsed*.015,f=Math.floor(t),k=Math.min(f+1,59);
+  $('time').value=elapsed;write('sec',dec(elapsed/1000,2)+' s');
+  const p=Array.from({length:16},(_,i)=>[0,1,2].map(j=>{
+    const d=i*3+j;return joints[f*48+d]*(1-t+f)+joints[k*48+d]*(t-f);
+  }));
+  const {x,z,unit}=bounds;
+  const wash=ctx.createLinearGradient(0,0,0,654);
+  wash.addColorStop(0,'#edf2ed');wash.addColorStop(.71,'#e1e9e2');wash.addColorStop(1,'#cbd7ce');
+  ctx.fillStyle=wash;ctx.fillRect(0,0,1152,654);
+  ctx.lineCap='round';
+  for(let side=0;side<2;side++){
+    const start=576*side, mid=start+288;
+    ctx.save();ctx.beginPath();ctx.rect(start,0,576,654);ctx.clip();
+    for(let i=-6;i<=6;i++){
+      const u=mid+i*91;
+      line(u,0,u,472,'#d7e1d9',1.5);
+      line(u,472,mid+i*200,654,'#c0d0c4',1.6);
+    }
+    for(const y of [106,197,288,379,472,492,525,576,645])line(start,y,start+576,y,'#c0d0c4',1.4);
+    ctx.font='600 25px "Microsoft Yahei",sans-serif';ctx.fillStyle='#374d45';
+    ctx.fillText(side?'侧视':'正视',start+25,43);
+    const pts=p.map(([u,v,w])=>[mid+(side?z-w:u-x)*unit,555-v*unit,side?u:w]);
+    for(const a of [12,15]){
+      ctx.beginPath();ctx.ellipse(pts[a][0],555,30,6,0,0,Math.PI*2);
+      ctx.fillStyle='rgba(28,66,47,.16)';ctx.fill();
+    }
+    const shade=i=>[7,8,9,13,14,15].includes(i)?'#79998c':i<=3?'#1c3229':'#17664f';
+    const sorted=edges.slice().sort(([a,b],[c,d])=>pts[a][2]+pts[b][2]-pts[c][2]-pts[d][2]);
+    for(const [a,b] of sorted){
+      const [u,v]=pts[a],[s,r]=pts[b], color=shade(b);
+      line(u,v,s,r,color,b<3?17:b<10?11:15);
+      dot(s,r,b===3?Math.max(14,.096*unit):b<10?9:11,color);
+      if(b!==3)dot(s,r,3.8,'#f5f8f6');
+    }
+    const [u,v]=pts[10],[s,r]=pts[13];
+    line(u,v,s,r,'#203c31',9);dot(pts[0][0],pts[0][1],9,'#203c31');
+    ctx.restore();
+  }
+  line(576,0,576,654,'#b3c5b8',2);
+  for(let j=0;j<8;j++){
+    const x=401+j*50,y=612,on=j===Math.floor(elapsed/500);
+    if(on)dot(x,y,21,'#116451');
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=on?'white':'#344e42';
+    ctx.font='600 23px "Segoe UI",sans-serif';ctx.fillText(String(j+1),x,y-1);
+  }
+  ctx.textAlign='start';ctx.textBaseline='alphabetic';
+}
+
+function results(){
+  const {reference_motions:n,windows,metrics} =data.refs[$('refs').value];
+  write('reference',n+' 份 VMD · '+windows+' 个有效窗口');
+  $('metrics').replaceChildren();
+  const max=Math.max(...Object.values(metrics).flatMap(m=>[m.v2,m.dance]));
+  const pc=m=>(m.dance/m.v2-1)*100;
+  for(const [key,title] of [['joint','综合'],['torso','躯干'],['legs','腿部'],['arms','手臂']]){
+    const m=metrics[key], tr=document.createElement('tr');
+    tr.innerHTML='<td>'+title+'</td><td>'+dec(m.v2)+'</td><td>'+dec(m.dance)+'</td>'+
+      '<td class="bar"><i style="width:'+100*m.v2/max+'%"></i><i style="width:'+100*m.dance/max+'%"></i></td>'+
+      '<td>'+(pc(m)>0?'+':'')+dec(pc(m),1)+'%</td><td>'+dec(m.fusion)+'</td>';
+    $('metrics').append(tr);
+  }
+  write('interpret',Math.round(metrics.joint.closer_fraction*n)+' / '+n+' 份参考舞谱的综合距离缩小。手臂距离'+(pc(metrics.arms)>0?'上升':'下降')+dec(Math.abs(pc(metrics.arms)),1)+'%，'+(pc(metrics.arms)>0?'手臂动作还需扩充。':'手臂覆盖有所改善。'));
+  const pack=data.sampling[$('refs').value];
+  $('bankMetrics').replaceChildren();
+  if(!pack){
+    write('bankMethod','该组还没有运行取样比较。');write('bankVerdict','');return;
+  }
+  write('bankMethod','两组都从同一个候选库取 '+data.bank.count+' 段。逐一更换为 01 号人体后，有 '+fmt(data.bank.pool)+' 段通过复查。筛选组按训练 VMD 的匹配缺口挑选，宅舞和韩舞各占一半权重。韩舞验证组不参与筛选。');
+  const maximum=Math.max(...Object.values(pack).flatMap(m=>[m.random,m.coverage]));
+  for(const [key,title] of [['joint','综合'],['torso','躯干'],['legs','腿部'],['arms','手臂']]){
+    const m=pack[key], tr=document.createElement('tr'), delta=(m.coverage/m.random-1)*100;
+    tr.innerHTML='<td>'+title+'</td><td>'+dec(m.random)+'</td><td>'+dec(m.coverage)+'</td>'+
+      '<td class="bar"><i style="width:'+100*m.random/maximum+'%"></i><i style="width:'+100*m.coverage/maximum+'%"></i></td>'+
+      '<td>'+(delta>0?'+':'')+dec(delta,1)+'%</td><td>'+Math.round(m.closer*n)+' / '+n+'</td>';
+    $('bankMetrics').append(tr);
+  }
+  write('bankVerdict','“更接近”统计筛选后距离缩小的舞谱数。'+($('refs').value==='kpop_dev'?'此处使用单独留出的韩舞 VMD。':'这组舞谱参与了筛选，应结合韩舞留出结果判断。')+'两种方案后续渲染量相同，筛选需要提前计算整个候选库的运动特征。');
+  const c=data.controls;
+  $('repeat').hidden=$('refs').value!==c.group;
+  if(!$('repeat').hidden){
+    const r=c.results,rel=(m,base)=>dec((m.selected/base-1)*100,1)+'%';
+    write('repeat','固定筛选名单后再独立抽取 '+c.repeats+' 组。综合距离优于其中 '+r.joint.beats+' 组。相对随机组中位数，综合变化 '+rel(r.joint,r.joint.p10_p50_p90[1])+'，手臂变化 '+rel(r.arms,r.arms.p10_p50_p90[1])+'。与上表 V2 相比，筛选后的手臂距离变化 '+rel(r.arms,metrics.arms.v2)+'。');
+  }
+}
+$('refs').onchange=results;results();
+write('passed',fmt(matrix.accepted)+' / '+fmt(matrix.cells));
+write('failure',fmt(matrix.first_pass)+' 组首次通过，'+fmt(matrix.accepted-matrix.first_pass)+' 组重采样后通过。每组在 120 BPM 下生成一个完整八拍，总计 '+fmt(matrix.frames)+' 帧。');
+write('pair',audit.swap_pass+' / '+audit.swap_attempts);
+write('pairnote','换手势后，手腕平均相距 '+dec(100*audit.average_wrist_difference_m,1)+' 厘米。通过的样本中，骨盆、膝盖、脚的轨迹与侧倾保持一致。');
+write('warn','另抽检了 '+audit.windows+' 个 8 秒窗口，覆盖 80 到 160 BPM。'+audit.warning_ids.length+' 段出现警告，在线训练入口会跳过带警告的样本。连续 64 个八拍的分段回放也已检查接缝。');
+write('method','每组生成 '+data.samples+' 个 4 秒片段。比较 19 项运动统计量，按训练参考组的分位差并设下限进行归一化。每个参考窗口取最近生成片段的均方根距离，先按单份舞谱取中位数，再对舞谱取中位数。分风格列使用对应舞种，混合列允许跨风格组合。');
+</script>
+</body>
+</html>

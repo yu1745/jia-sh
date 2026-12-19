@@ -56,7 +56,7 @@ def prepare(rig):
         return bones,basis.reshape(len(xyz),-1),groups
     raise ValueError('Missing skinned shoe geometry')
 
-def ground(rig,mat,data):
+def ground(rig,mat,data,*,preserve=False):
     if not hasattr(rig,'soles'):rig.soles=prepare(rig)
     bones,basis,groups=rig.soles
     # Matrices are stored transposed for GLSL. Use the same skinning as the draw.
@@ -71,7 +71,9 @@ def ground(rig,mat,data):
     t=np.clip((lift-.022)/.055,0,1)
     air=t*t*(3-2*t)
     gap=np.maximum(0,np.minimum(low,lift+.018))*air
-    correction=gap-low
+    # Explicit-support trajectories already solve their world height, including
+    # knee/palm support and flight. Do not ground them again at the shoe.
+    correction=np.zeros_like(low) if preserve else gap-low
     mat[:,:,3,1]+=correction[:,None]
     points[:,:,1]+=correction[:,None]
     # Four sole centers, weighted toward the lowest vertices, soften toe/heel transitions.

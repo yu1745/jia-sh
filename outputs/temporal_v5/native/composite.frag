@@ -6,6 +6,7 @@ uniform vec2 axis;
 uniform vec2 pivot;
 uniform float strength;
 layout(std430,binding=2) readonly buffer Feet {vec4 soles[];};
+uniform int supportCount;
 out vec4 pixel;
 float shadowAt(vec2 xy,vec2 origin){
     return texture(shadows,(origin+clamp(xy,vec2(.5),vec2(215.5,383.5)))/vec2(4320,4608)).r;
@@ -23,8 +24,9 @@ void main(){
         vec2 lateral=vec2(axis.y,-axis.x);
         vec2 hit=pivot+lateral*(uv.x-108.)*depth/cam.z+axis*(cam.x-depth);
         float contact=0.;
-        for(int j=0;j<4;j++){
-            vec3 pt=soles[4*id+j].xyz;
+        for(int j=0;j<supportCount;j++){
+            vec3 pt=soles[supportCount*id+j].xyz;
+            pt.y=max(pt.y,0.);
             vec2 d=hit-pt.xz;
             float sq=dot(d,d);
             contact=max(contact,.45*exp(-sq*234.-pt.y*26.)+.21*exp(-sq*37.-pt.y*7.));
